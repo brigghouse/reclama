@@ -1,0 +1,38 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "esqueleto.pendiente" : {
+      "comment" : "Texto provisional de cada pestaña mientras no existe la pantalla real.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This screen is not built yet." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esta pantalla todavía no está construida." } }
+      }
+    },
+    "pestana.ajustes" : {
+      "comment" : "Título de la pestaña de ajustes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ajustes" } }
+      }
+    },
+    "pestana.guias" : {
+      "comment" : "Título de la pestaña de guías.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Guides" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Guías" } }
+      }
+    },
+    "pestana.registro" : {
+      "comment" : "Título de la pestaña con el registro de solicitudes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Requests" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Registro" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

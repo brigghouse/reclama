@@ -1,0 +1,28 @@
+# Proyecto generado por XcodeGen (se regenera con `xcodegen generate`)
+*.xcodeproj
+Acuse/Info.plist
+
+# Xcode y SwiftPM
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcresult
+*.ipa
+*.dSYM
+
+# Python (herramientas)
+__pycache__/
+*.pyc
+
+# iphone-lab
+lab-app/
+enlace/
+
+# Secretos: nunca en el repo
+*.p8
+*.p12
+*.mobileprovision
+.env
+
+.DS_Store
