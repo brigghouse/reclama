@@ -96,7 +96,7 @@ struct PantallaDetalle: View {
             NavigationStack {
                 LectorGuia(guia: guia)
                     .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
+                        ToolbarItem(placement: .topBarTrailing) {
                             BotonTexto(L("comun.cerrar"), id: "guia.cerrar") { self.guia = nil }
                         }
                     }

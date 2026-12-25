@@ -35,7 +35,7 @@ struct FlujoNueva: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+                ToolbarItem(placement: .topBarTrailing) {
                     BotonTexto(L("comun.cancelar"), id: "nueva.cancelar") { cancelar() }
                 }
             }
