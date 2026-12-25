@@ -19,8 +19,7 @@ concurrency:
 
 jobs:
   # Lógica pura en Linux: no hace cola de Mac (ENTORNO.md, «Cola de compilación en Mac»).
-  # Se activa sola cuando exista un Package.swift en la raíz que exponga Acuse/Nucleo
-  # (lo añade el Implementador con T03); hasta entonces termina bien sin hacer nada.
+  # Prueba el paquete local `Nucleo/` (AcuseNucleo), que solo depende de Foundation.
   nucleo-linux:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -30,13 +29,15 @@ jobs:
           persist-credentials: false
 
       - name: Pruebas del núcleo
+        working-directory: Nucleo
         run: |
-          if [ ! -f Package.swift ]; then
-            echo "Todavía no hay Package.swift: nada que probar en Linux." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           swift --version
-          swift test
+          swift test 2>&1 | tee "$RUNNER_TEMP/nucleo.log"
+          grep -E "Executed [0-9]+ tests" "$RUNNER_TEMP/nucleo.log" | tail -1 >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Esquema del suplemento de empresas
+        run: |
+          if [ -f herramientas/validar_propias.py ]; then python3 herramientas/validar_propias.py; fi
 
   pruebas:
     runs-on: macos-26

@@ -1,0 +1,52 @@
+ASUNTO: Request for access to my personal data (Article 15 GDPR)
+{{nombre}}
+[[si tiene_direccion]]
+{{direccion}}
+[[fin]]
+[[si tiene_correo]]
+{{correo}}
+[[fin]]
+
+{{fecha}}
+
+{{destinatario}}
+For the attention of the Data Protection Officer or the person responsible for privacy
+
+Dear Data Protection Officer,
+
+I am writing to exercise my right of access under Article 15 of the Regulation (EU) 2016/679, the General Data Protection Regulation (GDPR).
+[[si tiene_marcas]]
+
+This request also covers the services and brands you operate: {{marcas}}.
+[[fin]]
+Please confirm whether you process personal data concerning me and, if you do, provide me with:
+
+1. A copy of my personal data undergoing processing.
+2. The purposes of the processing.
+3. The categories of personal data concerned.
+4. The recipients or categories of recipients to whom my data have been or will be disclosed, in particular recipients in third countries or international organisations.
+5. The envisaged period for which the data will be stored or, if that is not possible, the criteria used to determine that period.
+6. Any available information about the source of the data, where they were not collected from me.
+7. Whether automated decision-making, including profiling, takes place and, if so, meaningful information about the logic involved and the significance and envisaged consequences of that processing for me.
+8. Where my data are transferred to a third country or an international organisation, the appropriate safeguards applied to that transfer.
+
+You can use the following details to find me in your systems:
+
+Name: {{nombre}}
+[[si tiene_correo]]
+Email: {{correo}}
+[[fin]]
+[[si tiene_direccion]]
+Address: {{direccion_linea}}
+[[fin]]
+[[si tiene_otros_datos]]
+Other details: {{otros_datos}}
+[[fin]]
+
+If you need any further information to confirm my identity, please let me know as soon as possible.
+
+Under Article 12(3) GDPR, you must respond without undue delay and in any event within one month of receipt of this request. Under Article 12(5) GDPR, your response must be free of charge.
+
+Yours faithfully,
+
+{{nombre}}

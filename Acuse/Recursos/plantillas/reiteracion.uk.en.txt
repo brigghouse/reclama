@@ -1,0 +1,42 @@
+ASUNTO: Reminder of my request of {{fecha_solicitud}} (reference {{numero_registro}})
+{{nombre}}
+[[si tiene_direccion]]
+{{direccion}}
+[[fin]]
+[[si tiene_correo]]
+{{correo}}
+[[fin]]
+
+{{fecha}}
+
+{{destinatario}}
+For the attention of the Data Protection Officer or the person responsible for privacy
+
+Dear Data Protection Officer,
+
+On {{fecha_solicitud}} I sent you a request to exercise my {{derecho_citado}}. My reference for that request is {{numero_registro}}.
+
+The one-month time limit set by the UK GDPR has passed and I have not received a response that deals with my request.
+
+Please deal with it within 14 days of the date of this letter.
+
+I would remind you that Article 77 UK GDPR gives me the right to lodge a complaint with the Information Commissioner's Office (ICO) if my request is not dealt with.
+
+You can use the following details to find me in your systems:
+
+Name: {{nombre}}
+[[si tiene_correo]]
+Email: {{correo}}
+[[fin]]
+[[si tiene_direccion]]
+Address: {{direccion_linea}}
+[[fin]]
+[[si tiene_otros_datos]]
+Other details: {{otros_datos}}
+[[fin]]
+
+If you need any further information to confirm my identity, please let me know as soon as possible.
+
+Yours faithfully,
+
+{{nombre}}

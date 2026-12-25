@@ -1,0 +1,56 @@
+ASUNTO: Request for erasure of my personal data (Article 17 UK GDPR)
+{{nombre}}
+[[si tiene_direccion]]
+{{direccion}}
+[[fin]]
+[[si tiene_correo]]
+{{correo}}
+[[fin]]
+
+{{fecha}}
+
+{{destinatario}}
+For the attention of the Data Protection Officer or the person responsible for privacy
+
+Dear Data Protection Officer,
+
+I am writing to exercise my right to erasure under Article 17 of the UK General Data Protection Regulation (UK GDPR).
+[[si tiene_marcas]]
+
+This request also covers the services and brands you operate: {{marcas}}.
+[[fin]]
+[[si suprimir_todo]]
+Please erase all personal data concerning me without undue delay.
+[[fin]]
+[[si suprimir_parte]]
+Please erase the following personal data concerning me without undue delay:
+
+{{datos_a_suprimir}}
+[[fin]]
+
+If the processing of those data is based on my consent, I withdraw that consent by this letter.
+
+Under Article 19 UK GDPR, please communicate the erasure to each recipient to whom these data have been disclosed, and tell me who those recipients are.
+
+Please confirm the erasure to me in writing. If you believe it does not apply in whole or in part, please tell me your reasons.
+
+You can use the following details to find me in your systems:
+
+Name: {{nombre}}
+[[si tiene_correo]]
+Email: {{correo}}
+[[fin]]
+[[si tiene_direccion]]
+Address: {{direccion_linea}}
+[[fin]]
+[[si tiene_otros_datos]]
+Other details: {{otros_datos}}
+[[fin]]
+
+If you need any further information to confirm my identity, please let me know as soon as possible.
+
+The UK GDPR requires you to respond without undue delay and in any event within one month, and your response must be free of charge.
+
+Yours faithfully,
+
+{{nombre}}

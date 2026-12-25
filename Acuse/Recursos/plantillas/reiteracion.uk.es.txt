@@ -1,0 +1,42 @@
+ASUNTO: Reiteración de mi solicitud del {{fecha_solicitud}} (referencia {{numero_registro}})
+{{nombre}}
+[[si tiene_direccion]]
+{{direccion}}
+[[fin]]
+[[si tiene_correo]]
+{{correo}}
+[[fin]]
+
+{{fecha}}
+
+{{destinatario}}
+A la atención del delegado de protección de datos o de la persona responsable de privacidad
+
+Estimado equipo de protección de datos:
+
+El {{fecha_solicitud}} les envié una solicitud para ejercer mi {{derecho_citado}}. Mi referencia para esa solicitud es {{numero_registro}}.
+
+El plazo de un mes que establece el UK GDPR ha vencido sin que haya recibido una respuesta que atienda mi solicitud.
+
+Les solicito que la atiendan en un plazo de 14 días a partir de la fecha de este escrito.
+
+Les recuerdo que el artículo 77 del UK GDPR me reconoce el derecho a presentar una reclamación ante la autoridad de control del Reino Unido, la Information Commissioner's Office (ICO) si mi solicitud no se atiende.
+
+Para localizarme en sus sistemas pueden utilizar estos datos:
+
+Nombre: {{nombre}}
+[[si tiene_correo]]
+Correo electrónico: {{correo}}
+[[fin]]
+[[si tiene_direccion]]
+Dirección: {{direccion_linea}}
+[[fin]]
+[[si tiene_otros_datos]]
+Otros datos: {{otros_datos}}
+[[fin]]
+
+Si necesitan algún dato más para confirmar mi identidad, les ruego que me lo indiquen cuanto antes.
+
+Atentamente,
+
+{{nombre}}

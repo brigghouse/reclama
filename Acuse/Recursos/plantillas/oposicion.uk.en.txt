@@ -1,0 +1,58 @@
+ASUNTO: Objection to the processing of my personal data (Article 21 UK GDPR)
+{{nombre}}
+[[si tiene_direccion]]
+{{direccion}}
+[[fin]]
+[[si tiene_correo]]
+{{correo}}
+[[fin]]
+
+{{fecha}}
+
+{{destinatario}}
+For the attention of the Data Protection Officer or the person responsible for privacy
+
+Dear Data Protection Officer,
+
+I am writing to exercise my right to object under Article 21 of the UK General Data Protection Regulation (UK GDPR).
+[[si tiene_marcas]]
+
+This request also covers the services and brands you operate: {{marcas}}.
+[[fin]]
+[[si publicidad_directa]]
+I object to the processing of my personal data for direct marketing purposes, including profiling related to direct marketing (Article 21(2) and (3) UK GDPR). I do not need to give reasons for this objection.
+
+Please stop processing my data for those purposes, stop sending me marketing communications, and confirm to me in writing that you have done so.
+[[fin]]
+[[si oposicion_general]]
+I object, on grounds relating to my particular situation, to the processing of my personal data that you base on your legitimate interests or on a task carried out in the public interest, including profiling (Article 21(1) UK GDPR).
+[[fin]]
+[[si tiene_motivo]]
+
+Reasons: {{motivo}}
+[[fin]]
+[[si oposicion_general]]
+
+Please stop processing my data unless you can demonstrate compelling legitimate grounds that override my interests, rights and freedoms, and confirm your decision to me in writing.
+[[fin]]
+
+You can use the following details to find me in your systems:
+
+Name: {{nombre}}
+[[si tiene_correo]]
+Email: {{correo}}
+[[fin]]
+[[si tiene_direccion]]
+Address: {{direccion_linea}}
+[[fin]]
+[[si tiene_otros_datos]]
+Other details: {{otros_datos}}
+[[fin]]
+
+If you need any further information to confirm my identity, please let me know as soon as possible.
+
+The UK GDPR requires you to respond without undue delay and in any event within one month, and your response must be free of charge.
+
+Yours faithfully,
+
+{{nombre}}

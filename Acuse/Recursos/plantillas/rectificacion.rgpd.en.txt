@@ -1,0 +1,50 @@
+ASUNTO: Request for rectification of my personal data (Article 16 GDPR)
+{{nombre}}
+[[si tiene_direccion]]
+{{direccion}}
+[[fin]]
+[[si tiene_correo]]
+{{correo}}
+[[fin]]
+
+{{fecha}}
+
+{{destinatario}}
+For the attention of the Data Protection Officer or the person responsible for privacy
+
+Dear Data Protection Officer,
+
+I am writing to exercise my right to rectification under Article 16 of the Regulation (EU) 2016/679, the General Data Protection Regulation (GDPR).
+[[si tiene_marcas]]
+
+This request also covers the services and brands you operate: {{marcas}}.
+[[fin]]
+The following personal data you hold about me are inaccurate or incomplete:
+
+Incorrect data: {{dato_incorrecto}}
+Correct data: {{dato_correcto}}
+
+Please rectify them without undue delay and confirm to me in writing that you have done so.
+
+Under Article 19 GDPR, please also communicate the rectification to each recipient to whom these data have been disclosed, and tell me who those recipients are.
+
+You can use the following details to find me in your systems:
+
+Name: {{nombre}}
+[[si tiene_correo]]
+Email: {{correo}}
+[[fin]]
+[[si tiene_direccion]]
+Address: {{direccion_linea}}
+[[fin]]
+[[si tiene_otros_datos]]
+Other details: {{otros_datos}}
+[[fin]]
+
+If you need any further information to confirm my identity, please let me know as soon as possible.
+
+Under Article 12(3) GDPR, you must respond without undue delay and in any event within one month of receipt of this request. Under Article 12(5) GDPR, your response must be free of charge.
+
+Yours faithfully,
+
+{{nombre}}
