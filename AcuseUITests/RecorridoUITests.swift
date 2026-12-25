@@ -32,7 +32,8 @@ final class RecorridoUITests: XCTestCase {
         let e = el(app, id)
         XCTAssertTrue(e.waitForExistence(timeout: 15), "No aparece el campo «\(id)»")
         e.tap()
-        e.typeText(texto)
+        // Intro cierra el teclado: la barra inferior reaparece y el siguiente campo queda a la vista.
+        e.typeText(texto + "\n")
     }
 
     @MainActor

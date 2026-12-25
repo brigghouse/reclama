@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Botón principal: fondo `Tinta`, texto `Papel`. Uno por pantalla como máximo.
 /// `destructivo` lo pinta en `Bermellon` (solo en la confirmación de «Borrar todo»).
@@ -165,13 +166,26 @@ struct Segmentos<Valor: Hashable>: View {
 struct BarraInferior<Contenido: View>: View {
     @ViewBuilder var contenido: Contenido
 
+    /// Con el teclado abierto la barra subiría con él y taparía los campos que quedan debajo:
+    /// se esconde y vuelve al cerrarlo (intro, o arrastrando el contenido).
+    @State private var tecladoAbierto = false
+
     var body: some View {
         VStack(spacing: 0) {
-            Filete()
-            VStack(spacing: 8) { contenido }
-                .padding(.horizontal, Medida.margen)
-                .padding(.vertical, 12)
+            if !tecladoAbierto {
+                Filete()
+                VStack(spacing: 8) { contenido }
+                    .padding(.horizontal, Medida.margen)
+                    .padding(.vertical, 12)
+            }
         }
+        .frame(maxWidth: .infinity)
         .background(Color.papel)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            tecladoAbierto = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            tecladoAbierto = false
+        }
     }
 }
