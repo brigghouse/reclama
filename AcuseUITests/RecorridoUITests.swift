@@ -24,6 +24,10 @@ final class RecorridoUITests: XCTestCase {
     private func pulsar(_ app: XCUIApplication, _ id: String, espera: TimeInterval = 15) {
         let e = el(app, id)
         XCTAssertTrue(e.waitForExistence(timeout: espera), "No aparece «\(id)»")
+        let captura = XCTAttachment(screenshot: app.screenshot())
+        captura.name = "antes de \(id)"
+        captura.lifetime = .keepAlways
+        add(captura)
         e.tap()
     }
 
