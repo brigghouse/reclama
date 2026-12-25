@@ -1,0 +1,86 @@
+[
+  {
+    "id": "G1",
+    "verificada": true,
+    "revisada": "2026-12-24",
+    "fuentes": [
+      {
+        "titulo": "Reglamento (UE) 2016/679 (RGPD), artículos 15 a 17 y 21",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    ],
+    "es": {
+      "titulo": "Qué derecho te conviene",
+      "cuerpo": "Acuse redacta cuatro tipos de solicitud. Si dudas, empieza por el acceso: con la respuesta sabrás qué tienen y podrás decidir el siguiente paso.\n\n## Acceso (artículo 15)\nPides que te confirmen si tratan datos tuyos y que te den una copia, junto con para qué los usan, a quién los han comunicado, cuánto tiempo los guardan y de dónde los sacaron.\n\n## Rectificación (artículo 16)\nPides que corrijan un dato tuyo que es inexacto o que completen uno que está incompleto.\n\n## Supresión (artículo 17)\nPides que borren tus datos, por ejemplo porque ya no hacen falta para lo que se recogieron o porque retiras tu consentimiento.\n\n> No es un derecho absoluto: la norma prevé casos en los que la empresa puede conservar los datos, por ejemplo para cumplir una obligación legal.\n\n## Oposición (artículo 21)\nPides que dejen de usar tus datos. Si es para publicidad directa, no tienes que dar ningún motivo. En otros casos tienes que explicar los motivos relacionados con tu situación.\n\n## Lo que vale para los cuatro\n- La empresa tiene un mes para responder desde que recibe la solicitud. Puede ampliarlo dos meses más si la solicitud es compleja, pero tiene que avisarte dentro del primer mes.\n- Con carácter general, responder es gratis.\n- Si tiene dudas razonables sobre quién eres, puede pedirte más información."
+    },
+    "en": {
+      "titulo": "Which right suits you",
+      "cuerpo": "Acuse drafts four kinds of request. If in doubt, start with access: the reply will tell you what they hold and you can decide the next step.\n\n## Access (Article 15)\nYou ask them to confirm whether they process data about you and to give you a copy, along with what they use it for, who they have shared it with, how long they keep it and where they got it.\n\n## Rectification (Article 16)\nYou ask them to correct a detail about you that is inaccurate, or to complete one that is incomplete.\n\n## Erasure (Article 17)\nYou ask them to erase your data, for example because it is no longer needed for the purpose it was collected for, or because you withdraw your consent.\n\n> It is not an absolute right: the law sets out cases in which the company may keep the data, for example to comply with a legal obligation.\n\n## Objection (Article 21)\nYou ask them to stop using your data. For direct marketing you do not have to give any reason. In other cases you have to explain the grounds relating to your situation.\n\n## What applies to all four\n- The company has one month to respond from the day it receives the request. It can extend this by two more months if the request is complex, but it has to tell you within the first month.\n- As a general rule, the response is free of charge.\n- If it has reasonable doubts about who you are, it can ask you for more information."
+    }
+  },
+  {
+    "id": "G2",
+    "verificada": true,
+    "revisada": "2026-12-24",
+    "fuentes": [
+      {
+        "titulo": "Agencia Española de Protección de Datos",
+        "url": "https://www.aepd.es"
+      },
+      {
+        "titulo": "Reglamento (UE) 2016/679 (RGPD), artículos 12 y 77",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    ],
+    "es": {
+      "titulo": "No contestan: reclamar ante la AEPD",
+      "cuerpo": "Si la empresa no responde en plazo, o responde y no estás conforme, puedes reclamar ante la Agencia Española de Protección de Datos (AEPD). Acuse no presenta la reclamación ni puede decirte cómo acabará: te explica qué pide la AEPD.\n\n## Antes de reclamar\n- Tienes que haber ejercido antes el derecho ante la empresa. Tu solicitud anotada en Acuse es esa prueba: guarda también el correo enviado.\n- Espera a que venza el plazo. Es de un mes desde que la empresa recibe la solicitud, y puede ampliarse dos meses más si te avisa dentro del primer mes.\n- Si quieres, envía antes una reiteración. Acuse la redacta desde la ficha de la solicitud cuando el plazo ha vencido.\n\n## Qué tienes que aportar\n- Una copia de la solicitud que enviaste.\n- Si te contestaron, una copia de la respuesta.\n\n## Cómo se presenta\nLa reclamación se presenta ante la AEPD por su sede electrónica o por escrito. Entra en la web de la AEPD para ver las opciones vigentes.\n\n## Si es una operadora de telecomunicaciones\nLa AEPD menciona, para estas empresas, la mediación gratuita de AUTOCONTROL como vía previa.\n\n## Después\nAnota en Acuse que has reclamado para que quede en el historial de la solicitud."
+    },
+    "en": {
+      "titulo": "No reply: complaining to the AEPD (Spain)",
+      "cuerpo": "If the company does not respond in time, or responds and you are not satisfied, you can complain to the Spanish data protection authority (Agencia Española de Protección de Datos, AEPD). Acuse does not file the complaint and cannot tell you how it will end: it explains what the AEPD asks for.\n\n## Before you complain\n- You must first have exercised the right with the company. Your request logged in Acuse is that evidence: keep the sent email too.\n- Wait until the time limit has passed. It is one month from the day the company receives the request, and it can be extended by two more months if they tell you within the first month.\n- If you wish, send a reminder first. Acuse drafts it from the request page once the time limit has passed.\n\n## What you need to provide\n- A copy of the request you sent.\n- If they replied, a copy of the reply.\n\n## How to file it\nThe complaint is filed with the AEPD through its online office or in writing. Go to the AEPD website to see the current options.\n\n## If it is a telecoms operator\nFor these companies the AEPD mentions free mediation by AUTOCONTROL as a first step.\n\n## Afterwards\nLog in Acuse that you have complained so that it stays in the request history."
+    }
+  },
+  {
+    "id": "G3",
+    "verificada": false,
+    "revisada": "2026-12-24",
+    "fuentes": [
+      {
+        "titulo": "Information Commissioner's Office: make a complaint",
+        "url": "https://ico.org.uk/make-a-complaint/"
+      }
+    ],
+    "es": {
+      "titulo": "No contestan: reclamar ante el ICO",
+      "cuerpo": "Guía en revisión."
+    },
+    "en": {
+      "titulo": "No reply: complaining to the ICO",
+      "cuerpo": "Guide under review."
+    }
+  },
+  {
+    "id": "G4",
+    "verificada": true,
+    "revisada": "2026-12-24",
+    "fuentes": [
+      {
+        "titulo": "Agencia Española de Protección de Datos",
+        "url": "https://www.aepd.es"
+      },
+      {
+        "titulo": "Reglamento (UE) 2016/679 (RGPD), artículo 12.6",
+        "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679"
+      }
+    ],
+    "es": {
+      "titulo": "Te piden el DNI",
+      "cuerpo": "Esta guía vale para España.\n\n## La regla general\nSegún la AEPD, como regla general no hace falta aportar una copia del DNI para ejercer tus derechos. Por eso las cartas de Acuse no la incluyen.\n\n## Cuándo pueden pedirte algo más\nSi la empresa tiene dudas razonables sobre tu identidad, puede pedirte la información adicional necesaria para confirmarla.\n\n## Qué hacer si te lo piden\n- Anótalo en Acuse: en la ficha de la solicitud, pulsa «Me han respondido» y elige «Me piden que me identifique». El plazo queda en pausa.\n- Contesta a la empresa. Puedes preguntar qué dudas tiene y qué información necesita exactamente.\n- Cuando hayas contestado, anótalo con su fecha. Acuse vuelve a contar el plazo desde ese día."
+    },
+    "en": {
+      "titulo": "They ask for your ID (Spain)",
+      "cuerpo": "This guide applies to Spain.\n\n## The general rule\nAccording to the AEPD, as a general rule you do not need to provide a copy of your identity document to exercise your rights. That is why Acuse letters do not include one.\n\n## When they can ask for more\nIf the company has reasonable doubts about your identity, it can ask you for the additional information needed to confirm it.\n\n## What to do if they ask\n- Log it in Acuse: on the request page, tap \"They have replied\" and choose \"They ask me to prove my identity\". The time limit is paused.\n- Reply to the company. You can ask what doubts it has and exactly what information it needs.\n- Once you have replied, log it with its date. Acuse restarts the count from that day."
+    }
+  }
+]

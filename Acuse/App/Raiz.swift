@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Las tres pestañas de la app (PLAN.md, apartado 3). En el esqueleto cada una está vacía.
+/// Las tres pestañas de la app (PLAN.md, apartado 3).
 enum Pestana: String, CaseIterable, Identifiable {
     case registro
     case guias
@@ -26,39 +26,53 @@ enum Pestana: String, CaseIterable, Identifiable {
 }
 
 struct Raiz: View {
+    @Environment(ModeloApp.self) private var modelo
     @State private var seleccion: Pestana = .registro
 
     var body: some View {
-        TabView(selection: $seleccion) {
-            ForEach(Pestana.allCases) { pestana in
-                NavigationStack {
-                    PantallaPendiente(pestana: pestana)
-                        .navigationTitle(pestana.titulo)
+        Group {
+            if modelo.bienvenidaVista {
+                TabView(selection: $seleccion) {
+                    ForEach(Pestana.allCases) { pestana in
+                        NavigationStack {
+                            contenido(pestana)
+                        }
+                        .tabItem {
+                            Label(pestana.titulo, systemImage: pestana.simbolo)
+                        }
+                        .tag(pestana)
+                    }
                 }
-                .tabItem {
-                    Label(pestana.titulo, systemImage: pestana.simbolo)
-                }
-                .tag(pestana)
+                .tint(Color.tinta)
+            } else {
+                PantallaBienvenida()
             }
+        }
+        .onChange(of: modelo.bienvenidaVista) { _, vista in
+            if !vista { seleccion = .registro }
+        }
+    }
+
+    @ViewBuilder private func contenido(_ pestana: Pestana) -> some View {
+        switch pestana {
+        case .registro: PantallaRegistro()
+        case .guias: PantallaGuias()
+        case .ajustes: PantallaAjustes()
         }
     }
 }
 
-/// Relleno del esqueleto. Cada pantalla real sustituye a esta vista en su tarea del plan.
-private struct PantallaPendiente: View {
-    let pestana: Pestana
-
-    var body: some View {
-        Text("esqueleto.pendiente")
-            .font(.body)
-            .foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
-            .padding()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .accessibilityIdentifier("pantalla.\(pestana.rawValue)")
+extension View {
+    /// Barra de navegación del sistema en modo `inline` sin título visible: el título que se
+    /// ve es la `Cabecera` propia; este se rellena para VoiceOver y para el botón atrás.
+    func tituloDeBarra(_ titulo: String) -> some View {
+        navigationTitle(titulo)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(verbatim: "").accessibilityHidden(true)
+                }
+            }
+            .toolbarBackground(Color.papel, for: .navigationBar)
     }
-}
-
-#Preview {
-    Raiz()
 }

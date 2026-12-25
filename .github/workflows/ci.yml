@@ -39,7 +39,24 @@ jobs:
         run: |
           if [ -f herramientas/validar_propias.py ]; then python3 herramientas/validar_propias.py; fi
 
+  # Comprobación de sintaxis en Linux (segundos, sin cola): si un fichero Swift no se puede
+  # analizar, no se gasta un Mac en descubrirlo.
+  sintaxis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Analizar los fuentes Swift
+        run: |
+          swift --version
+          git ls-files -z 'Acuse/*.swift' 'AcuseTests/*.swift' 'AcuseUITests/*.swift' \
+            | xargs -0 swiftc -frontend -parse
+
   pruebas:
+    needs: sintaxis
     runs-on: macos-26
     timeout-minutes: 40
     steps:
