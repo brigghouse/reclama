@@ -18,6 +18,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Lógica pura en Linux: no hace cola de Mac (ENTORNO.md, «Cola de compilación en Mac»).
+  # Se activa sola cuando exista un Package.swift en la raíz que exponga Acuse/Nucleo
+  # (lo añade el Implementador con T03); hasta entonces termina bien sin hacer nada.
+  nucleo-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Pruebas del núcleo
+        run: |
+          if [ ! -f Package.swift ]; then
+            echo "Todavía no hay Package.swift: nada que probar en Linux." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          swift --version
+          swift test
+
   pruebas:
     runs-on: macos-26
     timeout-minutes: 40
