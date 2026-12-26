@@ -12,8 +12,9 @@ El repositorio se llama `reclama` (nombre provisional del proyecto); la app se l
 
 ## Estado
 
-Esqueleto: la app arranca y muestra tres pestañas vacías (Registro, Guías, Ajustes) en
-español e inglés. Las funciones todavía no están implementadas.
+En desarrollo. La app crea solicitudes (acceso, rectificación, supresión y oposición), propone
+el destinatario, redacta la carta en español o inglés, lleva el registro y calcula plazos
+orientativos. Faltan la exportación y la importación desde Ajustes.
 
 ## Estructura
 
@@ -22,7 +23,6 @@ project.yml          Definición del proyecto (XcodeGen). El .xcodeproj no se gu
 Nucleo/              Paquete AcuseNucleo: plazos, plantillas, empresas, registro, copia (se prueba en Linux)
 Acuse/
   App/               Punto de entrada y raíz con las pestañas
-  Datos/             Modelos SwiftData
   Servicios/         Correo, PDF, avisos locales
   Pantallas/         Una carpeta por pantalla
   Diseno/            Tokens y componentes de interfaz (código Swift)
@@ -49,6 +49,13 @@ No hace falta Mac para contribuir: el flujo `ci` de GitHub Actions genera el pro
 compila para el simulador en `macos-26` y pasa las pruebas unitarias y de interfaz en cada
 push a `main` (o a mano desde la pestaña Actions). El flujo `iphone-lab` abre la app en un
 simulador para verla desde el navegador; solo se lanza a mano.
+
+## Datos de empresas
+
+`empresas.json` sale de [datenanfragen/data](https://github.com/datenanfragen/data) (CC0 1.0), en
+un commit fijado, con `herramientas/importar_empresas.py`. `empresas-propias.json` es un
+suplemento propio de España y Reino Unido: cada canal se ha leído en la política de privacidad
+oficial, cuya URL y fecha van en la ficha (`herramientas/validar_propias.py --en-linea`).
 
 ## Privacidad
 
