@@ -152,7 +152,15 @@ final class VistasUITests: XCTestCase {
         XCTAssertTrue(hecho.waitForExistence(timeout: 20), "No confirma que la copia se ha guardado")
         captura("exportada")
         pulsar(app, "ajustes.importar")
+        // El selector abre en «Recientes», que está vacío: hay que ir a «Explorar» › «En mi iPhone».
         let fichero = app.cells.matching(NSPredicate(format: "label CONTAINS 'acuse-copia'")).firstMatch
+        let explorar = app.buttons["Explorar"].firstMatch
+        if explorar.waitForExistence(timeout: 20) { explorar.tap() }
+        if !fichero.waitForExistence(timeout: 6) {
+            captura("explorar")
+            let enMiIPhone = app.cells.matching(NSPredicate(format: "label CONTAINS 'En mi iPhone'")).firstMatch
+            if enMiIPhone.exists { enMiIPhone.tap() }
+        }
         XCTAssertTrue(fichero.waitForExistence(timeout: 20), "El selector no enseña la copia")
         captura("importar")
         fichero.tap()

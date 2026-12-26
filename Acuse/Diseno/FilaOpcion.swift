@@ -101,6 +101,8 @@ struct FilaConmutador: View {
     @Binding var activo: Bool
     var id: String = ""
 
+    @Environment(\.colorScheme) private var esquema
+
     var body: some View {
         Toggle(isOn: $activo) {
             HStack(spacing: 12) {
@@ -112,7 +114,9 @@ struct FilaConmutador: View {
                 Text(titulo).texto(.cuerpo, .tinta)
             }
         }
-        .tint(Color.tinta)
+        // En oscuro la tinta es casi blanca y el botón blanco no se distinguiría.
+        .tint(esquema == .dark ? Color.azulConmutador : Color.tinta)
+        .padding(.vertical, 6)
         .frame(minHeight: 56)
         .accessibilityIdentifier(id)
     }

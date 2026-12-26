@@ -14,6 +14,8 @@ extension Color {
     static let reglaFuerte = Color("ReglaFuerte")
     static let bermellon = Color("Bermellon")
     static let azulCalco = Color("AzulCalco")
+    /// Conmutador encendido en oscuro: se distingue del fondo y del botón blanco (más de 3:1).
+    static let azulConmutador = Color(red: 0x4A / 255, green: 0x6F / 255, blue: 0xA8 / 255)
 }
 
 /// Texto de ayuda: `Tinta3`, que con «Aumentar contraste» pasa a `Tinta2` (DISENO.md 5.2).

@@ -159,6 +159,7 @@ struct PasoCarta: View {
             }
         }
         .disabled(modelo.desactualizada)
+        .opacity(modelo.desactualizada ? 0.4 : 1)
     }
 
     private func confirmacion(_ s: FichaSolicitud) -> some View {
