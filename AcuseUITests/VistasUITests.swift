@@ -211,9 +211,20 @@ final class VistasUITests: XCTestCase {
         XCTAssertTrue(fichero.waitForExistence(timeout: 20), "El selector no enseña la copia")
         sleep(2)
         captura("importar")
-        fichero.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+        // «Recientes» sigue debajo de «Explorar» y también puede tener el fichero: se toca el que se ve.
         let confirmar = app.buttons["Importar"].firstMatch
-        if !confirmar.waitForExistence(timeout: 8), fichero.exists { fichero.tap() }
+        let copias = app.cells.matching(NSPredicate(format: "label CONTAINS 'acuse-copia'")).allElementsBoundByIndex
+        let nota = XCTAttachment(string: copias.map { "\($0.label) \($0.frame) \($0.isHittable)" }.joined(separator: "\n"))
+        nota.name = "copias en el selector"
+        nota.lifetime = .keepAlways
+        add(nota)
+        for copia in copias where copia.isHittable && !confirmar.exists {
+            copia.tap()
+            _ = confirmar.waitForExistence(timeout: 6)
+        }
+        if !confirmar.exists {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.29)).tap()
+        }
         XCTAssertTrue(confirmar.waitForExistence(timeout: 20), "No enseña lo que trae la copia antes de importar")
         captura("importar pregunta")
         confirmar.tap()

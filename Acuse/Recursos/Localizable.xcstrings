@@ -1786,6 +1786,23 @@
         }
       }
     },
+    "enviada.corto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have you sent it?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Enviada?"
+          }
+        }
+      }
+    },
     "enviada.fecha": {
       "extractionState": "manual",
       "localizations": {

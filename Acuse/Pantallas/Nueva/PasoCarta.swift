@@ -69,6 +69,7 @@ struct PasoCarta: View {
         .sheet(isPresented: $preguntar, onDismiss: { if modelo.terminada { alTerminar() } }) {
             HojaEnviada(fecha: $fechaEnvio, recordar: $recordar, hoy: app.hoy, anotar: anotar)
                 .presentationDetents([.medium, .large])
+                .presentationBackground(Color(.systemGroupedBackground))
         }
         .alert(L("correo.sinMail.titulo"), isPresented: $sinMail) {
             if let mailto {
@@ -217,7 +218,7 @@ struct HojaEnviada: View {
                     Pie(L("enviada.texto"))
                 }
             }
-            .navigationTitle(L("enviada.titulo"))
+            .navigationTitle(L("enviada.corto"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

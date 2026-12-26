@@ -140,6 +140,8 @@ struct FilaSolicitud: View {
                     .font(.subheadline)
                     .foregroundStyle(aspecto.pasado ? Color.alerta : Color.secundario)
             }
+            // Todos los separadores empiezan donde el texto, sea cual sea el contenido del anillo.
+            .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
         }
         .padding(.vertical, 5)
         .accessibilityElement(children: .ignore)

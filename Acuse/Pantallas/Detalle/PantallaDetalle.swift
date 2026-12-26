@@ -80,6 +80,7 @@ struct PantallaDetalle: View {
                 hojaContestado = false
             }
             .presentationDetents([.medium, .large])
+            .presentationBackground(Color(.systemGroupedBackground))
         }
         .sheet(item: $reiteracion) { preparada in
             HojaReiteracion(solicitud: s, carta: preparada.carta) {
