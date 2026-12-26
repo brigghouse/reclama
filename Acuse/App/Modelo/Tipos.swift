@@ -115,6 +115,8 @@ struct FichaSolicitud: Identifiable, Codable, Sendable, Hashable {
     var eventos: [FichaEvento] = []
     /// Quién firma la carta: sirve para reiterarla aunque no se recuerden «Mis datos».
     var remitente: FichaPerfil?
+    /// Solo en borradores: lo elegido para redactar la carta.
+    var detalles: FichaDetalles?
 
     var resumenDerecho: String { L("solicitud.derecho", derecho.nombre, derecho.articulo) }
 }
@@ -200,4 +202,37 @@ enum ErrorAcuse: Error, Sendable, Equatable {
     case noExiste
     case almacen(String)
     case plantilla(String)
+}
+
+/// Lo que se eligió al redactar un borrador; hace falta para volver a redactarlo igual.
+struct FichaDetalles: Codable, Sendable, Hashable {
+    var marcas: [String] = []
+    var datoIncorrecto = ""
+    var datoCorrecto = ""
+    var suprimirTodo = true
+    var datosASuprimir = ""
+    var publicidadDirecta = true
+    var motivo = ""
+    var cartaAnterior = false
+}
+
+/// Lo que trae una copia, para enseñarlo antes de importarla.
+struct ResumenCopia: Sendable, Equatable {
+    var fecha: Date
+    var solicitudes: Int
+    var traePerfil: Bool
+}
+
+struct ResumenImportacion: Sendable, Equatable {
+    var anadidas: Int
+    var duplicadas: Int
+    var renumeradas: Int
+    var perfilImportado: Bool
+}
+
+/// Por qué no se puede importar un fichero. Cada caso tiene su texto.
+enum ErrorImportacion: String, Error, Equatable, Sendable {
+    case demasiadoGrande, noEsCopia, versionNueva, danada, ilegible
+
+    var texto: String { L("importar.error.\(rawValue)") }
 }

@@ -33,6 +33,15 @@ struct PasoCarta: View {
             if let error = modelo.error {
                 Aviso(error, error: true).padding(.bottom, 12)
             }
+            if modelo.desactualizada {
+                Aviso(texto: L("nueva.carta.desactualizada"), error: true) {
+                    BotonTexto(L("nueva.carta.redactarOtra"), id: "nueva.redactarOtra") {
+                        modelo.redactar(con: app, forzar: true)
+                    }
+                    BotonTexto(L("nueva.carta.conservar"), id: "nueva.conservar") { modelo.conservarTexto() }
+                }
+                .padding(.bottom, 12)
+            }
             Campo(rotulo: L("nueva.carta.asunto"), texto: $modelo.asunto, id: "nueva.asunto", multilinea: true)
             HStack(alignment: .center, spacing: 12) {
                 Segmentos(
@@ -60,7 +69,7 @@ struct PasoCarta: View {
                     .accessibilityLabel(L("nueva.carta.accesible"))
                     .accessibilityIdentifier("nueva.carta")
             }
-            Text(L("nueva.carta.para", modelo.destinatarioCorreo.isEmpty ? L("nueva.carta.sinCorreo") : modelo.destinatarioCorreo))
+            Text(L("nueva.carta.para", modelo.resumenDestinatario))
                 .texto(.dato, .tinta2)
                 .padding(.top, 8)
             if sinMail {
@@ -86,7 +95,18 @@ struct PasoCarta: View {
                 if let registrada {
                     confirmacion(registrada)
                 } else {
-                    BotonPrincipal(L("nueva.enviarCorreo"), id: "nueva.enviarCorreo") { enviarPorCorreo() }
+                    Group {
+                        if !modelo.destinatarioCorreo.isEmpty {
+                            BotonPrincipal(L("nueva.enviarCorreo"), id: "nueva.enviarCorreo") { enviarPorCorreo() }
+                        } else if let formulario = modelo.formulario {
+                            BotonPrincipal(L("nueva.abrirFormulario.largo"), id: "nueva.abrirFormulario") {
+                                abrir(formulario)
+                            }
+                        } else {
+                            BotonPrincipal(L("nueva.pdf.largo"), id: "nueva.pdf.principal") { exportarPDF() }
+                        }
+                    }
+                    .disabled(modelo.desactualizada)
                     if !grande { accionesSecundarias }
                 }
             }
@@ -109,7 +129,10 @@ struct PasoCarta: View {
             )
             .ignoresSafeArea()
         }
-        .sheet(item: $pdf, onDismiss: { preguntar = true }) { fichero in
+        .sheet(item: $pdf, onDismiss: {
+            PDFCarta.limpiar()
+            preguntar = true
+        }) { fichero in
             HojaCompartir(elementos: [fichero.url])
         }
         .sheet(isPresented: $preguntar) {
@@ -127,14 +150,13 @@ struct PasoCarta: View {
         disposicion {
             BotonSecundario(L("nueva.copiar"), simbolo: "doc.on.doc", id: "nueva.copiar") { copiar() }
             BotonSecundario(L("nueva.pdf"), simbolo: "arrow.down.doc", id: "nueva.pdf") { exportarPDF() }
-            if let formulario = modelo.formulario {
+            if let formulario = modelo.formulario, !modelo.destinatarioCorreo.isEmpty {
                 BotonSecundario(L("nueva.abrirFormulario"), simbolo: "safari", id: "nueva.abrirFormulario") {
-                    Portapapeles.copiar(modelo.cuerpo)
-                    abrirURL(formulario)
-                    preguntar = true
+                    abrir(formulario)
                 }
             }
         }
+        .disabled(modelo.desactualizada)
     }
 
     private func confirmacion(_ s: FichaSolicitud) -> some View {
@@ -163,7 +185,16 @@ struct PasoCarta: View {
 
     // MARK: Acciones
 
+    private func abrir(_ formulario: URL) {
+        modelo.canalUsado = .formulario
+        modelo.guardarBorrador(en: app)
+        Portapapeles.copiar(modelo.cuerpo)
+        abrirURL(formulario)
+        preguntar = true
+    }
+
     private func enviarPorCorreo() {
+        modelo.canalUsado = nil
         guard modelo.guardarBorrador(en: app) != nil else { return }
         copiada = false
         if app.entorno.correoSimulado {

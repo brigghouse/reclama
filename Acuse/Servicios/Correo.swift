@@ -31,7 +31,9 @@ enum Correo {
     /// Comprobación ligera de forma: algo@algo.algo, sin espacios.
     static func pareceCorreo(_ texto: String) -> Bool {
         let t = texto.trimmingCharacters(in: .whitespaces)
-        guard !t.contains(" "), let arroba = t.firstIndex(of: "@"), arroba != t.startIndex else { return false }
+        // Sin separadores ni parámetros: «a@b.com,c@d.com» añadiría un destinatario.
+        guard t.rangeOfCharacter(from: CharacterSet(charactersIn: " ,;:<>()[]\\\"?&").union(.whitespacesAndNewlines)) == nil,
+              let arroba = t.firstIndex(of: "@"), arroba != t.startIndex else { return false }
         let dominio = t[t.index(after: arroba)...]
         guard !dominio.contains("@"), let punto = dominio.lastIndex(of: "."), punto != dominio.startIndex else { return false }
         return dominio.index(after: punto) != dominio.endIndex

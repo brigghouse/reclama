@@ -95,6 +95,7 @@ public enum MaquinaEstados {
             s.estado = .enviada
             s.fechaEnvio = fecha
             s.fechaBase = fecha
+            s.detalles = nil
             tipo = .enviada
 
         case .pidenIdentificacion(let fecha):

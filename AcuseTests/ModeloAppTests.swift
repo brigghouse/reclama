@@ -216,4 +216,152 @@ final class ModeloAppTests: XCTestCase {
         XCTAssertTrue(app.solicitudes.isEmpty)
         XCTAssertFalse(app.bienvenidaVista)
     }
+
+    // MARK: Carta con datos equivocados
+
+    /// Retomar un borrador y cambiar el idioma no puede convertir «solo mi teléfono» en «todo».
+    @MainActor
+    func testRetomarUnBorradorConservaLoQueSePide() throws {
+        let (app, _) = modelo()
+        let m = nueva(en: app, derecho: .supresion)
+        m.suprimirTodo = false
+        m.datosASuprimir = "Mi teléfono"
+        m.redactar(con: app)
+        let borrador = try XCTUnwrap(m.guardarBorrador(en: app))
+        let otro = ModeloNueva(regimen: .rgpdUE, idioma: "es", perfil: nil, borrador: borrador)
+        otro.idioma = "en"
+        otro.redactar(con: app)
+        XCTAssertTrue(otro.cuerpo.contains("Mi teléfono"), otro.cuerpo)
+        XCTAssertTrue(otro.asunto.contains("Article 17"))
+        XCTAssertFalse(otro.desactualizada)
+    }
+
+    /// Una carta editada no se pisa, pero si cambia el destinatario se avisa y no se da por buena.
+    @MainActor
+    func testCartaEditadaYDestinatarioNuevo() throws {
+        let (app, _) = modelo()
+        let m = nueva(en: app)
+        m.redactar(con: app)
+        m.cuerpo += "\nAñadido mío"
+        m.redactar(con: app)
+        XCTAssertFalse(m.desactualizada, "Sin cambiar datos no hay nada que avisar")
+        m.manualNombre = "Otra Empresa"
+        m.redactar(con: app)
+        XCTAssertTrue(m.desactualizada)
+        XCTAssertTrue(m.cuerpo.contains("Añadido mío"))
+        // El aviso sobrevive a guardar el borrador y volver.
+        let borrador = try XCTUnwrap(m.guardarBorrador(en: app))
+        let otro = ModeloNueva(regimen: .rgpdUE, idioma: "es", perfil: nil, borrador: borrador)
+        XCTAssertTrue(otro.desactualizada)
+        otro.redactar(con: app, forzar: true)
+        XCTAssertFalse(otro.desactualizada)
+        XCTAssertTrue(otro.cuerpo.contains("Otra Empresa"))
+        XCTAssertFalse(otro.cuerpo.contains("Empresa de Prueba"))
+        m.conservarTexto()
+        m.redactar(con: app)
+        XCTAssertFalse(m.desactualizada)
+    }
+
+    /// Una vez anotada, el flujo que sigue en pantalla no puede devolverla a borrador.
+    @MainActor
+    func testLaSolicitudAnotadaNoVuelveABorrador() throws {
+        let (app, _) = modelo()
+        let m = nueva(en: app)
+        m.redactar(con: app)
+        let s = try XCTUnwrap(m.marcarEnviada(en: app, fecha: app.hoy))
+        XCTAssertTrue(m.terminada)
+        XCTAssertNil(m.guardarBorrador(en: app))
+        XCTAssertEqual(app.solicitud(s.id)?.estado, .enviada)
+        XCTAssertNil(app.solicitud(s.id)?.detalles)
+    }
+
+    /// El número de cliente de una empresa no se propone en la carta a otra.
+    @MainActor
+    func testElNumeroDeClienteNoPasaAOtraEmpresa() throws {
+        let (app, _) = modelo()
+        let m = nueva(en: app)
+        m.remitente.otrosDatos = "Cliente 12345"
+        m.recordar = true
+        m.redactar(con: app)
+        XCTAssertTrue(m.cuerpo.contains("Cliente 12345"))
+        let s = try XCTUnwrap(m.guardarBorrador(en: app))
+        XCTAssertEqual(s.remitente?.otrosDatos, "Cliente 12345")
+        XCTAssertEqual(app.nucleo.perfil()?.nombre, "Ana Ejemplo")
+        XCTAssertEqual(app.nucleo.perfil()?.otrosDatos, "")
+        let conOtros = FichaPerfil(nombre: "Ana", otrosDatos: "Cliente 12345")
+        XCTAssertEqual(ModeloNueva(regimen: .rgpdUE, idioma: "es", perfil: conOtros, borrador: nil).remitente.otrosDatos, "")
+    }
+
+    // MARK: Copia
+
+    @MainActor
+    func testExportarEImportar() throws {
+        let (origen, _) = modelo()
+        let m = nueva(en: origen)
+        m.recordar = true
+        m.redactar(con: origen)
+        _ = try XCTUnwrap(m.marcarEnviada(en: origen, fecha: origen.hoy))
+        let datos = try XCTUnwrap(origen.exportar()).datos
+        let (destino, _) = modelo()
+        XCTAssertEqual(try destino.nucleo.leerCopia(datos).solicitudes, 1)
+        XCTAssertTrue(try destino.nucleo.leerCopia(datos).traePerfil)
+        XCTAssertTrue(destino.solicitudes.isEmpty, "Leer no importa")
+        XCTAssertEqual(destino.importar(datos), .success(ResumenImportacion(anadidas: 1, duplicadas: 0, renumeradas: 0, perfilImportado: true)))
+        XCTAssertEqual(destino.solicitudes.first?.destinatarioNombre, "Empresa de Prueba")
+        XCTAssertEqual(destino.importar(datos), .success(ResumenImportacion(anadidas: 0, duplicadas: 1, renumeradas: 0, perfilImportado: false)))
+    }
+
+    @MainActor
+    func testFicherosAjenosNoCambianNada() throws {
+        let (app, _) = modelo()
+        XCTAssertEqual(app.importar(Data("hola".utf8)), .failure(.noEsCopia))
+        XCTAssertEqual(app.importar(Data(#"{"version":9}"#.utf8)), .failure(.versionNueva))
+        XCTAssertEqual(app.importar(Data(#"{"version":1,"exportado":"2026-01-01T00:00:00Z","solicitudes":[{}]}"#.utf8)), .failure(.danada))
+        XCTAssertTrue(app.solicitudes.isEmpty)
+
+        let carpeta = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: carpeta) }
+        XCTAssertThrowsError(try LectorCopia.leer(carpeta)) { XCTAssertEqual($0 as? ErrorImportacion, .ilegible) }
+        let grande = carpeta.appendingPathComponent("grande.json")
+        try Data(count: LectorCopia.limite + 1).write(to: grande)
+        XCTAssertThrowsError(try LectorCopia.leer(grande)) { XCTAssertEqual($0 as? ErrorImportacion, .demasiadoGrande) }
+        let vacio = carpeta.appendingPathComponent("vacio.json")
+        try Data().write(to: vacio)
+        XCTAssertThrowsError(try app.nucleo.leerCopia((try? LectorCopia.leer(vacio)) ?? Data()))
+    }
+
+    /// Todas las claves que se usan con plural o por caso existen en los dos idiomas.
+    func testTextosDeLaCopia() throws {
+        for idioma in ["es", "en"] {
+            let ruta = try XCTUnwrap(Bundle.main.path(forResource: idioma, ofType: "lproj"))
+            let paquete = try XCTUnwrap(Bundle(path: ruta))
+            let casos = [ErrorImportacion.demasiadoGrande, .noEsCopia, .versionNueva, .danada, .ilegible]
+            let claves = casos.map { "importar.error.\($0.rawValue)" }
+                + ["resumen", "anadidas", "duplicadas", "renumeradas"].flatMap { ["importar.\($0).uno", "importar.\($0).otros"] }
+            for clave in claves {
+                XCTAssertNotEqual(paquete.localizedString(forKey: clave, value: nil, table: nil), clave, idioma)
+            }
+        }
+    }
+
+    // MARK: Privacidad
+
+    @MainActor
+    func testLaCortinaTapaYSeRetira() {
+        let cortina = Cortina()
+        cortina.poner()
+        XCTAssertEqual(cortina.ventana?.isHidden, false)
+        XCTAssertGreaterThan(cortina.ventana?.windowLevel.rawValue ?? 0, UIWindow.Level.alert.rawValue)
+        cortina.quitar()
+        XCTAssertNil(cortina.ventana)
+    }
+
+    @MainActor
+    func testLosPDFTemporalesSeBorran() throws {
+        let url = try XCTUnwrap(PDFCarta.fichero(numero: "2026/0009", asunto: "A", cuerpo: "B", pieFirma: "C"))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+        PDFCarta.limpiar()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
+    }
 }

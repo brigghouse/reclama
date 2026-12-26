@@ -9,6 +9,7 @@ struct AcuseApp: App {
             Raiz()
                 .environment(modelo)
                 .task {
+                    PDFCarta.limpiar()
                     await modelo.refrescarPermisoAvisos()
                     modelo.reprogramarAvisos()
                 }

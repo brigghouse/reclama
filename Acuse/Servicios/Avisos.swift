@@ -74,13 +74,15 @@ final class AvisosDelSistema: ServicioAvisos {
     }
 
     func pedirPermiso() async -> Bool {
-        (try? await centro.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        (try? await centro.requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
     func reprogramar(_ avisos: [AvisoProgramado]) async {
         let pendientes = await centro.pendingNotificationRequests()
         let propios = pendientes.map(\.identifier).filter { $0.hasPrefix("acuse.") }
         centro.removePendingNotificationRequests(withIdentifiers: propios)
+        // Los ya mostrados pueden llevar el nombre de una empresa que se acaba de borrar.
+        centro.removeAllDeliveredNotifications()
         guard await permiso() == .concedido else { return }
         let calendario = Calendar.current
         for aviso in avisos {

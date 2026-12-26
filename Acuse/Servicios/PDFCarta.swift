@@ -53,6 +53,16 @@ enum PDFCarta {
         }
     }
 
+    /// Borra los PDF temporales: llevan los datos de quien firma. Se llama al cerrar la hoja de
+    /// compartir, al arrancar y en «Borrar todo».
+    static func limpiar() {
+        let carpeta = FileManager.default.temporaryDirectory
+        let ficheros = (try? FileManager.default.contentsOfDirectory(at: carpeta, includingPropertiesForKeys: nil)) ?? []
+        for url in ficheros where url.lastPathComponent.hasPrefix("acuse-") && url.pathExtension == "pdf" {
+            try? FileManager.default.removeItem(at: url)
+        }
+    }
+
     /// Escribe el PDF en la carpeta temporal y devuelve su URL para compartirlo.
     static func fichero(numero: String, asunto: String, cuerpo: String, pieFirma: String) -> URL? {
         let nombre = "acuse-" + numero.replacingOccurrences(of: "/", with: "-") + ".pdf"

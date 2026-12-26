@@ -278,6 +278,18 @@ final class PlantillasTests: XCTestCase {
         XCTAssertTrue(carta.cuerpo.contains("20 February 2026"))
         // Si la solicitud guarda quién la firmó, firma esa persona aunque no haya perfil.
         s.remitente = Perfil(nombre: "Ana Ejemplo")
+        XCTAssertTrue(carta.cuerpo.contains("one-month"))
+        var larga = s
+        larga.prorrogada = true
+        for (regimen, idioma) in [(Regimen.rgpdUE, IdiomaCarta.es), (.rgpdUE, .en), (.ukGDPR, .es), (.ukGDPR, .en)] {
+            larga.regimen = regimen
+            larga.idiomaCarta = idioma
+            let cuerpo = try plantillas.reiteracion(
+                de: larga, perfil: Perfil(nombre: "Lucy Smith"), fecha: Apoyo.fecha(2026, 5, 20), calendario: cal
+            ).cuerpo
+            XCTAssertTrue(cuerpo.contains(idioma == .es ? "incluida la prórroga" : "including the extension"))
+            XCTAssertFalse(cuerpo.contains("one-month") || cuerpo.contains("plazo de un mes"), "Con prórroga no venció «un mes»")
+        }
         let sinPerfil = try plantillas.reiteracion(de: s, perfil: Perfil(), fecha: Apoyo.fecha(2026, 2, 20), calendario: cal)
         XCTAssertTrue(sinPerfil.cuerpo.hasSuffix("Ana Ejemplo"))
     }

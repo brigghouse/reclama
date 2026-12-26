@@ -53,6 +53,8 @@ final class NucleoReal: NucleoAcuse {
             return try cambio()
         } catch let error as ErrorAcuse {
             throw error
+        } catch let error as ErrorImportacion {
+            throw error
         } catch is ErrorTransicion {
             throw ErrorAcuse.transicionInvalida
         } catch ErrorAlmacen.noExiste {
@@ -211,6 +213,47 @@ final class NucleoReal: NucleoAcuse {
     func guardarPerfil(_ perfil: FichaPerfil?) throws {
         try traducir { try almacen().guardarPerfil(perfil.map(Self.perfil)) }
     }
+
+    // MARK: Copia
+
+    func exportarCopia(fecha: Date) throws -> Data {
+        try traducir { try almacen().exportar(fecha: fecha) }
+    }
+
+    func nombreDeCopia(fecha: Date) -> String {
+        Exportador.nombreFichero(fecha: fecha, calendario: calendario)
+    }
+
+    func leerCopia(_ datos: Data) throws -> ResumenCopia {
+        let copia = try Self.copia { try Importador.leer(datos) }
+        return ResumenCopia(
+            fecha: copia.exportado, solicitudes: copia.solicitudes.count,
+            traePerfil: !(copia.perfil?.estaVacio ?? true)
+        )
+    }
+
+    func importarCopia(_ datos: Data) throws -> ResumenImportacion {
+        try traducir {
+            let r = try Self.copia { try almacen().importar(datos, calendario: calendario) }
+            return ResumenImportacion(
+                anadidas: r.anadidas, duplicadas: r.duplicadas, renumeradas: r.renumeradas,
+                perfilImportado: r.perfilImportado
+            )
+        }
+    }
+
+    private static func copia<T>(_ lectura: () throws -> T) throws -> T {
+        do {
+            return try lectura()
+        } catch let error as ErrorCopia {
+            switch error {
+            case .demasiadoGrande: throw ErrorImportacion.demasiadoGrande
+            case .jsonInvalido: throw ErrorImportacion.noEsCopia
+            case .versionDesconocida: throw ErrorImportacion.versionNueva
+            case .contenidoInvalido: throw ErrorImportacion.danada
+            }
+        }
+    }
 }
 
 // MARK: - Conversión de tipos
@@ -285,7 +328,14 @@ extension NucleoReal {
             eventos: s.eventos.map {
                 FichaEvento(id: $0.id, fecha: $0.fecha, tipo: TipoEvento(rawValue: $0.tipo.rawValue) ?? .nota, nota: $0.nota)
             },
-            remitente: s.remitente.map(Self.ficha)
+            remitente: s.remitente.map(Self.ficha),
+            detalles: s.detalles.map {
+                FichaDetalles(
+                    marcas: $0.marcas, datoIncorrecto: $0.datoIncorrecto, datoCorrecto: $0.datoCorrecto,
+                    suprimirTodo: $0.suprimirTodo, datosASuprimir: $0.datosASuprimir,
+                    publicidadDirecta: $0.publicidadDirecta, motivo: $0.motivo, cartaAnterior: $0.cartaAnterior
+                )
+            }
         )
     }
 
@@ -306,7 +356,14 @@ extension NucleoReal {
             eventos: s.eventos.map {
                 Evento(id: $0.id, fecha: $0.fecha, tipo: AcuseNucleo.TipoEvento(rawValue: $0.tipo.rawValue) ?? .nota, nota: $0.nota)
             },
-            remitente: s.remitente.map(perfil)
+            remitente: s.remitente.map(perfil),
+            detalles: s.detalles.map {
+                DetallesCarta(
+                    marcas: $0.marcas, datoIncorrecto: $0.datoIncorrecto, datoCorrecto: $0.datoCorrecto,
+                    suprimirTodo: $0.suprimirTodo, datosASuprimir: $0.datosASuprimir,
+                    publicidadDirecta: $0.publicidadDirecta, motivo: $0.motivo, cartaAnterior: $0.cartaAnterior
+                )
+            }
         )
     }
 }

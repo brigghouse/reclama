@@ -70,7 +70,8 @@ struct PantallaDetalle: View {
             .padding(.top, 48)
         }
         .sheet(isPresented: $hojaRespuesta) {
-            HojaRespuesta(hoy: app.hoy, desde: s.fechaEnvio, prorrogada: s.prorrogada) { tipo, fecha, nota in
+            HojaRespuesta(hoy: app.hoy, desde: s.fechaEnvio, prorrogada: s.prorrogada,
+                          finPrimerMes: finPrimerMes(s)) { tipo, fecha, nota in
                 app.cambiar { try $0.anotarRespuesta(id: s.id, tipo: tipo, fecha: fecha, nota: nota) }
                 hojaRespuesta = false
             }
@@ -79,7 +80,8 @@ struct PantallaDetalle: View {
         .sheet(isPresented: $hojaContestado) {
             HojaFecha(
                 titulo: L("contestado.titulo"), texto: L("contestado.texto"), boton: L("contestado.anotar"),
-                idBoton: "contestado.anotar", hoy: app.hoy, desde: s.fechaEnvio
+                idBoton: "contestado.anotar", hoy: app.hoy,
+                desde: s.eventos.last { $0.tipo == .pidenIdentificacion || $0.tipo == .pidenAclaracion }?.fecha ?? s.fechaEnvio
             ) { fecha in
                 app.cambiar { try $0.anotarContestacionDelUsuario(id: s.id, fecha: fecha) }
                 hojaContestado = false
@@ -103,7 +105,7 @@ struct PantallaDetalle: View {
             }
             .tint(Color.tinta)
         }
-        .sheet(item: $pdf) { fichero in
+        .sheet(item: $pdf, onDismiss: { PDFCarta.limpiar() }) { fichero in
             HojaCompartir(elementos: [fichero.url])
         }
         .fullScreenCover(isPresented: $continuarBorrador) {
@@ -268,6 +270,14 @@ struct PantallaDetalle: View {
         }
     }
 
+    /// Último día para comunicar una prórroga: el vencimiento del primer mes.
+    private func finPrimerMes(_ s: FichaSolicitud) -> Date? {
+        var sinProrroga = s
+        sinProrroga.estado = .enviada
+        sinProrroga.prorrogada = false
+        return app.plazo(sinProrroga).vencimiento
+    }
+
     private func cerrar(_ s: FichaSolicitud) {
         app.cambiar { try $0.cerrar(id: s.id, fecha: app.hoy) }
     }
@@ -297,7 +307,8 @@ struct PantallaDetalle: View {
             FilaConmutador(
                 titulo: L("detalle.recordatorio"), simbolo: "bell",
                 activo: Binding(
-                    get: { s.recordatorioActivo },
+                    // Sin permiso no sonará: tampoco se enseña como activo (copia importada, iPhone nuevo).
+                    get: { s.recordatorioActivo && app.permisoAvisos == .concedido },
                     set: { valor in Task { await app.fijarRecordatorio(s.id, activo: valor) } }
                 ),
                 id: "detalle.recordatorio"

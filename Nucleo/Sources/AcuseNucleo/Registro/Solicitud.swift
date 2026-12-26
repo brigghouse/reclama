@@ -71,6 +71,36 @@ public struct Perfil: Codable, Equatable, Hashable, Sendable {
     }
 }
 
+/// Lo que el usuario eligió para redactar un borrador. Sin esto, al retomarlo la carta se volvía a
+/// redactar con los valores por defecto (por ejemplo, «todos mis datos» en vez de «solo algunos»).
+/// Se borra al anotar el envío: la carta ya lo contiene.
+public struct DetallesCarta: Codable, Equatable, Hashable, Sendable {
+    public var marcas: [String]
+    public var datoIncorrecto: String
+    public var datoCorrecto: String
+    public var suprimirTodo: Bool
+    public var datosASuprimir: String
+    public var publicidadDirecta: Bool
+    public var motivo: String
+    /// El usuario editó la carta y después cambió datos: el texto puede no corresponder.
+    public var cartaAnterior: Bool
+
+    public init(
+        marcas: [String] = [], datoIncorrecto: String = "", datoCorrecto: String = "",
+        suprimirTodo: Bool = true, datosASuprimir: String = "", publicidadDirecta: Bool = true, motivo: String = "",
+        cartaAnterior: Bool = false
+    ) {
+        self.marcas = marcas
+        self.datoIncorrecto = datoIncorrecto
+        self.datoCorrecto = datoCorrecto
+        self.suprimirTodo = suprimirTodo
+        self.datosASuprimir = datosASuprimir
+        self.publicidadDirecta = publicidadDirecta
+        self.motivo = motivo
+        self.cartaAnterior = cartaAnterior
+    }
+}
+
 /// Una solicitud del registro (PLAN 4.1).
 public struct Solicitud: Codable, Identifiable, Equatable, Hashable, Sendable {
     public var id: UUID
@@ -102,6 +132,8 @@ public struct Solicitud: Codable, Identifiable, Equatable, Hashable, Sendable {
     public var eventos: [Evento]
     /// Quién firmó la carta. Hace falta para reiterarla aunque no se guarde «Mis datos».
     public var remitente: Perfil?
+    /// Solo en borradores.
+    public var detalles: DetallesCarta?
 
     public init(
         id: UUID = UUID(),
@@ -127,7 +159,8 @@ public struct Solicitud: Codable, Identifiable, Equatable, Hashable, Sendable {
         resultado: Resultado? = nil,
         notas: String = "",
         eventos: [Evento] = [],
-        remitente: Perfil? = nil
+        remitente: Perfil? = nil,
+        detalles: DetallesCarta? = nil
     ) {
         self.id = id
         self.numeroRegistro = numeroRegistro
@@ -153,6 +186,7 @@ public struct Solicitud: Codable, Identifiable, Equatable, Hashable, Sendable {
         self.notas = notas
         self.eventos = eventos
         self.remitente = remitente
+        self.detalles = detalles
     }
 
     /// Verdadero si alguna vez se anotó una respuesta del responsable.

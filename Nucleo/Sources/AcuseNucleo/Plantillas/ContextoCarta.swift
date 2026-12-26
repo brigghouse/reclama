@@ -35,6 +35,8 @@ public struct ContextoCarta: Equatable, Sendable {
     public var fechaSolicitud: Date?
     public var numeroRegistro: String
     public var derechoOriginal: Derecho?
+    /// Reiteración: la empresa comunicó una prórroga, así que lo vencido no es «un mes».
+    public var prorrogada = false
 
     public init(
         fecha: Date,
@@ -153,6 +155,8 @@ public struct ContextoCarta: Equatable, Sendable {
             "publicidad_directa": publicidadDirecta,
             "oposicion_general": !publicidadDirecta,
             "tiene_motivo": !publicidadDirecta && hayMotivo,
+            "prorrogada": prorrogada,
+            "sin_prorroga": !prorrogada,
         ]
     }
 }
@@ -223,6 +227,7 @@ public struct Plantillas: Sendable {
         contexto.fechaSolicitud = solicitud.fechaEnvio ?? solicitud.fechaCreacion
         contexto.numeroRegistro = solicitud.numeroRegistro
         contexto.derechoOriginal = solicitud.derecho
+        contexto.prorrogada = solicitud.prorrogada
         return try carta(.reiteracion, regimen: solicitud.regimen, idioma: solicitud.idiomaCarta, contexto: contexto, calendario: calendario)
     }
 }

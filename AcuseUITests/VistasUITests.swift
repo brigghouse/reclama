@@ -1,0 +1,234 @@
+import XCTest
+
+/// Recorre las pantallas con el directorio real y guarda una captura en cada paso, en los modos en
+/// los que suelen romperse: inglés, oscuro y letra grande. No se envía nada: se queda en la carta.
+final class VistasUITests: XCTestCase {
+    private static let letraGrande = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+
+    @MainActor
+    private func arrancar(_ extra: [String] = [], idioma: String = "es", region: String = "es_ES") -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments += [
+            "-pruebasUI", "-saltarBienvenida", "-correoSimulado", "-fechaFija", "2026-03-15",
+            "-AppleLanguages", "(\(idioma))", "-AppleLocale", region,
+        ] + extra
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    private func el(_ app: XCUIApplication, _ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    @MainActor
+    private func captura(_ nombre: String) {
+        let foto = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        foto.name = nombre
+        foto.lifetime = .keepAlways
+        add(foto)
+    }
+
+    /// Baja hasta que el elemento se pueda tocar.
+    @MainActor
+    private func pulsar(_ app: XCUIApplication, _ id: String, espera: TimeInterval = 20) {
+        let e = el(app, id)
+        XCTAssertTrue(e.waitForExistence(timeout: espera), "No aparece «\(id)»")
+        var intentos = 0
+        while !e.isHittable && intentos < 8 {
+            app.swipeUp()
+            intentos += 1
+        }
+        e.tap()
+    }
+
+    @MainActor
+    private func escribir(_ app: XCUIApplication, _ id: String, _ texto: String) {
+        pulsar(app, id)
+        el(app, id).typeText(texto + "\n")
+    }
+
+    @MainActor
+    private func bajar(_ app: XCUIApplication, _ nombre: String, veces: Int) {
+        captura("\(nombre) 0")
+        for i in 1...veces {
+            app.swipeUp()
+            captura("\(nombre) \(i)")
+        }
+    }
+
+    @MainActor
+    private func recorrer(_ app: XCUIApplication, _ modo: String, pestanas: [String], bajadas: Int) {
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
+        captura("\(modo) registro")
+        pulsar(app, "registro.fila.2026/0002")
+        XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
+        bajar(app, "\(modo) detalle", veces: bajadas)
+        app.navigationBars.buttons.firstMatch.tap()
+        app.tabBars.buttons[pestanas[1]].tap()
+        captura("\(modo) guías")
+        app.tabBars.buttons[pestanas[2]].tap()
+        bajar(app, "\(modo) ajustes", veces: bajadas)
+        app.tabBars.buttons[pestanas[0]].tap()
+
+        pulsar(app, "registro.nueva")
+        pulsar(app, "nueva.derecho.supresion")
+        captura("\(modo) derecho")
+        pulsar(app, "nueva.continuar")
+        escribir(app, "nueva.buscador", "bbva")
+        captura("\(modo) buscador")
+        pulsar(app, "nueva.empresa.bbva-es")
+        captura("\(modo) destinatario")
+        pulsar(app, "nueva.continuar")
+        escribir(app, "nueva.datos.nombre", "Ana Ejemplo")
+        captura("\(modo) datos")
+        pulsar(app, "nueva.continuar")
+        XCTAssertTrue(el(app, "nueva.carta").waitForExistence(timeout: 15))
+        bajar(app, "\(modo) carta", veces: bajadas)
+    }
+
+    /// Una empresa española del directorio real, su carta, y qué pasa si se edita y se cambia algo.
+    @MainActor
+    func testEmpresaRealYCartaEditada() {
+        let app = arrancar()
+        pulsar(app, "registro.nueva", espera: 30)
+        pulsar(app, "nueva.derecho.acceso")
+        pulsar(app, "nueva.continuar")
+        escribir(app, "nueva.buscador", "bbva")
+        pulsar(app, "nueva.empresa.bbva-es")
+        let elegida = el(app, "nueva.elegida")
+        XCTAssertTrue(elegida.waitForExistence(timeout: 10))
+        XCTAssertTrue(elegida.label.contains("derechosprotecciondatos@bbva.com"), elegida.label)
+        captura("real destinatario")
+        pulsar(app, "nueva.continuar")
+        escribir(app, "nueva.datos.nombre", "Ana Ejemplo")
+        escribir(app, "nueva.datos.correo", "ana@example.com")
+        captura("real datos")
+        pulsar(app, "nueva.continuar")
+        let carta = el(app, "nueva.carta")
+        XCTAssertTrue(carta.waitForExistence(timeout: 15))
+        let texto = (carta.value as? String) ?? ""
+        XCTAssertTrue(texto.contains("Ana Ejemplo") && texto.contains("artículo 15"))
+        XCTAssertFalse(texto.contains("{{") || texto.contains("[["), "Quedan huecos sin rellenar")
+        bajar(app, "real carta", veces: 3)
+        app.swipeDown()
+        app.swipeDown()
+        app.swipeDown()
+
+        escribir(app, "nueva.asunto", " (ampliada)")
+        pulsar(app, "nueva.idioma.en")
+        XCTAssertTrue(el(app, "nueva.redactarOtra").waitForExistence(timeout: 10), "No avisa de que la carta es la anterior")
+        XCTAssertFalse(el(app, "nueva.enviarCorreo").isEnabled)
+        captura("real carta desactualizada")
+        pulsar(app, "nueva.redactarOtra")
+        XCTAssertTrue(((carta.value as? String) ?? "").contains("Article 15"))
+        XCTAssertTrue(el(app, "nueva.enviarCorreo").isEnabled)
+        captura("real carta en inglés")
+    }
+
+    @MainActor
+    func testGuiasAjustesYCopia() {
+        let app = arrancar(["-sembrar"])
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
+        app.tabBars.buttons["Guías"].tap()
+        XCTAssertTrue(el(app, "pantalla.guias").waitForExistence(timeout: 10))
+        captura("guías")
+        let guia = app.staticTexts["Qué derecho te conviene"].firstMatch
+        XCTAssertTrue(guia.waitForExistence(timeout: 10))
+        guia.tap()
+        XCTAssertTrue(el(app, "pantalla.guia").waitForExistence(timeout: 10))
+        bajar(app, "guía", veces: 3)
+        app.tabBars.buttons["Ajustes"].tap()
+        bajar(app, "ajustes", veces: 2)
+        pulsar(app, "ajustes.exportar")
+        sleep(4)
+        captura("exportar")
+        for nombre in ["Cancelar", "Cancel"] where app.buttons[nombre].firstMatch.exists {
+            app.buttons[nombre].firstMatch.tap()
+            break
+        }
+        sleep(1)
+        captura("tras exportar")
+        pulsar(app, "ajustes.importar")
+        sleep(4)
+        captura("importar")
+        for nombre in ["Cancelar", "Cancel"] where app.buttons[nombre].firstMatch.exists {
+            app.buttons[nombre].firstMatch.tap()
+            break
+        }
+        sleep(1)
+        pulsar(app, "ajustes.licencias")
+        captura("licencias")
+    }
+
+    @MainActor
+    func testInglesOscuro() {
+        XCUIDevice.shared.appearance = .dark
+        defer { XCUIDevice.shared.appearance = .light }
+        let app = arrancar(["-sembrar"], idioma: "en", region: "en_GB")
+        recorrer(app, "en oscuro", pestanas: ["Requests", "Guides", "Settings"], bajadas: 2)
+    }
+
+    @MainActor
+    func testLetraGrande() {
+        let app = arrancar(["-sembrar"] + Self.letraGrande)
+        recorrer(app, "grande", pestanas: ["Registro", "Guías", "Ajustes"], bajadas: 4)
+    }
+
+    /// Lo que enseña el conmutador de apps con una carta abierta.
+    @MainActor
+    func testConmutadorDeApps() {
+        let app = arrancar(["-sembrar"])
+        pulsar(app, "registro.fila.2026/0002", espera: 30)
+        XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let abajo = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.999))
+        let medio = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
+        abajo.press(forDuration: 0.05, thenDragTo: medio, withVelocity: .slow, thenHoldForDuration: 1.5)
+        sleep(1)
+        captura("conmutador")
+        app.activate()
+        XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15), "La cortina no se retira al volver")
+        XCTAssertTrue(app.navigationBars.buttons.firstMatch.isHittable)
+        captura("de vuelta")
+    }
+
+    /// T16: auditoría de accesibilidad de Apple en las pantallas principales.
+    @MainActor
+    func testAuditoriaDeAccesibilidad() throws {
+        let app = arrancar(["-sembrar"])
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
+        var fallos: [String] = []
+        func auditar(_ pantalla: String) throws {
+            try app.performAccessibilityAudit(for: .all) { problema in
+                let e = problema.element
+                fallos.append("\(pantalla): \(problema.compactDescription) [\(e?.identifier ?? "")|\(e?.label.prefix(60) ?? "")] \(e?.frame ?? .zero)")
+                return true
+            }
+        }
+        try auditar("registro")
+        app.tabBars.buttons["Guías"].tap()
+        try auditar("guías")
+        app.tabBars.buttons["Ajustes"].tap()
+        try auditar("ajustes")
+        app.tabBars.buttons["Registro"].tap()
+        pulsar(app, "registro.fila.2026/0002")
+        XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
+        try auditar("detalle")
+        app.navigationBars.buttons.firstMatch.tap()
+        pulsar(app, "registro.nueva")
+        XCTAssertTrue(el(app, "nueva.derecho.acceso").waitForExistence(timeout: 15))
+        try auditar("derecho")
+        pulsar(app, "nueva.derecho.acceso")
+        pulsar(app, "nueva.continuar")
+        XCTAssertTrue(el(app, "nueva.buscador").waitForExistence(timeout: 15))
+        try auditar("destinatario")
+        let informe = XCTAttachment(string: fallos.joined(separator: "\n"))
+        informe.name = "auditoria"
+        informe.lifetime = .keepAlways
+        add(informe)
+        for f in fallos { print("AUDITORIA \(f)") }
+        XCTAssertTrue(fallos.isEmpty, "\(fallos.count) problemas:\n" + fallos.joined(separator: "\n"))
+    }
+}

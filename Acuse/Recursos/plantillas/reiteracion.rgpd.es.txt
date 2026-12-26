@@ -16,7 +16,12 @@ Estimado equipo de protección de datos:
 
 El {{fecha_solicitud}} les envié una solicitud para ejercer mi {{derecho_citado}}. Mi referencia para esa solicitud es {{numero_registro}}.
 
+[[si sin_prorroga]]
 El plazo de un mes que establece el artículo 12.3 del RGPD ha vencido sin que haya recibido una respuesta que atienda mi solicitud.
+[[fin]]
+[[si prorrogada]]
+El plazo de respuesta, incluida la prórroga que me comunicaron conforme al artículo 12.3 del RGPD, ha vencido sin que haya recibido una respuesta que atienda mi solicitud.
+[[fin]]
 
 Les solicito que la atiendan en un plazo de 14 días a partir de la fecha de este escrito.
 

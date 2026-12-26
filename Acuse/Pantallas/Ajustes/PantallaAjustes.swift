@@ -31,6 +31,7 @@ struct PantallaAjustes: View {
                 .texto(.cuerpo, .tinta2)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 8)
+            SeccionCopia()
             BotonTexto(L("ajustes.borrarTodo"), id: "ajustes.borrarTodo", destructivo: true) {
                 borrandoTodo = true
             }
@@ -279,8 +280,6 @@ struct EditorPerfil: View {
                       teclado: .emailAddress, contenido: .emailAddress, mayusculas: .never)
                 Campo(rotulo: L("datos.direccion"), texto: $perfil.direccion, id: "perfil.direccion",
                       multilinea: true, contenido: .fullStreetAddress)
-                Campo(rotulo: L("datos.otros"), texto: $perfil.otrosDatos, id: "perfil.otros",
-                      multilinea: true, ayuda: L("datos.otros.ayuda"))
                 BotonPrincipal(L("comun.guardar"), id: "perfil.guardar") { guardar(perfil) }
             }
             .padding(Medida.margen)

@@ -37,4 +37,12 @@ protocol NucleoAcuse: AnyObject {
     // Perfil («Mis datos»)
     func perfil() -> FichaPerfil?
     func guardarPerfil(_ perfil: FichaPerfil?) throws
+
+    // Copia del usuario (Ajustes)
+    func exportarCopia(fecha: Date) throws -> Data
+    func nombreDeCopia(fecha: Date) -> String
+    /// Valida el fichero sin cambiar nada. Lanza `ErrorImportacion`.
+    func leerCopia(_ datos: Data) throws -> ResumenCopia
+    /// Mezcla la copia con el registro. Si algo falla, no cambia nada.
+    func importarCopia(_ datos: Data) throws -> ResumenImportacion
 }

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Las tres pestañas de la app (PLAN.md, apartado 3).
 enum Pestana: String, CaseIterable, Identifiable {
@@ -47,6 +48,13 @@ struct Raiz: View {
             } else {
                 PantallaBienvenida()
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+            Cortina.comun.poner()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            Cortina.comun.quitar()
+            Task { await modelo.alVolver() }
         }
         .onChange(of: modelo.bienvenidaVista) { _, vista in
             if !vista { seleccion = .registro }

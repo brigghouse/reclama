@@ -32,6 +32,10 @@ struct PantallaLicencias: View {
     var body: some View {
         Lienzo(id: "pantalla.licencias") {
             Cabecera(rotulo: L("ajustes.acercaDe"), titulo: L("ajustes.licencias"))
+            Text(L("licencias.codigo"))
+                .texto(.cuerpo, .tinta2)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 8)
             Text(L("licencias.intro"))
                 .texto(.cuerpo, .tinta2)
                 .fixedSize(horizontal: false, vertical: true)

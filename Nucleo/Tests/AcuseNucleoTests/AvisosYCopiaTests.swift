@@ -197,6 +197,51 @@ final class CopiaTests: XCTestCase {
         XCTAssertThrowsError(try Importador.leer(Data(json.utf8)))
     }
 
+    /// Ficheros con forma de copia pero con valores que Acuse nunca escribe.
+    func testCopiasManipuladas() throws {
+        func fallo(_ cambio: (inout Solicitud) -> Void) -> ErrorCopia? {
+            var s = Apoyo.solicitud()
+            cambio(&s)
+            do {
+                _ = try Importador.leer(try Exportador.datos(solicitudes: [s], perfil: nil, fecha: envio))
+                return nil
+            } catch { return error as? ErrorCopia }
+        }
+        XCTAssertNil(fallo { $0.destinatarioCorreo = "privacidad@example.com" })
+        for malo in ["a@b.com,c@d.com", "a@b.com?bcc=c@d.com", "a@b.com\nBcc: c@d.com", "a b@c.com", "a@b@c.com", "x"] {
+            var s = Apoyo.solicitud()
+            s.destinatarioCorreo = malo
+            let copia = try Importador.leer(try Exportador.datos(solicitudes: [s], perfil: nil, fecha: envio))
+            XCTAssertEqual(copia.solicitudes.count, 1)
+            XCTAssertNil(copia.solicitudes[0].destinatarioCorreo, malo)
+        }
+        XCTAssertEqual(fallo { $0.fechaCreacion = Date(timeIntervalSince1970: 90_000_000_000) }, .contenidoInvalido("fechas"))
+        XCTAssertEqual(fallo { $0.estado = .enviada; $0.fechaEnvio = nil; $0.fechaBase = nil }, .contenidoInvalido("estado"))
+        XCTAssertEqual(fallo { $0.remitente = Perfil(nombre: String(repeating: "a", count: 10_001)) }, .contenidoInvalido("texto"))
+
+        // Un número enorme no arrastra la numeración, y los eventos repetidos reciben otro id.
+        var s = Apoyo.solicitud(numero: "2026/999999999")
+        s.fechaCreacion = Apoyo.fecha(2026, 1, 1)
+        let repetido = Evento(fecha: envio, tipo: .nota)
+        s.eventos = [repetido, repetido]
+        let destino = try AlmacenSolicitudes(url: nil)
+        let datos = try Exportador.datos(solicitudes: [s], perfil: nil, fecha: envio)
+        XCTAssertEqual(try destino.importar(datos, calendario: cal).renumeradas, 1)
+        XCTAssertEqual(destino.solicitudes.first?.numeroRegistro, "2026/0001")
+        XCTAssertEqual(Set(destino.solicitudes[0].eventos.map(\.id)).count, 2)
+    }
+
+    /// Los detalles del borrador viajan en la copia y se borran al anotar el envío.
+    func testDetallesDelBorrador() throws {
+        let almacen = try AlmacenSolicitudes(url: nil)
+        var s = try almacen.crearBorrador(Apoyo.nueva(), fecha: envio, calendario: cal)
+        s.detalles = DetallesCarta(suprimirTodo: false, datosASuprimir: "Mi teléfono")
+        try almacen.guardar(s)
+        let copia = try Importador.leer(try almacen.exportar(fecha: envio))
+        XCTAssertEqual(copia.solicitudes.first?.detalles?.datosASuprimir, "Mi teléfono")
+        XCTAssertNil(try almacen.aplicar(.marcarEnviada(fecha: envio), a: s.id).detalles)
+    }
+
     func testImportacionFallidaNoTocaElDisco() throws {
         let url = Apoyo.ficheroTemporal()
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }

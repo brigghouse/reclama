@@ -6,6 +6,7 @@ struct HojaRespuesta: View {
     let desde: Date?
     /// Solo cabe una prórroga: si ya se anotó, no se vuelve a ofrecer.
     var prorrogada = false
+    var finPrimerMes: Date?
     let anotar: (TipoRespuesta, Date, String) -> Void
 
     @State private var tipo: TipoRespuesta?
@@ -34,6 +35,9 @@ struct HojaRespuesta: View {
                 }
                 .datePickerStyle(.compact)
                 .padding(.vertical, 12)
+                if tipo == .prorroga, let finPrimerMes, Fechas.calendario.startOfDay(for: fecha) > finPrimerMes {
+                    Aviso(L("respuesta.prorroga.tarde"), error: true).padding(.bottom, 12)
+                }
                 Campo(rotulo: L("respuesta.nota"), texto: $nota, id: "respuesta.nota", multilinea: true)
                     .padding(.bottom, 16)
                 BotonPrincipal(L("respuesta.anotar"), id: "respuesta.anotar") {

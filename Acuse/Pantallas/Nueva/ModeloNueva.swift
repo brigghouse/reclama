@@ -49,6 +49,15 @@ final class ModeloNueva {
     /// Borrador en el registro. Se crea al llegar a la carta o al guardar a medias.
     private(set) var borrador: FichaSolicitud?
     var error: String?
+    /// La carta editada se escribió con otros datos (destinatario, derecho, norma, idioma o firma).
+    /// Mientras sea cierto no se puede enviar: el usuario decide si la redacta de nuevo.
+    private(set) var desactualizada = false
+    private var contextoRedactado: ContextoCarta?
+    /// Ya está anotada como enviada: nada de este flujo puede volver a tocarla.
+    private(set) var terminada = false
+    /// Por dónde la entregó el usuario, si no fue por correo.
+    var canalUsado: Canal?
+
     /// Hay que volver a redactar al entrar en P5 (se viene de P4 con datos nuevos).
     var pendienteDeRedactar = true
 
@@ -57,6 +66,8 @@ final class ModeloNueva {
         self.idioma = idioma
         if let perfil {
             remitente = perfil
+            // El número de cliente es de una empresa concreta: no se propone para otra.
+            remitente.otrosDatos = ""
             recordar = true
         }
         if let borrador {
@@ -72,6 +83,7 @@ final class ModeloNueva {
                     direccion: borrador.destinatarioDireccion, formulario: borrador.destinatarioFormulario,
                     canalSugerido: borrador.canal
                 )
+                empresa?.marcas = borrador.detalles?.marcas ?? []
             } else if !borrador.destinatarioNombre.isEmpty {
                 manual = true
                 manualNombre = borrador.destinatarioNombre
@@ -82,7 +94,18 @@ final class ModeloNueva {
             cuerpo = borrador.cuerpo
             cuerpoGenerado = borrador.cuerpoEditado ? "\u{0}" : borrador.cuerpo
             asuntoGenerado = borrador.asunto
-            pendienteDeRedactar = borrador.cuerpo.isEmpty
+            if let d = borrador.detalles {
+                datoIncorrecto = d.datoIncorrecto
+                datoCorrecto = d.datoCorrecto
+                suprimirTodo = d.suprimirTodo
+                datosASuprimir = d.datosASuprimir
+                publicidadDirecta = d.publicidadDirecta
+                motivo = d.motivo
+                desactualizada = d.cartaAnterior
+            }
+            // Sin editar, se redacta otra vez: la fecha de la carta es la de hoy.
+            pendienteDeRedactar = borrador.cuerpo.isEmpty || (!borrador.cuerpoEditado && borrador.detalles != nil)
+            contextoRedactado = contexto(hoy: .distantPast)
         }
     }
 
@@ -111,6 +134,13 @@ final class ModeloNueva {
     var errorCorreoManual: String? {
         let c = manualCorreo.trimmingCharacters(in: .whitespaces)
         return (!c.isEmpty && !Correo.pareceCorreo(c)) ? L("nueva.manual.correoInvalido") : nil
+    }
+
+    /// «BBVA · derechos@…»: a quién va, siempre a la vista.
+    var resumenDestinatario: String {
+        let adonde = !destinatarioCorreo.isEmpty ? destinatarioCorreo
+            : formulario?.host() ?? destinatarioDireccion.replacingOccurrences(of: "\n", with: ", ")
+        return [destinatarioNombre, adonde].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     var destinatarioValido: Bool {
@@ -168,14 +198,19 @@ final class ModeloNueva {
         return c
     }
 
-    /// Redacta la carta con lo introducido. Si el usuario la había editado, no la pisa salvo
-    /// que se pida con `forzar` («Restablecer texto» o cambio de idioma).
+    /// Redacta la carta con lo introducido. Si el usuario la había editado, no la pisa
+    /// salvo con `forzar`; si han cambiado los datos, la marca como `desactualizada`.
     func redactar(con app: ModeloApp, forzar: Bool = false) {
         do {
             let carta = try app.nucleo.redactar(contexto(hoy: app.hoy))
+            let actual = contexto(hoy: .distantPast)
             if forzar || !editada || cuerpo.isEmpty {
                 asunto = carta.asunto
                 cuerpo = carta.cuerpo
+                contextoRedactado = actual
+                desactualizada = false
+            } else if actual != contextoRedactado {
+                desactualizada = true
             }
             asuntoGenerado = carta.asunto
             cuerpoGenerado = carta.cuerpo
@@ -185,10 +220,16 @@ final class ModeloNueva {
         }
     }
 
+    /// El usuario ha revisado su texto y lo mantiene con los datos nuevos.
+    func conservarTexto() {
+        contextoRedactado = contexto(hoy: .distantPast)
+        desactualizada = false
+    }
+
     /// Crea o actualiza el borrador en el registro con el estado actual del flujo.
     @discardableResult
     func guardarBorrador(en app: ModeloApp) -> FichaSolicitud? {
-        guard let derecho else { return nil }
+        guard let derecho, !terminada else { return nil }
         var s: FichaSolicitud
         if let existente = borrador {
             s = existente
@@ -213,11 +254,17 @@ final class ModeloNueva {
         } else {
             s.canal = .postal
         }
+        if let canalUsado { s.canal = canalUsado }
         s.idiomaCarta = idioma
         s.asunto = asunto
         s.cuerpo = cuerpo
         s.cuerpoEditado = editada
         s.remitente = remitente.vacio ? nil : remitente
+        s.detalles = FichaDetalles(
+            marcas: manual ? [] : (empresa?.marcas ?? []), datoIncorrecto: datoIncorrecto, datoCorrecto: datoCorrecto,
+            suprimirTodo: suprimirTodo, datosASuprimir: datosASuprimir, publicidadDirecta: publicidadDirecta,
+            motivo: motivo, cartaAnterior: desactualizada
+        )
         let guardada = s
         guard app.cambiar({ try $0.guardar(guardada) }) else {
             error = L("error.guardar")
@@ -225,7 +272,8 @@ final class ModeloNueva {
         }
         borrador = guardada
         if recordar {
-            let perfil = remitente
+            var perfil = remitente
+            perfil.otrosDatos = ""
             app.cambiar { try $0.guardarPerfil(perfil) }
         }
         return guardada
@@ -238,6 +286,7 @@ final class ModeloNueva {
             error = L("error.guardar")
             return nil
         }
+        terminada = true
         return app.solicitud(s.id)
     }
 }

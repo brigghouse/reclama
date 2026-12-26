@@ -636,13 +636,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It drafts the letter with the right legal reference."
+            "value": "It drafts the letter and cites the article for the right you choose."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacta la carta con la cita legal correcta."
+            "value": "Redacta la carta y cita el artículo del derecho que elijas."
           }
         }
       }
@@ -3044,23 +3044,6 @@
         }
       }
     },
-    "nueva.carta.sinCorreo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no email"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "sin correo"
-          }
-        }
-      }
-    },
     "nueva.carta.titular": {
       "extractionState": "manual",
       "localizations": {
@@ -5066,6 +5049,499 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fecha de nacimiento"
+          }
+        }
+      }
+    },
+    "exportar.boton": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export a copy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar una copia"
+          }
+        }
+      }
+    },
+    "exportar.nota": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy is an unencrypted file with your letters and your details. Keep it somewhere you trust."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia es un fichero sin cifrar con tus cartas y tus datos. Guárdala en un sitio de confianza."
+          }
+        }
+      }
+    },
+    "exportar.hecho": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia guardada."
+          }
+        }
+      }
+    },
+    "exportar.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy could not be saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido guardar la copia."
+          }
+        }
+      }
+    },
+    "importar.boton": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a copy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar una copia"
+          }
+        }
+      }
+    },
+    "importar.pregunta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import this copy?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Importar esta copia?"
+          }
+        }
+      }
+    },
+    "importar.confirmar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar"
+          }
+        }
+      }
+    },
+    "importar.resumen.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It contains %lld request."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trae %lld solicitud."
+          }
+        }
+      }
+    },
+    "importar.resumen.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It contains %lld requests."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trae %lld solicitudes."
+          }
+        }
+      }
+    },
+    "importar.traePerfil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It also contains the details of the person signing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También trae los datos de quien firma."
+          }
+        }
+      }
+    },
+    "importar.noSustituye": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is added to your log without replacing anything. Only import copies you made yourself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se añade a tu registro sin sustituir nada. Importa solo copias que hayas hecho tú."
+          }
+        }
+      }
+    },
+    "importar.anadidas.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld request added."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld solicitud añadida."
+          }
+        }
+      }
+    },
+    "importar.anadidas.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld requests added."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld solicitudes añadidas."
+          }
+        }
+      }
+    },
+    "importar.duplicadas.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld was already there and has not been changed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ya estaba y no se ha tocado."
+          }
+        }
+      }
+    },
+    "importar.duplicadas.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld were already there and have not been changed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ya estaban y no se han tocado."
+          }
+        }
+      }
+    },
+    "importar.renumeradas.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld has a new number."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tiene un número nuevo."
+          }
+        }
+      }
+    },
+    "importar.renumeradas.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld have a new number."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tienen un número nuevo."
+          }
+        }
+      }
+    },
+    "importar.error.demasiadoGrande": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is over 10 MB: it is not an Acuse copy. Nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El fichero pasa de 10 MB: no es una copia de Acuse. No se ha importado nada."
+          }
+        }
+      }
+    },
+    "importar.error.noEsCopia": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file is not an Acuse copy. Nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese fichero no es una copia de Acuse. No se ha importado nada."
+          }
+        }
+      }
+    },
+    "importar.error.versionNueva": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy is from another version of Acuse. Update the app and try again. Nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia es de otra versión de Acuse. Actualiza la app y vuelve a probar. No se ha importado nada."
+          }
+        }
+      }
+    },
+    "importar.error.danada": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy is damaged or has been modified. Nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia está dañada o alguien la ha modificado. No se ha importado nada."
+          }
+        }
+      }
+    },
+    "importar.error.ilegible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file could not be imported. Your log has not changed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido importar el fichero. Tu registro no ha cambiado."
+          }
+        }
+      }
+    },
+    "nueva.carta.desactualizada": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You changed some details after editing the letter. The text may still have the old ones."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has cambiado datos después de editar la carta. El texto puede llevar los anteriores."
+          }
+        }
+      }
+    },
+    "nueva.carta.redactarOtra": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draft again (your edits are lost)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redactar de nuevo (se pierden tus cambios)"
+          }
+        }
+      }
+    },
+    "nueva.carta.conservar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have checked it: keep my text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya la he revisado: mantener mi texto"
+          }
+        }
+      }
+    },
+    "nueva.abrirFormulario.largo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy and open the web form"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar y abrir el formulario"
+          }
+        }
+      }
+    },
+    "nueva.pdf.largo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a PDF to send"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear PDF para enviarla"
+          }
+        }
+      }
+    },
+    "respuesta.prorroga.tarde": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "According to your log, they told you after the first month. The law requires them to tell you within that month. If you log it, Acuse will still add the two months."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según tu registro, te avisaron pasado el primer mes. La norma pide avisar dentro de ese mes. Si la anotas, Acuse sumará igualmente los dos meses."
+          }
+        }
+      }
+    },
+    "licencias.codigo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Acuse source code is published under the MIT licence. Copyright (c) 2026 Ian Brighouse. The works below have their own licences."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El código de Acuse se publica con licencia MIT. Copyright (c) 2026 Ian Brighouse. Las obras de abajo tienen su propia licencia."
           }
         }
       }

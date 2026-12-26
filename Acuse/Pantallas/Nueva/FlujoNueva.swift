@@ -58,7 +58,9 @@ struct FlujoNueva: View {
                 cerrar()
             }
             Button(L("nueva.cancelar.descartar"), role: .destructive) {
-                if let id = modelo?.borrador?.id, borrador == nil {
+                if let borrador {
+                    app.cambiar { try $0.guardar(borrador) } // como estaba antes de abrirlo
+                } else if let id = modelo?.borrador?.id {
                     app.cambiar { try $0.eliminar(id: id) }
                 }
                 cerrar()
@@ -68,7 +70,7 @@ struct FlujoNueva: View {
     }
 
     private func cancelar() {
-        if let modelo, modelo.hayDatos {
+        if let modelo, modelo.hayDatos, !modelo.terminada {
             preguntarBorrador = true
         } else {
             cerrar()
@@ -200,6 +202,14 @@ struct PasoDestinatario: View {
         }
         .safeAreaInset(edge: .bottom) {
             BarraInferior {
+                // La elegida puede no estar ya en la lista si se ha cambiado la búsqueda.
+                if modelo.destinatarioValido {
+                    Text(L("nueva.carta.para", modelo.resumenDestinatario))
+                        .texto(.dato, .tinta)
+                        .lineLimit(3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("nueva.elegida")
+                }
                 BotonPrincipal(L("comun.continuar"), id: "nueva.continuar") { ruta.append(.datos) }
                     .disabled(!modelo.destinatarioValido)
             }

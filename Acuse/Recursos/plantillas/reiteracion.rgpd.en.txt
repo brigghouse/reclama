@@ -16,7 +16,12 @@ Dear Data Protection Officer,
 
 On {{fecha_solicitud}} I sent you a request to exercise my {{derecho_citado}}. My reference for that request is {{numero_registro}}.
 
+[[si sin_prorroga]]
 The one-month time limit set by Article 12(3) GDPR has passed and I have not received a response that deals with my request.
+[[fin]]
+[[si prorrogada]]
+The time limit for your response, including the extension you told me about under Article 12(3) GDPR, has passed and I have not received a response that deals with my request.
+[[fin]]
 
 Please deal with it within 14 days of the date of this letter.
 

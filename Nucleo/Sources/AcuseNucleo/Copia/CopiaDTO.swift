@@ -73,6 +73,12 @@ public enum Importador {
     public static let maximoSolicitudes = 20_000
     static let maximoEventos = 2_000
     static let maximoCarta = 200_000
+    static let maximoCampo = 10_000
+    static let maximoNota = 20_000
+    /// 1/1/2000 a 1/1/2101.
+    static let fechasAdmitidas = Date(timeIntervalSince1970: 946_684_800)...Date(timeIntervalSince1970: 4_133_980_800)
+    /// Un número mayor agotaría la numeración de ese año.
+    static let maximoNumero = 99_999
 
     private struct Cabecera: Decodable {
         let version: Int
@@ -88,7 +94,7 @@ public enum Importador {
         guard cabecera.version == CopiaDTO.versionActual else {
             throw ErrorCopia.versionDesconocida(cabecera.version)
         }
-        let copia: CopiaDTO
+        var copia: CopiaDTO
         do {
             copia = try decodificador.decode(CopiaDTO.self, from: datos)
         } catch {
@@ -100,15 +106,59 @@ public enum Importador {
         for solicitud in copia.solicitudes {
             guard solicitud.eventos.count <= maximoEventos else { throw ErrorCopia.contenidoInvalido("eventos") }
             guard solicitud.cuerpo.count <= maximoCarta, solicitud.asunto.count <= 2_000,
-                  solicitud.notas.count <= maximoCarta, solicitud.destinatarioNombre.count <= 2_000
+                  solicitud.notas.count <= maximoCarta, solicitud.destinatarioNombre.count <= 2_000,
+                  (solicitud.destinatarioCorreo?.count ?? 0) <= maximoCampo,
+                  (solicitud.destinatarioDireccion?.count ?? 0) <= maximoCampo,
+                  solicitud.eventos.allSatisfy({ $0.nota.count <= maximoNota }),
+                  cabe(solicitud.remitente), cabe(solicitud.detalles)
             else { throw ErrorCopia.contenidoInvalido("texto") }
+            let fechas = [solicitud.fechaCreacion, solicitud.fechaEnvio, solicitud.fechaBase].compactMap { $0 }
+                + solicitud.eventos.map(\.fecha)
+            guard fechas.allSatisfy({ fechasAdmitidas.contains($0) }) else {
+                throw ErrorCopia.contenidoInvalido("fechas")
+            }
+            // Un estado con plazo y sin fecha de envío no lo produce Acuse y no se podría contar.
+            guard solicitud.estado == .borrador || (solicitud.fechaEnvio != nil && solicitud.fechaBase != nil) else {
+                throw ErrorCopia.contenidoInvalido("estado")
+            }
             if let formulario = solicitud.destinatarioFormulario {
                 guard Empresa.url(formulario.absoluteString) != nil else {
                     throw ErrorCopia.contenidoInvalido("formulario")
                 }
             }
         }
+        // Un destinatario con otra forma no es un correo (podría añadir copias o cabeceras): se
+        // descarta. No se rechaza el fichero, porque un borrador a medio escribir puede traerlo.
+        for i in copia.solicitudes.indices {
+            if let correo = copia.solicitudes[i].destinatarioCorreo, !esCorreo(correo) {
+                copia.solicitudes[i].destinatarioCorreo = nil
+            }
+        }
+        guard cabe(copia.perfil) else { throw ErrorCopia.contenidoInvalido("texto") }
         return copia
+    }
+
+    private static func cabe(_ p: Perfil?) -> Bool {
+        guard let p else { return true }
+        return [p.nombre, p.correo, p.direccion, p.otrosDatos].allSatisfy { $0.count <= maximoCampo }
+    }
+
+    private static func cabe(_ d: DetallesCarta?) -> Bool {
+        guard let d else { return true }
+        return d.marcas.count <= 500 && d.marcas.allSatisfy { $0.count <= maximoCampo }
+            && [d.datoIncorrecto, d.datoCorrecto, d.datosASuprimir, d.motivo].allSatisfy { $0.count <= maximoNota }
+    }
+
+    /// Una sola dirección, sin separadores ni parámetros.
+    public static func esCorreo(_ texto: String) -> Bool {
+        let partes = texto.split(separator: "@", omittingEmptySubsequences: false)
+        guard partes.count == 2, !partes[0].isEmpty, partes[1].contains("."),
+              !partes[1].hasPrefix("."), !partes[1].hasSuffix(".")
+        else { return false }
+        return !texto.unicodeScalars.contains {
+            CharacterSet.whitespacesAndNewlines.contains($0) || CharacterSet.controlCharacters.contains($0)
+                || ",;:<>()[]\\\"?&".unicodeScalars.contains($0)
+        }
     }
 
     /// Mezcla una copia con lo que ya hay: no duplica por `id`; ante un choque de número de
@@ -133,7 +183,8 @@ public enum Importador {
                 continue
             }
             ids.insert(importada.id)
-            let valido = NumeradorRegistro.partes(de: importada.numeroRegistro) != nil
+            let partes = NumeradorRegistro.partes(de: importada.numeroRegistro)
+            let valido = partes.map { (2000...2100).contains($0.anio) && $0.numero <= maximoNumero } ?? false
             let conserva = valido && !numeros.contains(importada.numeroRegistro)
             if conserva {
                 numeros.insert(importada.numeroRegistro)
@@ -146,6 +197,12 @@ public enum Importador {
         var renumeradas = 0
         for (importada, conserva) in nuevas {
             var solicitud = importada
+            // Identificadores de evento repetidos descolocan el historial.
+            var vistos = Set<UUID>()
+            for i in solicitud.eventos.indices where !vistos.insert(solicitud.eventos[i].id).inserted {
+                solicitud.eventos[i].id = UUID()
+            }
+            if solicitud.estado != .borrador { solicitud.detalles = nil }
             if !conserva {
                 repeat {
                     solicitud.numeroRegistro = numerador.siguiente(fecha: solicitud.fechaCreacion, calendario: calendario)

@@ -66,7 +66,24 @@ final class ModeloApp {
         )
     }
 
-    var hoy: Date { entorno.hoy }
+    /// Cambia al volver a primer plano, para que los días restantes no se queden en los de ayer.
+    private var latido = 0
+    private var programacion: Task<Void, Never>?
+
+    var hoy: Date {
+        _ = latido
+        return entorno.hoy
+    }
+
+    /// Al volver a primer plano: otro día, otra zona horaria, permisos cambiados en Ajustes o un
+    /// registro que no se pudo leer porque el iPhone estaba bloqueado.
+    func alVolver() async {
+        latido += 1
+        if error == L("error.almacen"), nucleo.almacenDisponible { error = nil }
+        recargar()
+        await refrescarPermisoAvisos()
+        reprogramarAvisos()
+    }
     var regimenPorDefecto: Regimen { pais?.regimen ?? .rgpdUE }
     var idiomaCartaPorDefecto: String { pais?.idiomaCarta ?? "es" }
 
@@ -177,7 +194,8 @@ final class ModeloApp {
     }
 
     func borrarTodo() {
-        cambiar { try $0.borrarTodo() }
+        guard cambiar({ try $0.borrarTodo() }) else { return }
+        PDFCarta.limpiar()
         pais = nil
         bienvenidaVista = false
         avisosConNombre = false
@@ -185,6 +203,27 @@ final class ModeloApp {
             for clave in [Clave.pais, Clave.bienvenida, Clave.conNombre] {
                 preferencias.removeObject(forKey: clave)
             }
+        }
+    }
+
+    // MARK: Copia
+
+    func exportar() -> DocumentoCopia? {
+        guard let datos = try? nucleo.exportarCopia(fecha: hoy) else { return nil }
+        return DocumentoCopia(datos: datos)
+    }
+
+    func importar(_ datos: Data) -> Result<ResumenImportacion, ErrorImportacion> {
+        do {
+            let resumen = try nucleo.importarCopia(datos)
+            error = nil
+            recargar()
+            reprogramarAvisos()
+            return .success(resumen)
+        } catch let error as ErrorImportacion {
+            return .failure(error)
+        } catch {
+            return .failure(.ilegible)
         }
     }
 
@@ -221,7 +260,12 @@ final class ModeloApp {
     func reprogramarAvisos() {
         let plan = avisosPlanificados()
         let servicio = avisos
-        Task { await servicio.reprogramar(plan) }
+        // En cola: dos a la vez podrían dejar programado un aviso de una solicitud ya borrada.
+        let anterior = programacion
+        programacion = Task {
+            await anterior?.value
+            await servicio.reprogramar(plan)
+        }
     }
 
     // MARK: Datos de ejemplo (solo con `-pruebasUI -sembrar`)

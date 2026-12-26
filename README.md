@@ -62,7 +62,12 @@ oficial, cuya URL y fecha van en la ficha (`herramientas/validar_propias.py --en
 Sin red, sin analítica, sin SDK de terceros. Los datos se guardan solo en el iPhone.
 `Acuse/Recursos/PrivacyInfo.xcprivacy` declara que no se recoge ningún dato ni se rastrea.
 
-## Datos de terceros
+## Licencia
 
-La base de empresas procederá de [datenanfragen/data](https://github.com/datenanfragen/data)
-(CC0 1.0). Las licencias de cada recurso se anotan en `LICENCIAS/`.
+El código es MIT (`LICENSE`). Lo que no es código propio conserva su licencia:
+
+| Qué | Licencia | Texto |
+|---|---|---|
+| `Acuse/Recursos/empresas.json`, derivado de [datenanfragen/data](https://github.com/datenanfragen/data) (Datenanfragen.de e. V.) | CC0 1.0 | `LICENCIAS/CC0-datenanfragen.txt` |
+| Tipografía Newsreader | SIL OFL 1.1 | `LICENCIAS/OFL-Newsreader.txt` |
+| Tipografía IBM Plex Mono | SIL OFL 1.1 | `LICENCIAS/OFL-IBMPlexMono.txt` |
