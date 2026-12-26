@@ -37,7 +37,7 @@ final class ArranqueUITests: XCTestCase {
     @MainActor
     func testArrancaConTresPestanasEnEspanol() {
         let app = arrancar(idioma: "es", region: "es_ES")
-        comprobarPestanas(app, titulos: ["Registro", "Guías", "Ajustes"])
+        comprobarPestanas(app, titulos: ["Solicitudes", "Guías", "Ajustes"])
     }
 
     @MainActor
@@ -46,19 +46,24 @@ final class ArranqueUITests: XCTestCase {
         comprobarPestanas(app, titulos: ["Requests", "Guides", "Settings"])
     }
 
-    /// Primera ejecución: bienvenida; «Empezar» no se activa hasta elegir país; después, el
-    /// registro vacío.
+    /// Primera ejecución: bienvenida con el país de la región ya puesto; después, la lista vacía.
     @MainActor
     func testPrimeraEjecucionMuestraLaBienvenida() {
         let app = arrancar(idioma: "es", region: "es_ES", extra: [])
         let empezar = app.buttons["bienvenida.empezar"]
         XCTAssertTrue(empezar.waitForExistence(timeout: 30), "No aparece la bienvenida")
-        XCTAssertFalse(empezar.isEnabled, "«Empezar» debe esperar a que se elija país")
+        XCTAssertTrue(empezar.isEnabled, "El país sale de la región del iPhone")
         XCTAssertFalse(app.tabBars.firstMatch.exists)
-        app.buttons["bienvenida.pais.es"].tap()
-        XCTAssertTrue(empezar.isEnabled)
+        let foto = XCTAttachment(screenshot: app.screenshot())
+        foto.name = "bienvenida"
+        foto.lifetime = .keepAlways
+        add(foto)
         empezar.tap()
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["Tu registro está en blanco."].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Sin solicitudes"].waitForExistence(timeout: 10))
+        let vacia = XCTAttachment(screenshot: app.screenshot())
+        vacia.name = "lista vacía"
+        vacia.lifetime = .keepAlways
+        add(vacia)
     }
 }

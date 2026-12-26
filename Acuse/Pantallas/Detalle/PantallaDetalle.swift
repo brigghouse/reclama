@@ -1,89 +1,82 @@
 import SwiftUI
 import UIKit
 
-/// P6. El expediente de una solicitud: sello, taco de vencimiento, historial y carta.
+/// Una solicitud: cuánto queda, qué hacer ahora, su carta y su historial.
 struct PantallaDetalle: View {
     let id: UUID
 
     @Environment(ModeloApp.self) private var app
     @Environment(\.dismiss) private var volver
-    @Environment(\.dynamicTypeSize) private var tamanoTipo
     @Environment(\.openURL) private var abrirURL
-    @ScaledMetric(relativeTo: .title) private var ladoSello: CGFloat = 148
 
     @State private var hojaRespuesta = false
     @State private var hojaContestado = false
     @State private var reiteracion: CartaPreparada?
     @State private var guia: FichaGuia?
-    @State private var cartaEntera = false
     @State private var confirmarEliminar = false
     @State private var continuarBorrador = false
-    @State private var pdf: FicheroCompartido?
-    @State private var copiada = false
-
-    private var grande: Bool { tamanoTipo >= .accessibility1 }
 
     var body: some View {
         Group {
             if let s = app.solicitud(id) {
                 contenido(s)
             } else {
-                Lienzo(id: "pantalla.detalle.vacia") {
-                    Text(L("detalle.noExiste")).texto(.cuerpo, .tinta2).padding(.top, 48)
-                }
+                ContentUnavailableView(L("detalle.noExiste"), systemImage: "envelope")
             }
         }
-        .tituloDeBarra(L("detalle.titulo"))
+        .navigationTitle(L("detalle.titulo"))
+        .navigationBarTitleDisplayMode(.inline)
         .task { await app.refrescarPermisoAvisos() }
     }
 
     // MARK: Contenido
 
-    @ViewBuilder private func contenido(_ s: FichaSolicitud) -> some View {
-        let aspecto = app.aspectoTaco(s)
+    private func contenido(_ s: FichaSolicitud) -> some View {
+        let aspecto = app.aspecto(s)
         let vencida = app.vencida(s)
-        Lienzo(id: "pantalla.detalle") {
-            Cabecera(
-                rotulo: L("detalle.rotulo", s.numeroRegistro),
-                titulo: s.destinatarioNombre.isEmpty ? L("registro.sinDestinatario") : s.destinatarioNombre,
-                subtitulo: L("detalle.subtitulo", s.derecho.nombre, s.derecho.articulo, s.regimen.nombreCorto)
-            )
-            bloquePrincipal(s, aspecto: aspecto, vencida: vencida)
-            datos(s, aspecto: aspecto, vencida: vencida)
+        return List {
+            Section {
+                cabecera(s, aspecto: aspecto, vencida: vencida)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 0, trailing: 4))
+                    .listRowSeparator(.hidden)
+            }
             if let error = app.error {
-                Aviso(error, error: true).padding(.top, 16)
+                Section { AvisoError(error) }
             }
-            acciones(s, vencida: vencida).padding(.top, 24)
-            if s.estado == .enviada {
-                recordatorio(s)
+            acciones(s, vencida: vencida)
+            if s.estado == .enviada { recordatorio(s) }
+            datos(s)
+            historial(s)
+            Section {
+                Button(L("detalle.eliminar"), role: .destructive) { confirmarEliminar = true }
+                    .foregroundStyle(Color.destructivo)
+                    .accessibilityIdentifier("detalle.eliminar")
+                    .confirmationDialog(L("eliminar.pregunta"), isPresented: $confirmarEliminar, titleVisibility: .visible) {
+                        Button(L("comun.eliminar"), role: .destructive) {
+                            volver()
+                            app.cambiar { try $0.eliminar(id: s.id) }
+                        }
+                        Button(L("comun.cancelar"), role: .cancel) {}
+                    } message: {
+                        Text(L("eliminar.mensaje"))
+                    }
             }
-            Rotulo(L("detalle.historial"))
-            LineaTemporal(puntos: puntos(s, aspecto: aspecto)).padding(.top, 12)
-            carta(s)
-            HStack {
-                Spacer()
-                BotonTexto(L("detalle.eliminar"), id: "detalle.eliminar", destructivo: true) {
-                    confirmarEliminar = true
-                }
-                Spacer()
-            }
-            .padding(.top, 48)
         }
+        .accessibilityIdentifier("pantalla.detalle")
         .sheet(isPresented: $hojaRespuesta) {
             HojaRespuesta(hoy: app.hoy, desde: s.fechaEnvio, prorrogada: s.prorrogada,
                           finPrimerMes: finPrimerMes(s)) { tipo, fecha, nota in
-                app.cambiar { try $0.anotarRespuesta(id: s.id, tipo: tipo, fecha: fecha, nota: nota) }
+                if app.cambiar({ try $0.anotarRespuesta(id: s.id, tipo: tipo, fecha: fecha, nota: nota) }) { Haptica.hecho() }
                 hojaRespuesta = false
             }
-            .presentationDetents([.large])
         }
         .sheet(isPresented: $hojaContestado) {
-            HojaFecha(
-                titulo: L("contestado.titulo"), texto: L("contestado.texto"), boton: L("contestado.anotar"),
-                idBoton: "contestado.anotar", hoy: app.hoy,
+            HojaContestado(
+                hoy: app.hoy,
                 desde: s.eventos.last { $0.tipo == .pidenIdentificacion || $0.tipo == .pidenAclaracion }?.fecha ?? s.fechaEnvio
             ) { fecha in
-                app.cambiar { try $0.anotarContestacionDelUsuario(id: s.id, fecha: fecha) }
+                if app.cambiar({ try $0.anotarContestacionDelUsuario(id: s.id, fecha: fecha) }) { Haptica.hecho() }
                 hojaContestado = false
             }
             .presentationDetents([.medium, .large])
@@ -98,173 +91,122 @@ struct PantallaDetalle: View {
             NavigationStack {
                 LectorGuia(guia: guia)
                     .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            BotonTexto(L("comun.cerrar"), id: "guia.cerrar", enBarra: true) { self.guia = nil }
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(L("comun.cerrar")) { self.guia = nil }
+                                .accessibilityIdentifier("guia.cerrar")
                         }
                     }
             }
-            .tint(Color.tinta)
         }
-        .sheet(item: $pdf, onDismiss: { PDFCarta.limpiar() }) { fichero in
-            HojaCompartir(elementos: [fichero.url])
-        }
-        .fullScreenCover(isPresented: $continuarBorrador) {
-            FlujoNueva(borrador: s)
-        }
-        .confirmationDialog(L("eliminar.pregunta"), isPresented: $confirmarEliminar, titleVisibility: .visible) {
-            Button(L("comun.eliminar"), role: .destructive) {
-                volver()
-                app.cambiar { try $0.eliminar(id: s.id) }
-            }
-            Button(L("comun.cancelar"), role: .cancel) {}
-        } message: {
-            Text(L("eliminar.mensaje"))
-        }
+        .sheet(isPresented: $continuarBorrador) { FlujoNueva(borrador: s) }
     }
 
-    // MARK: Sello y taco
+    // MARK: Cabecera: anillo, empresa, vencimiento y la acción que toca
 
-    @ViewBuilder private func sello(_ s: FichaSolicitud) -> some View {
-        if let enviada = s.fechaEnvio {
-            SelloRegistro(numero: s.numeroRegistro, fecha: enviada, articulo: s.derecho.articulo,
-                          lado: min(ladoSello, 200))
-        } else {
-            SelloVacio(lado: 148)
-        }
-    }
-
-    @ViewBuilder private func taco(_ s: FichaSolicitud, aspecto: AspectoTaco, vencida: Bool) -> some View {
-        TacoGrande(aspecto: aspecto, prorrogada: s.prorrogada)
-            .overlay(alignment: .bottomTrailing) {
-                // Vencida: el taco ya es negro y un sello negro encima solo tapaba la fecha.
-                if !vencida && (s.estado == .respondida || s.estado == .cerrada) {
-                    SelloRectangular(
-                        clase: s.estado == .cerrada ? .archivada : .contestada,
-                        numero: s.numeroRegistro, fecha: aspecto.fecha, ancho: 128
-                    )
-                    .offset(x: 12, y: 12)
-                    .accessibilityHidden(true)
-                }
-            }
-    }
-
-    @ViewBuilder private func bloquePrincipal(_ s: FichaSolicitud, aspecto: AspectoTaco, vencida: Bool) -> some View {
-        if grande {
-            // A tipo grande el taco pasa a texto, a ancho completo (DISENO.md 8.1).
-            VStack(alignment: .leading, spacing: 8) {
-                Text(aspecto.frase).texto(.titulo, .tinta)
-                if let fecha = aspecto.fraseFecha {
-                    Text(fecha).texto(.cuerpo, .tinta)
-                }
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("detalle.plazo")
-            .padding(.bottom, 16)
-            HStack {
-                Spacer()
-                sello(s)
-                Spacer()
-            }
-        } else {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: 16) {
-                    sello(s)
-                    Spacer(minLength: 0)
-                    taco(s, aspecto: aspecto, vencida: vencida)
-                }
-                VStack(spacing: 24) {
-                    taco(s, aspecto: aspecto, vencida: vencida)
-                    sello(s)
-                }
-                .frame(maxWidth: .infinity)
-            }
-            .padding(.bottom, 12)
-        }
-    }
-
-    private func estadoVisible(_ s: FichaSolicitud, vencida: Bool) -> MarcaEstado {
-        if vencida {
-            return MarcaEstado(texto: L("estado.fueraDePlazo"), color: Color.tinta, discontinua: false)
-        }
-        return FilaRegistro.marca(s)
-            ?? MarcaEstado(texto: L("estado.registrada"), color: Color.bermellon, discontinua: false)
-    }
-
-    @ViewBuilder private func datos(_ s: FichaSolicitud, aspecto: AspectoTaco, vencida: Bool) -> some View {
-        let marca = estadoVisible(s, vencida: vencida)
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                EtiquetaEstado(texto: marca.texto, color: marca.color, discontinua: marca.discontinua)
-                    .accessibilityIdentifier("detalle.estado")
-                if s.prorrogada && s.estado != .cerrada {
-                    EtiquetaEstado(texto: L("estado.prorroga"), color: .tinta)
-                }
-            }
-            .padding(.top, 12)
-            Text(verbatim: s.numeroRegistro).texto(.datoFuerte, .tinta)
-            if let enviada = s.fechaEnvio {
-                Text(L("detalle.enviadaEl", Fechas.media(enviada), s.canal.nombre)).texto(.dato, .tinta)
-            } else {
-                Text(L("detalle.sinEnviar")).texto(.dato, .tinta)
-            }
-            if !grande {
-                // El contenido del taco, también en texto real (nunca solo en el dibujo).
-                Text(aspecto.frase + (aspecto.fraseFecha.map { " " + $0 } ?? ""))
-                    .texto(.cuerpo, .tinta)
-                    .fixedSize(horizontal: false, vertical: true)
+    private func cabecera(_ s: FichaSolicitud, aspecto: Aspecto, vencida: Bool) -> some View {
+        VStack(spacing: 20) {
+            AnilloPlazo(aspecto: aspecto, restante: app.restante(s), grande: true)
+            VStack(spacing: 4) {
+                Text(s.nombreVisible)
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text(L("detalle.subtitulo", s.derecho.nombre, s.regimen.nombre))
+                    .foregroundStyle(Color.secundario)
+                Text(aspecto.fraseFecha ?? aspecto.frase)
+                    .foregroundStyle(vencida ? Color.alerta : Color.primary)
+                    .padding(.top, 6)
+                    .accessibilityLabel([aspecto.frase, aspecto.fraseFecha].compactMap { $0 }.joined(separator: " "))
                     .accessibilityIdentifier("detalle.plazo")
+                if let texto = aclaracion(aspecto, vencida: vencida) {
+                    Text(texto)
+                        .font(.footnote)
+                        .foregroundStyle(Color.secundario)
+                        .padding(.top, 2)
+                }
             }
-            switch aspecto {
-            case .enPlazo, .venceHoy, .vencida:
-                Text(L("taco.orientativa")).texto(.nota, .tinta2)
-            case .enPausa:
-                Text(L("detalle.pausa")).texto(.nota, .tinta2)
-            default:
-                EmptyView()
-            }
-            if vencida {
-                Text(L("detalle.vencida.ayuda")).texto(.cuerpo, .tinta).padding(.top, 4)
-            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            principal(s, vencida: vencida)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 8)
+    }
+
+    private func aclaracion(_ aspecto: Aspecto, vencida: Bool) -> String? {
+        switch aspecto {
+        case .enPlazo, .venceHoy: L("plazo.orientativa")
+        case .vencida: L("plazo.orientativa") + " " + L("detalle.vencida.ayuda")
+        case .enPausa: L("detalle.pausa")
+        default: nil
         }
     }
 
-    // MARK: Acciones según estado (DISENO.md P6, punto 4)
+    @ViewBuilder private func principal(_ s: FichaSolicitud, vencida: Bool) -> some View {
+        switch s.estado {
+        case .borrador:
+            boton(L("detalle.continuar"), "detalle.continuar") { continuarBorrador = true }
+        case .enviada where vencida:
+            boton(L("detalle.reiterar"), "detalle.reiterar") { prepararReiteracion(s) }
+        case .enviada:
+            boton(L("detalle.respondido"), "detalle.respondido") { hojaRespuesta = true }
+        case .esperandoUsuario:
+            boton(L("detalle.heContestado"), "detalle.heContestado") { hojaContestado = true }
+        case .respondida:
+            boton(L("detalle.cerrar"), "detalle.cerrar") { cerrar(s) }
+        case .cerrada:
+            EmptyView()
+        }
+    }
+
+    private func boton(_ titulo: String, _ id: String, _ accion: @escaping () -> Void) -> some View {
+        Button(action: accion) { RotuloAncho(titulo) }
+            .accionPrincipal()
+            .accessibilityIdentifier(id)
+    }
+
+    // MARK: Otras acciones según el estado
 
     @ViewBuilder private func acciones(_ s: FichaSolicitud, vencida: Bool) -> some View {
-        VStack(spacing: 8) {
-            switch s.estado {
-            case .borrador:
-                BotonPrincipal(L("detalle.continuar"), id: "detalle.continuar") { continuarBorrador = true }
-            case .enviada:
+        switch s.estado {
+        case .borrador:
+            EmptyView()
+        case .enviada:
+            Section {
                 if vencida {
-                    BotonPrincipal(L("detalle.reiterar"), id: "detalle.reiterar") { prepararReiteracion(s) }
-                    BotonSecundario(L("detalle.comoReclamar"), id: "detalle.comoReclamar") { abrirGuia(s) }
-                    BotonSecundario(L("detalle.respondido"), id: "detalle.respondido") { hojaRespuesta = true }
-                    BotonSecundario(L("detalle.cerrar"), id: "detalle.cerrar") { cerrar(s) }
-                    BotonTexto(L("detalle.anotarReclamacion"), id: "detalle.anotarReclamacion") {
-                        anotarReclamacion(s)
-                    }
-                } else {
-                    BotonPrincipal(L("detalle.respondido"), id: "detalle.respondido") { hojaRespuesta = true }
-                    BotonSecundario(L("detalle.cerrar"), id: "detalle.cerrar") { cerrar(s) }
+                    fila(L("detalle.respondido"), "envelope.open", "detalle.respondido") { hojaRespuesta = true }
+                    reclamar(s)
                 }
-            case .esperandoUsuario:
-                BotonPrincipal(L("detalle.heContestado"), id: "detalle.heContestado") { hojaContestado = true }
-                BotonSecundario(L("detalle.respondido"), id: "detalle.respondido") { hojaRespuesta = true }
-            case .respondida:
-                BotonPrincipal(L("detalle.cerrar"), id: "detalle.cerrar") { cerrar(s) }
-                if s.resultado == .insatisfactoria {
-                    BotonSecundario(L("detalle.comoReclamar"), id: "detalle.comoReclamar") { abrirGuia(s) }
-                    BotonTexto(L("detalle.anotarReclamacion"), id: "detalle.anotarReclamacion") {
-                        anotarReclamacion(s)
-                    }
-                }
-            case .cerrada:
-                BotonSecundario(L("detalle.reabrir"), id: "detalle.reabrir") {
+                fila(L("detalle.cerrar"), "archivebox", "detalle.cerrar") { cerrar(s) }
+            }
+        case .esperandoUsuario:
+            Section {
+                fila(L("detalle.respondido"), "envelope.open", "detalle.respondido") { hojaRespuesta = true }
+            }
+        case .respondida:
+            if s.resultado == .insatisfactoria {
+                Section { reclamar(s) }
+            }
+        case .cerrada:
+            Section {
+                fila(L("detalle.reabrir"), "arrow.uturn.backward", "detalle.reabrir") {
                     app.cambiar { try $0.reabrir(id: s.id, fecha: app.hoy) }
                 }
             }
         }
+    }
+
+    @ViewBuilder private func reclamar(_ s: FichaSolicitud) -> some View {
+        fila(L("detalle.comoReclamar"), "building.columns", "detalle.comoReclamar") {
+            guia = Guias.reclamar(regimen: s.regimen)
+        }
+        fila(L("detalle.anotarReclamacion"), "square.and.pencil", "detalle.anotarReclamacion") {
+            app.cambiar { try $0.anotarEvento(id: s.id, tipo: .reclamacionAnotada, fecha: app.hoy, nota: "") }
+        }
+    }
+
+    private func fila(_ titulo: String, _ simbolo: String, _ id: String, _ accion: @escaping () -> Void) -> some View {
+        Button(action: accion) { Label(titulo, systemImage: simbolo) }
+            .accessibilityIdentifier(id)
     }
 
     /// Último día para comunicar una prórroga: el vencimiento del primer mes.
@@ -276,11 +218,7 @@ struct PantallaDetalle: View {
     }
 
     private func cerrar(_ s: FichaSolicitud) {
-        app.cambiar { try $0.cerrar(id: s.id, fecha: app.hoy) }
-    }
-
-    private func anotarReclamacion(_ s: FichaSolicitud) {
-        app.cambiar { try $0.anotarEvento(id: s.id, tipo: .reclamacionAnotada, fecha: app.hoy, nota: "") }
+        if app.cambiar({ try $0.cerrar(id: s.id, fecha: app.hoy) }) { Haptica.hecho() }
     }
 
     private func prepararReiteracion(_ s: FichaSolicitud) {
@@ -292,96 +230,77 @@ struct PantallaDetalle: View {
         }
     }
 
-    private func abrirGuia(_ s: FichaSolicitud) {
-        guia = Guias.reclamar(regimen: s.regimen)
-    }
-
     // MARK: Recordatorio
 
-    @ViewBuilder private func recordatorio(_ s: FichaSolicitud) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Filete().padding(.top, 24)
-            FilaConmutador(
-                titulo: L("detalle.recordatorio"), simbolo: "bell",
-                activo: Binding(
-                    // Sin permiso no sonará: tampoco se enseña como activo (copia importada, iPhone nuevo).
-                    get: { s.recordatorioActivo && app.permisoAvisos == .concedido },
-                    set: { valor in Task { await app.fijarRecordatorio(s.id, activo: valor) } }
-                ),
-                id: "detalle.recordatorio"
-            )
-            Filete()
+    private func recordatorio(_ s: FichaSolicitud) -> some View {
+        Section {
+            Toggle(isOn: Binding(
+                // Sin permiso no sonará: tampoco se enseña como activo (copia importada, iPhone nuevo).
+                get: { s.recordatorioActivo && app.permisoAvisos == .concedido },
+                set: { valor in Task { await app.fijarRecordatorio(s.id, activo: valor) } }
+            )) {
+                Label(L("detalle.recordatorio"), systemImage: "bell")
+            }
+            .accessibilityIdentifier("detalle.recordatorio")
             if app.permisoAvisos == .denegado {
-                Aviso(texto: L("avisos.denegado"), error: true) {
-                    BotonTexto(L("avisos.abrirAjustes"), id: "detalle.abrirAjustes") {
-                        if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
-                            abrirURL(url)
+                Button(L("avisos.abrirAjustes")) {
+                    if let url = URL(string: UIApplication.openNotificationSettingsURLString) { abrirURL(url) }
+                }
+                .accessibilityIdentifier("detalle.abrirAjustes")
+            }
+        } footer: {
+            Pie(app.permisoAvisos == .denegado ? L("avisos.denegado") : L("detalle.recordatorio.nota"))
+        }
+    }
+
+    // MARK: Datos, carta e historial
+
+    private func datos(_ s: FichaSolicitud) -> some View {
+        Section {
+            if !s.cuerpo.isEmpty {
+                NavigationLink {
+                    PantallaCarta(solicitud: s)
+                } label: {
+                    Label(s.estado == .borrador ? L("detalle.carta.borrador") : L("detalle.carta"), systemImage: "doc.text")
+                }
+                .accessibilityIdentifier("detalle.carta")
+            }
+            Dato(L("detalle.estado"), estado(s)).accessibilityIdentifier("detalle.estado")
+            if let enviada = s.fechaEnvio {
+                Dato(L("evento.enviada"), Fechas.conAno(enviada))
+                Dato(L("detalle.canal"), s.canal.nombre)
+            }
+            if let correo = s.destinatarioCorreo { Dato(L("carta.para"), correo) }
+            Dato(L("detalle.numero"), s.numeroRegistro)
+        }
+    }
+
+    private func estado(_ s: FichaSolicitud) -> String {
+        switch s.estado {
+        case .borrador: L("estado.borrador")
+        case .enviada:
+            app.vencida(s) ? L("estado.fueraDePlazo") : (s.prorrogada ? L("estado.prorroga") : L("estado.enPlazo"))
+        case .esperandoUsuario: L("estado.enPausa")
+        case .respondida: L("estado.contestada")
+        case .cerrada: L("estado.cerrada")
+        }
+    }
+
+    @ViewBuilder private func historial(_ s: FichaSolicitud) -> some View {
+        let eventos = s.eventos.sorted { $0.fecha < $1.fecha }
+        if !eventos.isEmpty {
+            Section {
+                ForEach(eventos) { evento in
+                    VStack(alignment: .leading, spacing: 3) {
+                        Dato(evento.tipo.titulo, Fechas.conAno(evento.fecha))
+                        if !evento.nota.isEmpty {
+                            Text(evento.nota).font(.subheadline).foregroundStyle(Color.secundario)
                         }
                     }
                 }
-                .padding(.top, 12)
-            } else if s.recordatorioActivo {
-                Text(L("detalle.recordatorio.nota")).texto(.nota, .tinta2).padding(.top, 8)
+            } header: {
+                Encabezado(L("detalle.historial"))
             }
-        }
-    }
-
-    // MARK: Historial
-
-    private func puntos(_ s: FichaSolicitud, aspecto: AspectoTaco) -> [PuntoTemporal] {
-        var lista = s.eventos.sorted { $0.fecha < $1.fecha }.map { evento in
-            PuntoTemporal(
-                id: evento.id.uuidString, fecha: evento.fecha, titulo: evento.tipo.titulo, nota: evento.nota,
-                nodo: evento.tipo == .enviada ? .envio : (evento.tipo.deLaEmpresa ? .empresa : .usuario)
-            )
-        }
-        switch aspecto {
-        case let .enPlazo(_, vence), let .venceHoy(vence):
-            lista.append(PuntoTemporal(id: "vence", fecha: vence, titulo: L("historial.vence"), nodo: .futuro))
-        default:
-            break
-        }
-        return lista
-    }
-
-    // MARK: Carta
-
-    @ViewBuilder private func carta(_ s: FichaSolicitud) -> some View {
-        Rotulo(s.estado == .borrador ? L("detalle.carta.borrador") : L("detalle.carta"))
-        if s.cuerpo.isEmpty {
-            Text(L("detalle.carta.vacia")).texto(.cuerpo, .tinta2).padding(.top, 12)
-        } else {
-            Hoja(esquinaDoblada: true) {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(s.asunto).texto(.cuerpoFuerte, .tinta)
-                    Text(s.cuerpo)
-                        .texto(.carta, .tinta)
-                        .lineLimit(cartaEntera ? nil : 8)
-                        .textSelection(.enabled)
-                    BotonTexto(cartaEntera ? L("detalle.carta.menos") : L("detalle.carta.entera"),
-                               id: "detalle.carta.entera") {
-                        cartaEntera.toggle()
-                    }
-                }
-            }
-            .padding(.top, 12)
-            if copiada {
-                Aviso(L("nueva.copiada")).padding(.top, 8)
-            }
-            HStack(spacing: 8) {
-                BotonSecundario(L("nueva.copiar"), simbolo: "doc.on.doc", id: "detalle.copiar") {
-                    Portapapeles.copiar(s.cuerpo)
-                    copiada = true
-                }
-                BotonSecundario(L("nueva.pdf"), simbolo: "arrow.down.doc", id: "detalle.pdf") {
-                    let firma = s.remitente?.nombre ?? app.nucleo.perfil()?.nombre ?? ""
-                    if let url = PDFCarta.fichero(numero: s.numeroRegistro, asunto: s.asunto, cuerpo: s.cuerpo,
-                                                  pieFirma: firma) {
-                        pdf = FicheroCompartido(url: url)
-                    }
-                }
-            }
-            .padding(.top, 8)
         }
     }
 }
@@ -389,4 +308,62 @@ struct PantallaDetalle: View {
 struct CartaPreparada: Identifiable {
     let id = UUID()
     let carta: Carta
+}
+
+enum Haptica {
+    /// Al completar algo: anotar un envío o una respuesta, o cerrar.
+    @MainActor static func hecho() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+}
+
+/// La carta que se envió, para leerla, copiarla o sacarla en PDF.
+struct PantallaCarta: View {
+    @Environment(ModeloApp.self) private var app
+    let solicitud: FichaSolicitud
+
+    @State private var copiada = false
+    @State private var pdf: FicheroCompartido?
+
+    var body: some View {
+        ScrollView {
+            HojaPapel {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text(solicitud.asunto).fontWeight(.semibold).accessibilityAddTraits(.isHeader)
+                    Text(solicitud.cuerpo)
+                }
+                .textSelection(.enabled)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 20)
+        }
+        .accessibilityIdentifier("pantalla.carta")
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle(L("detalle.carta.borrador"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    Portapapeles.copiar(solicitud.cuerpo)
+                    copiada = true
+                } label: {
+                    Label(L("nueva.copiar"), systemImage: "doc.on.doc")
+                }
+                .accessibilityIdentifier("detalle.copiar")
+                Button {
+                    let firma = solicitud.remitente?.nombre ?? app.nucleo.perfil()?.nombre ?? ""
+                    pdf = PDFCarta.fichero(numero: solicitud.numeroRegistro, asunto: solicitud.asunto,
+                                           cuerpo: solicitud.cuerpo, pieFirma: firma)
+                        .map { FicheroCompartido(url: $0) }
+                } label: {
+                    Label(L("detalle.compartirPDF"), systemImage: "square.and.arrow.up")
+                }
+                .accessibilityIdentifier("detalle.pdf")
+            }
+        }
+        .alert(L("nueva.copiada.titulo"), isPresented: $copiada) {
+            Button(L("comun.aceptar")) {}
+        } message: {
+            Text(L("nueva.copiada"))
+        }
+        .sheet(item: $pdf, onDismiss: { PDFCarta.limpiar() }) { HojaCompartir(elementos: [$0.url]) }
+    }
 }

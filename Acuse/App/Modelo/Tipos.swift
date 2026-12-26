@@ -25,8 +25,7 @@ enum Derecho: String, Codable, CaseIterable, Sendable, Identifiable {
 enum Regimen: String, Codable, CaseIterable, Sendable {
     case rgpdUE, ukGDPR
 
-    var nombre: String { self == .rgpdUE ? L("regimen.rgpd") : L("regimen.uk") }
-    var nombreCorto: String { self == .rgpdUE ? L("regimen.rgpd.corto") : L("regimen.uk.corto") }
+    var nombre: String { self == .rgpdUE ? L("regimen.rgpd.corto") : L("regimen.uk.corto") }
 }
 
 enum Estado: String, Codable, CaseIterable, Sendable {
@@ -44,14 +43,6 @@ enum TipoEvento: String, Codable, CaseIterable, Sendable {
     case prorrogaComunicada, respuesta, reiteracionEnviada, reclamacionAnotada, cerrada, reabierta, nota
 
     var titulo: String { L("evento.\(rawValue)") }
-
-    /// Eventos que vienen de la empresa (nodo azul en la línea temporal).
-    var deLaEmpresa: Bool {
-        switch self {
-        case .pidenIdentificacion, .pidenAclaracion, .prorrogaComunicada, .respuesta: true
-        default: false
-        }
-    }
 }
 
 enum Resultado: String, Codable, CaseIterable, Sendable {
@@ -79,6 +70,21 @@ enum Pais: String, CaseIterable, Sendable, Identifiable {
     var nombre: String { L("pais.\(rawValue)") }
     var regimen: Regimen { self == .gb ? .ukGDPR : .rgpdUE }
     var idiomaCarta: String { self == .gb ? "en" : "es" }
+
+    /// El país según la región del iPhone, para no preguntarlo en blanco. `nil` si no es ninguno.
+    static func sugerido(region: String? = Locale.current.region?.identifier) -> Pais? {
+        guard let region else { return nil }
+        switch region {
+        case "ES": return .es
+        case "GB": return .gb
+        default: return otrosEEE.contains(region) ? .ue : nil
+        }
+    }
+
+    private static let otrosEEE: Set<String> = [
+        "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "FI", "FR", "GR", "HR", "HU", "IE", "IS", "IT", "LI",
+        "LT", "LU", "LV", "MT", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK",
+    ]
 }
 
 struct FichaEvento: Identifiable, Codable, Sendable, Hashable {
@@ -118,7 +124,7 @@ struct FichaSolicitud: Identifiable, Codable, Sendable, Hashable {
     /// Solo en borradores: lo elegido para redactar la carta.
     var detalles: FichaDetalles?
 
-    var resumenDerecho: String { L("solicitud.derecho", derecho.nombre, derecho.articulo) }
+    var nombreVisible: String { destinatarioNombre.isEmpty ? L("registro.sinDestinatario") : destinatarioNombre }
 }
 
 /// Plazo calculado de una solicitud en un día dado. No se guarda.

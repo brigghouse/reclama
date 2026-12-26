@@ -1,38 +1,54 @@
+import UIKit
 import XCTest
 @testable import Acuse
 
-/// Generador determinista del sello (DISENO.md 7.3 y 14) y textos que dependen del idioma.
+/// Colores del catálogo con su contraste, licencias, guías y textos que dependen del idioma.
 final class DisenoTests: XCTestCase {
-    func testMismaSemillaMismaSecuencia() {
-        var a = Azar(texto: "2026/0001")
-        var b = Azar(texto: "2026/0001")
-        for _ in 0..<50 {
-            let x = a.siguiente()
-            XCTAssertEqual(x, b.siguiente())
-            XCTAssertTrue(x >= 0 && x < 1)
+    /// Contraste WCAG entre dos colores en claro u oscuro.
+    @MainActor
+    private func contraste(_ a: UIColor, _ b: UIColor, _ estilo: UIUserInterfaceStyle) -> Double {
+        let rasgos = UITraitCollection(userInterfaceStyle: estilo)
+        func luz(_ color: UIColor) -> Double {
+            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            color.resolvedColor(with: rasgos).getRed(&r, green: &g, blue: &b, alpha: &a)
+            func l(_ v: CGFloat) -> Double {
+                let v = Double(v)
+                return v <= 0.03928 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * l(r) + 0.7152 * l(g) + 0.0722 * l(b)
+        }
+        let x = luz(a), y = luz(b)
+        return (max(x, y) + 0.05) / (min(x, y) + 0.05)
+    }
+
+    @MainActor
+    func testLosColoresPropiosCumplenAA() throws {
+        for estilo in [UIUserInterfaceStyle.light, .dark] {
+            for nombre in ["AccentColor", "Alerta", "Destructivo", "Secundario"] {
+                let color = try XCTUnwrap(UIColor(named: nombre), nombre)
+                for fondo in [UIColor.systemGroupedBackground, .secondarySystemGroupedBackground] {
+                    XCTAssertGreaterThanOrEqual(contraste(color, fondo, estilo), 4.5, "\(nombre) \(estilo.rawValue)")
+                }
+            }
+            let relleno = try XCTUnwrap(UIColor(named: "AcentoRelleno"))
+            XCTAssertGreaterThanOrEqual(contraste(.white, relleno, estilo), 4.5)
         }
     }
 
-    func testSolicitudesDistintasDanSellosDistintos() {
-        let uno = ParametrosSello(numero: "2026/0001")
-        let dos = ParametrosSello(numero: "2026/0002")
-        XCTAssertNotEqual(uno.giro, dos.giro)
-        XCTAssertEqual(uno, ParametrosSello(numero: "2026/0001"))
+    @MainActor
+    func testLasLicenciasVanEnLaApp() {
+        for licencia in PantallaLicencias.licencias {
+            XCTAssertNotNil(PantallaLicencias.texto(licencia.fichero), licencia.fichero)
+        }
+        XCTAssertEqual(PantallaLicencias.texto("MIT-Phosphor")?.contains("Phosphor Icons"), true)
     }
 
-    func testElGiroNuncaEsCasiPlano() {
-        for n in 1...300 {
-            let giro = ParametrosSello(numero: "2026/\(n)").giro
-            XCTAssertTrue(abs(giro) >= 1.5 && giro >= -7 && giro <= 5, "giro \(giro)")
-        }
-    }
-
-    func testEscalaTipograficaRespetaElMinimo() {
-        for estilo in EstiloTipo.allCases {
-            XCTAssertGreaterThanOrEqual(estilo.tamano, 12, "\(estilo)")
-            if estilo.mayusculas { XCTAssertTrue(estilo.mono) }
-            if estilo.mono { XCTAssertFalse(estilo.cursiva) }
-        }
+    func testElPaisSaleDeLaRegion() {
+        XCTAssertEqual(Pais.sugerido(region: "ES"), .es)
+        XCTAssertEqual(Pais.sugerido(region: "GB"), .gb)
+        XCTAssertEqual(Pais.sugerido(region: "FR"), .ue)
+        XCTAssertNil(Pais.sugerido(region: "US"))
+        XCTAssertNil(Pais.sugerido(region: nil))
     }
 
     func testBloquesDeGuia() {

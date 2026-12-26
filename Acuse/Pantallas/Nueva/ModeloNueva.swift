@@ -1,27 +1,18 @@
 import Foundation
 import Observation
 
-enum PasoNueva: Int, Hashable, Sendable {
-    case derecho = 1, destinatario, datos, carta
-
-    var nombre: String {
-        switch self {
-        case .derecho: L("paso.derecho")
-        case .destinatario: L("paso.destinatario")
-        case .datos: L("paso.datos")
-        case .carta: L("paso.carta")
-        }
-    }
+enum RutaNueva: Hashable, Sendable {
+    case empresas, manual, carta
 }
 
-/// Estado del flujo «Nueva solicitud» (P2–P5).
+/// Estado de «Nueva solicitud»: el formulario y su carta.
 @MainActor
 @Observable
 final class ModeloNueva {
-    // P2
-    var derecho: Derecho?
+    // Qué se pide. El acceso es lo habitual para empezar; se cambia con un toque.
+    var derecho: Derecho? = .acceso
     var regimen: Regimen
-    // P3
+    // A quién
     var consulta = ""
     var soloMiPais = true
     var resultados: [FichaEmpresa] = []
@@ -31,7 +22,7 @@ final class ModeloNueva {
     var manualNombre = ""
     var manualCorreo = ""
     var manualDireccion = ""
-    // P4
+    // Quién firma y qué detalla
     var remitente = FichaPerfil()
     var recordar = false
     var datoIncorrecto = ""
@@ -40,7 +31,7 @@ final class ModeloNueva {
     var datosASuprimir = ""
     var publicidadDirecta = true
     var motivo = ""
-    // P5
+    // La carta
     var idioma: String
     var asunto = ""
     var cuerpo = ""
@@ -58,7 +49,7 @@ final class ModeloNueva {
     /// Por dónde la entregó el usuario, si no fue por correo.
     var canalUsado: Canal?
 
-    /// Hay que volver a redactar al entrar en P5 (se viene de P4 con datos nuevos).
+    /// Hay que volver a redactar al abrir la carta (se viene del formulario).
     var pendienteDeRedactar = true
 
     init(regimen: Regimen, idioma: String, perfil: FichaPerfil?, borrador: FichaSolicitud?) {
@@ -110,7 +101,7 @@ final class ModeloNueva {
     }
 
     var hayDatos: Bool {
-        derecho != nil || empresa != nil || !manualNombre.isEmpty || borrador != nil
+        empresa != nil || !manualNombre.isEmpty || borrador != nil
     }
 
     var editada: Bool { !cuerpoGenerado.isEmpty && (cuerpo != cuerpoGenerado || asunto != asuntoGenerado) }
@@ -135,6 +126,8 @@ final class ModeloNueva {
         let c = manualCorreo.trimmingCharacters(in: .whitespaces)
         return (!c.isEmpty && !Correo.pareceCorreo(c)) ? L("nueva.manual.correoInvalido") : nil
     }
+
+    var puedeContinuar: Bool { destinatarioValido && datosValidos }
 
     /// Adónde va la carta: correo, web del formulario o dirección postal.
     var destinoVisible: String {

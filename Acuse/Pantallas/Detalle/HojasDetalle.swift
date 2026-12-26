@@ -2,6 +2,7 @@ import SwiftUI
 
 /// «Me han respondido»: qué ha pasado y cuándo (PLAN.md 6.1).
 struct HojaRespuesta: View {
+    @Environment(\.dismiss) private var cerrar
     let hoy: Date
     let desde: Date?
     /// Solo cabe una prórroga: si ya se anotó, no se vuelve a ofrecer.
@@ -13,54 +14,56 @@ struct HojaRespuesta: View {
     @State private var fecha = Date()
     @State private var nota = ""
 
+    private var tarde: Bool {
+        guard tipo == .prorroga, let finPrimerMes else { return false }
+        return Fechas.calendario.startOfDay(for: fecha) > finPrimerMes
+    }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(L("respuesta.titulo"))
-                    .texto(.titulo, .tinta)
-                    .accessibilityAddTraits(.isHeader)
-                    .padding(.bottom, 12)
-                Filete(fuerte: true)
-                ForEach(TipoRespuesta.allCases.filter { $0 != .prorroga || !prorrogada }) { opcion in
-                    FilaOpcion(elegida: tipo == opcion, id: "respuesta.\(opcion.rawValue)", accion: { tipo = opcion }) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(opcion.titulo).texto(.cuerpoFuerte, .tinta)
-                            Text(opcion.frase).texto(.cuerpo, .tinta2)
+        NavigationStack {
+            Form {
+                Section {
+                    ForEach(TipoRespuesta.allCases.filter { $0 != .prorroga || !prorrogada }) { opcion in
+                        FilaMarcable(titulo: opcion.titulo, marcada: tipo == opcion, id: "respuesta.\(opcion.rawValue)") {
+                            tipo = opcion
                         }
-                        .multilineTextAlignment(.leading)
                     }
+                } footer: {
+                    if let tipo { Pie(tipo.frase) }
                 }
-                DatePicker(selection: $fecha, in: (desde ?? .distantPast)...max(hoy, desde ?? hoy), displayedComponents: .date) {
-                    Text(L("respuesta.fecha")).texto(.cuerpo, .tinta)
+                Section {
+                    DatePicker(L("respuesta.fecha"), selection: $fecha,
+                               in: (desde ?? .distantPast)...max(hoy, desde ?? hoy), displayedComponents: .date)
+                    TextField(L("respuesta.nota"), text: $nota,
+                              prompt: Text(L("respuesta.nota")).foregroundStyle(Color.secundario), axis: .vertical)
+                        .accessibilityIdentifier("respuesta.nota")
+                } footer: {
+                    if tarde { Pie(L("respuesta.prorroga.tarde")) }
                 }
-                .datePickerStyle(.compact)
-                .padding(.vertical, 12)
-                if tipo == .prorroga, let finPrimerMes, Fechas.calendario.startOfDay(for: fecha) > finPrimerMes {
-                    Aviso(L("respuesta.prorroga.tarde"), error: true).padding(.bottom, 12)
-                }
-                Campo(rotulo: L("respuesta.nota"), texto: $nota, id: "respuesta.nota", multilinea: true)
-                    .padding(.bottom, 16)
-                BotonPrincipal(L("respuesta.anotar"), id: "respuesta.anotar") {
-                    if let tipo { anotar(tipo, fecha, nota.trimmingCharacters(in: .whitespacesAndNewlines)) }
-                }
-                .disabled(tipo == nil)
-                Text(L("respuesta.pie")).texto(.nota, .tinta2).padding(.top, 12)
             }
-            .padding(Medida.margen)
-            .padding(.top, 8)
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(L("respuesta.titulo"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("comun.cancelar")) { cerrar() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("respuesta.anotar")) {
+                        if let tipo { anotar(tipo, fecha, nota.trimmingCharacters(in: .whitespacesAndNewlines)) }
+                    }
+                    .disabled(tipo == nil)
+                    .accessibilityIdentifier("respuesta.anotar")
+                }
+            }
         }
-        .scrollDismissesKeyboard(.interactively)
-        .background(Color.papel.ignoresSafeArea())
         .onAppear { fecha = hoy }
     }
 }
 
-/// Hoja con un texto, una fecha y un botón («He contestado a lo que pedían»).
-struct HojaFecha: View {
-    let titulo: String
-    let texto: String
-    let boton: String
-    let idBoton: String
+/// «He contestado a lo que pedían»: solo falta el día.
+struct HojaContestado: View {
+    @Environment(\.dismiss) private var cerrar
     let hoy: Date
     var desde: Date?
     let anotar: (Date) -> Void
@@ -68,20 +71,27 @@ struct HojaFecha: View {
     @State private var fecha = Date()
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(titulo).texto(.titulo, .tinta).accessibilityAddTraits(.isHeader)
-                Text(texto).texto(.cuerpo, .tinta2).fixedSize(horizontal: false, vertical: true)
-                DatePicker(selection: $fecha, in: (desde ?? .distantPast)...max(hoy, desde ?? hoy), displayedComponents: .date) {
-                    Text(L("respuesta.fecha")).texto(.cuerpo, .tinta)
+        NavigationStack {
+            Form {
+                Section {
+                    DatePicker(L("respuesta.fecha"), selection: $fecha,
+                               in: (desde ?? .distantPast)...max(hoy, desde ?? hoy), displayedComponents: .date)
+                } footer: {
+                    Pie(L("contestado.texto"))
                 }
-                .datePickerStyle(.compact)
-                BotonPrincipal(boton, id: idBoton) { anotar(fecha) }
             }
-            .padding(Medida.margen)
-            .padding(.top, 8)
+            .navigationTitle(L("contestado.titulo"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("comun.cancelar")) { cerrar() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("respuesta.anotar")) { anotar(fecha) }
+                        .accessibilityIdentifier("contestado.anotar")
+                }
+            }
         }
-        .background(Color.papel.ignoresSafeArea())
         .onAppear { fecha = hoy }
     }
 }
@@ -89,6 +99,7 @@ struct HojaFecha: View {
 /// Carta de reiteración: se revisa, se entrega al correo o se copia, y se anota.
 struct HojaReiteracion: View {
     @Environment(ModeloApp.self) private var app
+    @Environment(\.dismiss) private var cerrar
     @Environment(\.openURL) private var abrirURL
     let solicitud: FichaSolicitud
     let alAnotar: () -> Void
@@ -96,8 +107,11 @@ struct HojaReiteracion: View {
     @State private var asunto: String
     @State private var cuerpo: String
     @State private var componiendo = false
+    @State private var correoEnviado = false
     @State private var sinMail = false
     @State private var copiada = false
+    @State private var preguntar = false
+    @FocusState private var foco: CampoCarta?
 
     init(solicitud: FichaSolicitud, carta: Carta, alAnotar: @escaping () -> Void) {
         self.solicitud = solicitud
@@ -110,56 +124,108 @@ struct HojaReiteracion: View {
         Correo.mailto(para: solicitud.destinatarioCorreo ?? "", asunto: asunto, cuerpo: cuerpo)
     }
 
+    private var tieneCorreo: Bool { !(solicitud.destinatarioCorreo ?? "").isEmpty }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                Text(L("reiteracion.titulo"))
-                    .texto(.titulo, .tinta)
-                    .accessibilityAddTraits(.isHeader)
-                Text(L("reiteracion.texto"))
-                    .texto(.cuerpo, .tinta2)
-                    .fixedSize(horizontal: false, vertical: true)
-                Campo(rotulo: L("nueva.carta.asunto"), texto: $asunto, id: "reiteracion.asunto", multilinea: true)
-                Hoja(esquinaDoblada: true) {
-                    TextField("", text: $cuerpo, axis: .vertical)
-                        .lineLimit(10...)
-                        .texto(.carta, .tinta)
-                        .accessibilityLabel(L("nueva.carta.accesible"))
-                        .accessibilityIdentifier("reiteracion.carta")
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(L("reiteracion.texto"))
+                        .font(.footnote)
+                        .foregroundStyle(Color.secundario)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 4)
+                    EditorCarta(para: solicitud.destinatarioNombre, direccion: solicitud.destinatarioCorreo ?? "",
+                                asunto: $asunto, cuerpo: $cuerpo, id: "reiteracion", foco: $foco)
                 }
-                if sinMail {
-                    Aviso(texto: L("correo.sinMail"), error: true) {
-                        if let mailto {
-                            BotonTexto(L("correo.abrirApp"), id: "reiteracion.mailto") { abrirURL(mailto) }
-                        }
-                    }
-                }
-                if copiada { Aviso(L("nueva.copiada")) }
-                BotonSecundario(L("nueva.enviarCorreo"), id: "reiteracion.enviar") {
-                    if app.entorno.correoSimulado {
-                        copiada = false
-                    } else if Correo.hayMail {
-                        componiendo = true
-                    } else {
-                        sinMail = true
-                    }
-                }
-                BotonSecundario(L("nueva.copiar"), id: "reiteracion.copiar") {
-                    Portapapeles.copiar(cuerpo)
-                    copiada = true
-                }
-                BotonPrincipal(L("reiteracion.anotar"), id: "reiteracion.anotar", accion: alAnotar)
-                Text(L("reiteracion.pie")).texto(.nota, .tinta2)
+                .padding(16)
             }
-            .padding(Medida.margen)
-            .padding(.top, 8)
+            .scrollDismissesKeyboard(.interactively)
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle(L("reiteracion.titulo"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("comun.cancelar")) { cerrar() }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    if foco != nil {
+                        Button(L("comun.hecho")) { foco = nil }
+                    } else {
+                        Menu {
+                            Button(L("nueva.copiar"), systemImage: "doc.on.doc") {
+                                Portapapeles.copiar(cuerpo)
+                                copiada = true
+                            }
+                            Button(L("reiteracion.anotar"), systemImage: "checkmark", action: anotar)
+                        } label: {
+                            Label(L("comun.mas"), systemImage: "ellipsis")
+                        }
+                        .accessibilityIdentifier("reiteracion.mas")
+                    }
+                }
+            }
+            .barraInferior(visible: foco == nil) {
+                Button {
+                    if tieneCorreo { enviar() } else {
+                        Portapapeles.copiar(cuerpo)
+                        copiada = true
+                    }
+                } label: {
+                    RotuloAncho(tieneCorreo ? L("nueva.enviarCorreo") : L("nueva.copiar"))
+                }
+                .accessibilityIdentifier("reiteracion.enviar")
+            }
         }
-        .scrollDismissesKeyboard(.interactively)
-        .background(Color.papel.ignoresSafeArea())
-        .sheet(isPresented: $componiendo) {
-            CompositorCorreo(para: solicitud.destinatarioCorreo, asunto: asunto, cuerpo: cuerpo,
-                             alTerminar: { _ in componiendo = false })
-                .ignoresSafeArea()
+        .sheet(isPresented: $componiendo, onDismiss: { preguntar = correoEnviado }) {
+            CompositorCorreo(para: solicitud.destinatarioCorreo, asunto: asunto, cuerpo: cuerpo) { enviado in
+                correoEnviado = enviado
+                componiendo = false
+            }
+            .ignoresSafeArea()
         }
+        .alert(L("correo.sinMail.titulo"), isPresented: $sinMail) {
+            if let mailto {
+                Button(L("correo.abrirApp")) { abrirURL(mailto) { if $0 { preguntar = true } } }
+            }
+            Button(L("nueva.copiar")) {
+                Portapapeles.copiar(cuerpo)
+                alCerrarse { copiada = true }
+            }
+            Button(L("comun.cancelar"), role: .cancel) {}
+        }
+        .alert(L("nueva.copiada.titulo"), isPresented: $copiada) {
+            Button(L("comun.aceptar")) { alCerrarse { preguntar = true } }
+        } message: {
+            Text(L("nueva.copiada"))
+        }
+        .alert(L("enviada.titulo"), isPresented: $preguntar) {
+            Button(L("reiteracion.anotar")) { anotar() }
+            Button(L("enviada.no"), role: .cancel) {}
+        }
+    }
+
+    private func enviar() {
+        if app.entorno.correoSimulado {
+            preguntar = true
+        } else if Correo.hayMail {
+            componiendo = true
+        } else {
+            sinMail = true
+        }
+    }
+
+    private func anotar() {
+        Haptica.hecho()
+        alAnotar()
+    }
+}
+
+/// Enseña un aviso cuando el anterior ya se ha ido: el sistema no presenta dos a la vez.
+@MainActor
+func alCerrarse(_ accion: @escaping @MainActor () -> Void) {
+    Task {
+        try? await Task.sleep(for: .milliseconds(450))
+        accion()
     }
 }

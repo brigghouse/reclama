@@ -17,7 +17,7 @@ final class HumoTests: XCTestCase {
     }
 
     func testLocalizableCargaEnEspanol() throws {
-        XCTAssertEqual(try cadena("pestana.registro", idioma: "es"), "Registro")
+        XCTAssertEqual(try cadena("pestana.registro", idioma: "es"), "Solicitudes")
         XCTAssertEqual(try cadena("pestana.guias", idioma: "es"), "Guías")
         XCTAssertEqual(try cadena("pestana.ajustes", idioma: "es"), "Ajustes")
     }

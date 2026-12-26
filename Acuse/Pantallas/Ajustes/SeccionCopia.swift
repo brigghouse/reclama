@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 
 /// Exportar e importar el registro (PLAN.md 4.3). La copia se valida y se enseña lo que trae antes
 /// de mezclarla; nunca sustituye lo que ya hay.
-struct SeccionCopia: View {
+struct FilasCopia: View {
     @Environment(ModeloApp.self) private var app
 
     @State private var documento: DocumentoCopia?
@@ -24,46 +24,48 @@ struct SeccionCopia: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            BotonTexto(L("exportar.boton"), id: "ajustes.exportar") { exportar() }
-                .fileExporter(
-                    isPresented: $exportando, document: documento, contentType: .json,
-                    defaultFilename: app.nucleo.nombreDeCopia(fecha: app.hoy)
-                ) { resultado in
-                    documento = nil
-                    switch resultado {
-                    case .success: mensaje = Mensaje(texto: L("exportar.hecho"))
-                    case .failure: mensaje = Mensaje(texto: L("exportar.error"), error: true)
-                    }
-                }
-            BotonTexto(L("importar.boton"), id: "ajustes.importar") {
-                mensaje = nil
-                eligiendo = true
-            }
-            .fileImporter(isPresented: $eligiendo, allowedContentTypes: [.json]) { resultado in
+        Button(L("exportar.boton")) { exportar() }
+            .accessibilityIdentifier("ajustes.exportar")
+            .fileExporter(
+                isPresented: $exportando, document: documento, contentType: .json,
+                defaultFilename: app.nucleo.nombreDeCopia(fecha: app.hoy)
+            ) { resultado in
+                documento = nil
                 switch resultado {
-                case let .success(url): preparar(url)
-                case .failure: mensaje = Mensaje(texto: ErrorImportacion.ilegible.texto, error: true)
+                case .success: mensaje = Mensaje(texto: L("exportar.hecho"))
+                case .failure: mensaje = Mensaje(texto: L("exportar.error"), error: true)
                 }
             }
-            .confirmationDialog(
-                L("importar.pregunta"), isPresented: $confirmando, titleVisibility: .visible, presenting: pendiente
-            ) { copia in
-                Button(L("importar.confirmar")) { importar(copia.datos) }
-                Button(L("comun.cancelar"), role: .cancel) { pendiente = nil }
-            } message: { copia in
-                Text(LP("importar.resumen", copia.resumen.solicitudes) + " "
-                     + (copia.resumen.traePerfil && app.nucleo.perfil() == nil ? L("importar.traePerfil") + " " : "")
-                     + L("importar.noSustituye"))
+        Button(L("importar.boton")) {
+            mensaje = nil
+            eligiendo = true
+        }
+        .accessibilityIdentifier("ajustes.importar")
+        .fileImporter(isPresented: $eligiendo, allowedContentTypes: [.json]) { resultado in
+            switch resultado {
+            case let .success(url): preparar(url)
+            case .failure: mensaje = Mensaje(texto: ErrorImportacion.ilegible.texto, error: true)
             }
-            Text(L("exportar.nota"))
-                .texto(.nota, .tinta2)
-                .fixedSize(horizontal: false, vertical: true)
-            if let mensaje {
-                Aviso(mensaje.texto, error: mensaje.error)
-                    .accessibilityIdentifier("ajustes.copia.mensaje")
-                    .padding(.top, 8)
+        }
+        .confirmationDialog(
+            L("importar.pregunta"), isPresented: $confirmando, titleVisibility: .visible, presenting: pendiente
+        ) { copia in
+            Button(L("importar.confirmar")) { importar(copia.datos) }
+            Button(L("comun.cancelar"), role: .cancel) { pendiente = nil }
+        } message: { copia in
+            Text(LP("importar.resumen", copia.resumen.solicitudes) + " "
+                 + (copia.resumen.traePerfil && app.nucleo.perfil() == nil ? L("importar.traePerfil") + " " : "")
+                 + L("importar.noSustituye"))
+        }
+        if let mensaje {
+            Group {
+                if mensaje.error {
+                    AvisoError(mensaje.texto)
+                } else {
+                    Label(mensaje.texto, systemImage: "checkmark.circle")
+                }
             }
+            .accessibilityIdentifier("ajustes.copia.mensaje")
         }
     }
 

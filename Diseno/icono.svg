@@ -1,28 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Icono de Acuse. Obra propia del equipo «reclama» (sin recursos de terceros, sin texto ni fuentes).
-     Lienzo 1024x1024 a sangre, sin máscara: iOS aplica las esquinas.
-     Capas (para Icon Composer): #fondo y #sello. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <defs>
-    <clipPath id="interior"><circle cx="0" cy="0" r="236"/></clipPath>
-  </defs>
-  <rect id="fondo" width="1024" height="1024" fill="#C2361F"/>
-  <g id="sello" transform="translate(512 512) rotate(-9)" fill="#F4F2EA" stroke="none">
-    <!-- aro exterior grueso -->
-    <path fill-rule="evenodd" d="M0-326a326 326 0 1 0 0 652a326 326 0 1 0 0-652ZM0-280a280 280 0 1 1 0 560a280 280 0 1 1 0-560Z"/>
-    <!-- aro interior fino -->
-    <path fill-rule="evenodd" d="M0-248a248 248 0 1 0 0 496a248 248 0 1 0 0-496ZM0-234a234 234 0 1 1 0 468a234 234 0 1 1 0-468Z"/>
-    <g clip-path="url(#interior)">
-      <!-- franja de fecha: dos filetes -->
-      <rect x="-260" y="-86" width="520" height="16"/>
-      <rect x="-260" y="70" width="520" height="16"/>
-      <!-- fecha: día, mes, año -->
-      <rect x="-198" y="-40" width="76" height="80"/>
-      <rect x="-96" y="-40" width="122" height="80"/>
-      <rect x="52" y="-40" width="146" height="80"/>
-      <!-- leyenda superior e inferior -->
-      <rect x="-92" y="-166" width="184" height="34"/>
-      <rect x="-62" y="132" width="124" height="34"/>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- Claro. Símbolo: «stamp» de Phosphor Icons (MIT), con la base más gruesa. -->
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12838C"/><stop offset="1" stop-color="#075E66"/></linearGradient><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="234"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#f)"/>
+<g transform="translate(163.84 166.56) scale(2.720)" fill="url(#g)"><path d="M151.57,128l15.71-73.29A32,32,0,0,0,136,16H120A32,32,0,0,0,88.72,54.71L104.43,128H48a18,18,0,0,0-18,18v32a18,18,0,0,0,18,18H208a18,18,0,0,0,18-18V146a18,18,0,0,0-18-18Z"/><rect x="30" y="212" width="196" height="22" rx="11"/></g>
 </svg>

@@ -1,12 +1,12 @@
 import Foundation
 import Observation
 
-enum FiltroRegistro: String, CaseIterable, Identifiable, Sendable {
-    case todas, enPlazo, vencidas, cerradas
+/// Los bloques de la lista de solicitudes, en el orden en que se enseñan.
+enum GrupoSolicitudes: String, CaseIterable, Identifiable, Sendable {
+    case vencidas, enPlazo, enPausa, contestadas, borradores, cerradas
 
     var id: String { rawValue }
-    var titulo: String { L("filtro.\(rawValue)") }
-    var vacio: String { L("filtro.\(rawValue).vacio") }
+    var titulo: String { L("grupo.\(rawValue)") }
 }
 
 /// Estado de la app que ven las pantallas: el registro, las preferencias y el reloj.
@@ -123,7 +123,7 @@ final class ModeloApp {
         nucleo.plazo(de: s, hoy: hoy)
     }
 
-    func aspectoTaco(_ s: FichaSolicitud) -> AspectoTaco {
+    func aspecto(_ s: FichaSolicitud) -> Aspecto {
         switch s.estado {
         case .borrador: return .sinPlazo
         case .esperandoUsuario: return .enPausa
@@ -141,35 +141,41 @@ final class ModeloApp {
         }
     }
 
+    /// Parte del plazo que queda, de 0 a 1: lo que enseña el anillo.
+    func restante(_ s: FichaSolicitud) -> Double {
+        let p = plazo(s)
+        guard p.estado == .enPlazo, let fin = p.vencimiento, let inicio = s.fechaBase ?? s.fechaEnvio else { return 0 }
+        let cal = Fechas.calendario
+        let total = cal.dateComponents([.day], from: cal.startOfDay(for: inicio), to: cal.startOfDay(for: fin)).day ?? 0
+        guard total > 0 else { return 0 }
+        return min(max(Double(p.dias) / Double(total), 0), 1)
+    }
+
     func vencida(_ s: FichaSolicitud) -> Bool {
         s.estado == .enviada && plazo(s).estado == .vencida
     }
 
-    /// Orden del registro: borradores, luego por vencimiento ascendente, en pausa y
-    /// contestadas después, cerradas al final.
-    func registro(filtro: FiltroRegistro) -> [FichaSolicitud] {
-        func grupo(_ s: FichaSolicitud) -> Int {
-            switch s.estado {
-            case .borrador: 0
-            case .enviada: 1
-            case .esperandoUsuario: 2
-            case .respondida: 3
-            case .cerrada: 4
-            }
+    private func grupo(_ s: FichaSolicitud) -> GrupoSolicitudes {
+        switch s.estado {
+        case .borrador: .borradores
+        case .enviada: vencida(s) ? .vencidas : .enPlazo
+        case .esperandoUsuario: .enPausa
+        case .respondida: .contestadas
+        case .cerrada: .cerradas
         }
+    }
+
+    /// Bloques con solicitudes, sin las cerradas, que tienen su propia pantalla.
+    var grupos: [GrupoSolicitudes] {
+        let presentes = Set(solicitudes.map(grupo))
+        return GrupoSolicitudes.allCases.filter { $0 != .cerradas && presentes.contains($0) }
+    }
+
+    /// Las de un bloque: con plazo, por vencimiento; las demás, la más reciente primero.
+    func solicitudes(de bloque: GrupoSolicitudes) -> [FichaSolicitud] {
         let lejos = Date.distantFuture
-        let filtradas = solicitudes.filter { s in
-            switch filtro {
-            case .todas: true
-            case .enPlazo: s.estado == .esperandoUsuario || (s.estado == .enviada && !vencida(s))
-            case .vencidas: vencida(s)
-            case .cerradas: s.estado == .cerrada || s.estado == .respondida
-            }
-        }
-        return filtradas.sorted { a, b in
-            let ga = grupo(a), gb = grupo(b)
-            if ga != gb { return ga < gb }
-            if ga == 1 {
+        return solicitudes.filter { grupo($0) == bloque }.sorted { a, b in
+            if bloque == .vencidas || bloque == .enPlazo {
                 let va = plazo(a).vencimiento ?? lejos, vb = plazo(b).vencimiento ?? lejos
                 if va != vb { return va < vb }
             }
@@ -283,13 +289,21 @@ final class ModeloApp {
             guard var s = try? nucleo.crearBorrador(derecho: derecho, regimen: regimenPorDefecto, hoy: dia(-(dias ?? 0))) else { return nil }
             s.destinatarioNombre = nombre
             s.destinatarioCorreo = uk ? "privacy@example.com" : "privacidad@example.com"
-            if uk {
-                s.idiomaCarta = "en"
-                s.asunto = "Exercise of my right (Article \(derecho.articulo) UK GDPR)"
-                s.cuerpo = "Sample letter to \(nombre).\n\nYours faithfully,\n\nAnn Example"
-            } else {
-                s.asunto = "Ejercicio del derecho (artículo \(derecho.articulo) del RGPD)"
-                s.cuerpo = "Carta de ejemplo para \(nombre).\n\nAtentamente,\n\nAna Ejemplo"
+            var c = ContextoCarta()
+            c.derecho = derecho
+            c.regimen = regimenPorDefecto
+            c.idioma = uk ? "en" : "es"
+            c.fecha = dia(-(dias ?? 0))
+            c.remitente.nombre = uk ? "Ann Example" : "Ana Ejemplo"
+            c.remitente.correo = uk ? "ann@example.com" : "ana@example.com"
+            c.destinatarioNombre = nombre
+            c.datoIncorrecto = uk ? "1 Old Street" : "Calle Vieja 1"
+            c.datoCorrecto = uk ? "2 New Street" : "Calle Nueva 2"
+            s.idiomaCarta = c.idioma
+            s.remitente = c.remitente
+            if let carta = try? nucleo.redactar(c) {
+                s.asunto = carta.asunto
+                s.cuerpo = carta.cuerpo
             }
             try? nucleo.guardar(s)
             if let dias { try? nucleo.marcarEnviada(id: s.id, fecha: dia(-dias)) }

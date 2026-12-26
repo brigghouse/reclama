@@ -1,53 +1,38 @@
 import SwiftUI
 
-/// P7. Lista de guías verificadas.
+/// Lista de guías verificadas.
 struct PantallaGuias: View {
-    @State private var guias: [FichaGuia] = []
+    @State private var guias = Guias.visibles()
 
     var body: some View {
-        Lienzo(id: "pantalla.guias", tapaBarraDeEstado: true) {
-            Cabecera(rotulo: L("guias.rotulo"), titulo: L("guias.titulo"))
-            if guias.isEmpty {
-                Text(L("guias.vacio")).texto(.cuerpo, .tinta2).padding(.top, 24)
-            } else {
-                ForEach(Array(guias.enumerated()), id: \.element.id) { indice, guia in
+        List {
+            Section {
+                ForEach(guias) { guia in
                     NavigationLink(value: guia) {
-                        VStack(spacing: 0) {
-                            HStack(alignment: .firstTextBaseline, spacing: 0) {
-                                Text(verbatim: "\(indice + 1)")
-                                    .texto(.cifraMini, .tinta)
-                                    .frame(width: 40, alignment: .leading)
-                                    .accessibilityHidden(true)
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(guia.titulo).texto(.subtitulo, .tinta)
-                                    Text(L("guias.revisada", Fechas.sello(guia.fechaRevision)))
-                                        .texto(.etiqueta, .tinta2)
-                                }
-                                .multilineTextAlignment(.leading)
-                                Spacer(minLength: 8)
-                                Image(systemName: "chevron.right")
-                                    .foregroundStyle(Color.tinta2)
-                                    .accessibilityHidden(true)
-                            }
-                            .padding(.vertical, 12)
-                            .frame(minHeight: 72)
-                            Filete()
-                        }
-                        .contentShape(Rectangle())
+                        Label(guia.titulo, systemImage: Self.simbolo(guia.id)).padding(.vertical, 4)
                     }
-                    .buttonStyle(EstiloFilaPulsable())
                     .accessibilityIdentifier("guias.fila.\(guia.id)")
                 }
+            } footer: {
+                Pie(L("guias.aviso"))
             }
-            Aviso(L("guias.aviso")).padding(.top, 24)
         }
-        .toolbar(.hidden, for: .navigationBar)
-        .navigationTitle(L("guias.titulo"))
-        .navigationDestination(for: FichaGuia.self) { guia in
-            LectorGuia(guia: guia)
+        .accessibilityIdentifier("pantalla.guias")
+        .overlay {
+            if guias.isEmpty { ContentUnavailableView(L("guias.vacio"), systemImage: "book") }
         }
-        .onAppear {
-            if guias.isEmpty { guias = Guias.visibles() }
+        .navigationTitle(L("pestana.guias"))
+        .navigationDestination(for: FichaGuia.self) { LectorGuia(guia: $0) }
+    }
+
+    private static func simbolo(_ id: String) -> String {
+        switch id {
+        case "G1": "questionmark.circle"
+        case "G2", "G3": "building.columns"
+        case "G4": "person.text.rectangle"
+        case "G5": "envelope.badge"
+        case "G6": "phone.down"
+        default: "book"
         }
     }
 }
@@ -55,79 +40,71 @@ struct PantallaGuias: View {
 /// Lectura de una guía: texto local, fuentes enlazadas (se abren en Safari) y aviso al pie.
 struct LectorGuia: View {
     let guia: FichaGuia
-    @Environment(\.openURL) private var abrirURL
 
     var body: some View {
-        Lienzo(id: "pantalla.guia") {
-            Cabecera(
-                rotulo: guia.verificada ? L("guias.revisada", Fechas.sello(guia.fechaRevision)) : L("guias.enRevision"),
-                titulo: guia.titulo
-            )
-            ForEach(Array(BloqueGuia.analizar(guia.cuerpo).enumerated()), id: \.offset) { _, bloque in
-                switch bloque {
-                case let .titulo(texto):
-                    Text(texto)
-                        .texto(.subtitulo, .tinta)
-                        .accessibilityAddTraits(.isHeader)
-                        .padding(.top, 24)
-                        .padding(.bottom, 4)
-                case let .parrafo(texto):
-                    Text(texto)
-                        .texto(.cuerpo, .tinta)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.vertical, 6)
-                case let .elemento(texto):
-                    HStack(alignment: .firstTextBaseline, spacing: 0) {
-                        Text(verbatim: "—")
-                            .texto(.cuerpo, .tinta2)
-                            .frame(width: 20, alignment: .leading)
-                            .accessibilityHidden(true)
-                        Text(texto)
-                            .texto(.cuerpo, .tinta)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(.vertical, 4)
-                case let .cita(texto):
-                    Text(texto)
-                        .texto(.cuerpo, .tinta)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color.hundido)
-                        .padding(.vertical, 6)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(guia.titulo)
+                    .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.bottom, 2)
+                ForEach(Array(BloqueGuia.analizar(guia.cuerpo).enumerated()), id: \.offset) { _, bloque in
+                    vista(bloque)
                 }
-            }
-            if !guia.fuentes.isEmpty {
-                Rotulo(L("guias.fuentes"))
-                ForEach(guia.fuentes) { fuente in
-                    Button {
-                        abrirURL(fuente.url)
-                    } label: {
-                        VStack(spacing: 0) {
-                            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(fuente.titulo).texto(.cuerpo, .tinta)
-                                    Text(fuente.dominio).texto(.dato, .azulCalco)
-                                }
-                                .multilineTextAlignment(.leading)
-                                Spacer(minLength: 8)
-                                Image(systemName: "arrow.up.right")
-                                    .foregroundStyle(Color.azulCalco)
-                                    .accessibilityHidden(true)
-                            }
-                            .padding(.vertical, 10)
-                            .frame(minHeight: 48)
-                            Filete()
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(EstiloFilaPulsable())
-                    .accessibilityHint(L("guias.fuente.pista"))
-                    .accessibilityAddTraits(.isLink)
+                if !guia.fuentes.isEmpty { fuentes }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("guias.aviso"))
+                    if guia.verificada { Text(L("guias.revisada", Fechas.conAno(guia.fechaRevision))) }
                 }
+                .font(.footnote)
+                .foregroundStyle(Color.secundario)
+                .padding(.top, 12)
             }
-            Aviso(L("guias.aviso")).padding(.top, 24)
+            .lineSpacing(2)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
         }
-        .tituloDeBarra(guia.titulo)
+        .accessibilityIdentifier("pantalla.guia")
+        .navigationTitle(L("guias.una"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder private func vista(_ bloque: BloqueGuia) -> some View {
+        switch bloque {
+        case let .titulo(texto):
+            Text(texto).font(.title3.bold()).accessibilityAddTraits(.isHeader).padding(.top, 14)
+        case let .parrafo(texto):
+            Text(texto)
+        case let .elemento(texto):
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text(verbatim: "•").foregroundStyle(Color.secundario).accessibilityHidden(true)
+                Text(texto)
+            }
+        case let .cita(texto):
+            Text(texto)
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
+        }
+    }
+
+    private var fuentes: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(L("guias.fuentes")).font(.title3.bold()).accessibilityAddTraits(.isHeader).padding(.top, 14)
+            ForEach(guia.fuentes) { fuente in
+                Link(destination: fuente.url) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(fuente.titulo).multilineTextAlignment(.leading)
+                        Text(fuente.dominio).font(.footnote).foregroundStyle(Color.secundario)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .padding(.vertical, 6)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityHint(L("guias.fuente.pista"))
+            }
+        }
     }
 }

@@ -30,8 +30,8 @@ final class Cortina {
 private struct VistaCortina: View {
     var body: some View {
         ZStack {
-            Color.papel.ignoresSafeArea()
-            Text(verbatim: "Acuse").texto(.titular, .tinta)
+            Color(.systemBackground).ignoresSafeArea()
+            Text(verbatim: "Acuse").font(.title.bold())
         }
         .accessibilityHidden(true)
     }

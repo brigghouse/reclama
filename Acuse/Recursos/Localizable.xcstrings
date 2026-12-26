@@ -55,135 +55,16 @@
     "ajustes.avisos.conNombre": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show the company name in the notification"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar el nombre de la empresa en el aviso"
+            "value": "Nombrar a la empresa en el aviso"
           }
-        }
-      }
-    },
-    "ajustes.avisos.concedido": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allowed"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permitidos"
-          }
-        }
-      }
-    },
-    "ajustes.avisos.denegadoCorto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turned off"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desactivados"
-          }
-        }
-      }
-    },
-    "ajustes.avisos.noPedido": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not asked yet"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin pedir"
-          }
-        }
-      }
-    },
-    "ajustes.avisos.nota": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acuse asks for permission the first time you turn on a reminder, not before."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acuse pide permiso la primera vez que activas un recordatorio, no antes."
-          }
-        }
-      }
-    },
-    "ajustes.avisos.permiso": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notification permission"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permiso de avisos"
-          }
-        }
-      }
-    },
-    "ajustes.base": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Company directory"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Directorio de empresas"
-          }
-        }
-      }
-    },
-    "ajustes.base.pendiente": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not included yet"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No incluido todavía"
+            "value": "Name the company in reminders"
           }
         }
       }
@@ -208,16 +89,16 @@
     "ajustes.copia": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Backup"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia de seguridad"
+            "value": "Tu copia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your backup"
           }
         }
       }
@@ -225,33 +106,16 @@
     "ajustes.copia.incluir": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Include the log in the iPhone backup"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Incluir el registro en la copia del iPhone"
+            "value": "Incluir en la copia del iPhone"
           }
-        }
-      }
-    },
-    "ajustes.copia.nota": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This is the Apple backup you have set up yourself. Acuse has no servers and no backup of its own."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Es la copia de seguridad de Apple que tú tengas configurada. Acuse no tiene servidores ni copia propia."
+            "value": "Include in iPhone backup"
           }
         }
       }
@@ -290,19 +154,19 @@
         }
       }
     },
-    "ajustes.misDatos.editar": {
+    "ajustes.misDatos.borrar": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My details"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mis datos"
+            "value": "Borrar mis datos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete my details"
           }
         }
       }
@@ -310,16 +174,16 @@
     "ajustes.misDatos.texto": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "They are used to fill in the signature of your letters. They are stored only on this iPhone."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se usan para rellenar la firma de tus cartas. Se guardan solo en este iPhone."
+            "value": "Se guardan solo en este iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stored only on this iPhone."
           }
         }
       }
@@ -327,16 +191,16 @@
     "ajustes.misDatos.vacio": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No details saved."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay datos guardados."
+            "value": "Para firmar tus cartas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To sign your letters"
           }
         }
       }
@@ -344,16 +208,50 @@
     "ajustes.pais": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Country and law"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "País y norma"
+            "value": "País"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Country"
+          }
+        }
+      }
+    },
+    "ajustes.pais.norma": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus cartas citarán el %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your letters will cite the %@."
+          }
+        }
+      }
+    },
+    "ajustes.politica": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad completa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full privacy policy"
           }
         }
       }
@@ -375,70 +273,19 @@
         }
       }
     },
-    "ajustes.rotulo": {
+    "ajustes.soporte": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acuse %@"
+            "value": "Support"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acuse %@"
-          }
-        }
-      }
-    },
-    "ajustes.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settings"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustes"
-          }
-        }
-      }
-    },
-    "ajustes.tusDatos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your data"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus datos"
-          }
-        }
-      }
-    },
-    "ajustes.tusDatos.texto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Everything you log is stored only on this iPhone."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo lo que anotas se guarda solo en este iPhone."
+            "value": "Soporte"
           }
         }
       }
@@ -446,16 +293,33 @@
     "ajustes.version": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versión"
+            "value": "Acuse %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acuse %@"
+          }
+        }
+      }
+    },
+    "ajustes.versiones": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acuse %1$@. Directorio del %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acuse %1$@. Directory from %2$@."
           }
         }
       }
@@ -599,16 +463,33 @@
     "bienvenida.dondeVives": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Where do you live?"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Dónde vives?"
+            "value": "Dónde vives"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where you live"
+          }
+        }
+      }
+    },
+    "bienvenida.elegir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
           }
         }
       }
@@ -633,16 +514,33 @@
     "bienvenida.paso1": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It drafts the letter and cites the article for the right you choose."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redacta la carta y cita el artículo del derecho que elijas."
+            "value": "Con el artículo del derecho que elijas."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citing the article for the right you choose."
+          }
+        }
+      }
+    },
+    "bienvenida.paso1.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redacta la carta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drafts the letter"
           }
         }
       }
@@ -650,16 +548,33 @@
     "bienvenida.paso2": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You send it yourself, from your own email."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La envías tú, desde tu correo."
+            "value": "Desde tu propio correo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your own email."
+          }
+        }
+      }
+    },
+    "bienvenida.paso2.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La envías tú"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You send it"
           }
         }
       }
@@ -667,33 +582,33 @@
     "bienvenida.paso3": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It logs the date and reminds you when the time limit runs out."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anota la fecha y te avisa cuando vence el plazo."
+            "value": "Y te avisa cuando vence."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "And reminds you when time runs out."
           }
         }
       }
     },
-    "bienvenida.rotulo": {
+    "bienvenida.paso3.titulo": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acuse · personal log"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acuse · registro personal"
+            "value": "Cuenta el plazo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts the days"
           }
         }
       }
@@ -701,16 +616,16 @@
     "bienvenida.titular": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your data is yours. Ask for it in writing."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tus datos son tuyos. Pídelos por escrito."
+            "value": "Te damos la bienvenida a Acuse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome to Acuse"
           }
         }
       }
@@ -732,70 +647,19 @@
         }
       }
     },
-    "borrarTodo.boton": {
+    "borrarTodo.pregunta": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete everything"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borrar todo"
+            "value": "¿Borrar todo?"
           }
-        }
-      }
-    },
-    "borrarTodo.campo": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type %@ to confirm"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escribe %@ para confirmar"
-          }
-        }
-      }
-    },
-    "borrarTodo.palabra": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DELETE"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BORRAR"
-          }
-        }
-      }
-    },
-    "borrarTodo.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete everything"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borrar todo"
+            "value": "Delete everything?"
           }
         }
       }
@@ -868,19 +732,36 @@
         }
       }
     },
-    "comun.borrar": {
+    "carta.para": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Borrar"
+            "value": "Para"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        }
+      }
+    },
+    "comun.aceptar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
@@ -915,40 +796,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cerrar"
-          }
-        }
-      }
-    },
-    "comun.continuar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continue"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continuar"
-          }
-        }
-      }
-    },
-    "comun.editar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Editar"
           }
         }
       }
@@ -1004,6 +851,40 @@
         }
       }
     },
+    "comun.mas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "comun.siguiente": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
     "contestado.anotar": {
       "extractionState": "manual",
       "localizations": {
@@ -1041,16 +922,16 @@
     "contestado.titulo": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When did you reply?"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Cuándo contestaste?"
+            "value": "Tu contestación"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your reply"
           }
         }
       }
@@ -1072,19 +953,19 @@
         }
       }
     },
-    "correo.sinMail": {
+    "correo.sinMail.titulo": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This iPhone has no account in Mail. Copy the letter and paste it into your email app."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este iPhone no tiene una cuenta en Mail. Copia la carta y pégala en tu app de correo."
+            "value": "Este iPhone no tiene una cuenta en Mail"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone has no account in Mail"
           }
         }
       }
@@ -1106,6 +987,23 @@
         }
       }
     },
+    "datos.correo.corto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
+          }
+        }
+      }
+    },
     "datos.direccion": {
       "extractionState": "manual",
       "localizations": {
@@ -1123,6 +1021,40 @@
         }
       }
     },
+    "datos.direccion.corto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address"
+          }
+        }
+      }
+    },
+    "datos.nacimiento": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date of birth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de nacimiento"
+          }
+        }
+      }
+    },
     "datos.nombre": {
       "extractionState": "manual",
       "localizations": {
@@ -1136,6 +1068,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre y apellidos"
+          }
+        }
+      }
+    },
+    "datos.nombre.corto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "datos.opcional": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional"
           }
         }
       }
@@ -1160,16 +1126,33 @@
     "datos.otros.ayuda": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "For example, your customer number or username."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Por ejemplo, tu número de cliente o tu nombre de usuario."
+            "value": "Número de cliente, usuario"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Customer number, username"
+          }
+        }
+      }
+    },
+    "datos.otros.corto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
           }
         }
       }
@@ -1381,16 +1364,33 @@
     "detalle.anotarReclamacion": {
       "extractionState": "manual",
       "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anotar que he reclamado"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Log that I have complained"
           }
-        },
+        }
+      }
+    },
+    "detalle.canal": {
+      "extractionState": "manual",
+      "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anotar que he reclamado"
+            "value": "Canal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent by"
           }
         }
       }
@@ -1398,16 +1398,16 @@
     "detalle.carta": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letter sent"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Carta enviada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letter sent"
           }
         }
       }
@@ -1425,57 +1425,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Carta"
-          }
-        }
-      }
-    },
-    "detalle.carta.entera": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show all"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver entera"
-          }
-        }
-      }
-    },
-    "detalle.carta.menos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show less"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver menos"
-          }
-        }
-      }
-    },
-    "detalle.carta.vacia": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "There is no letter yet."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todavía no hay carta."
           }
         }
       }
@@ -1514,6 +1463,23 @@
         }
       }
     },
+    "detalle.compartirPDF": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir PDF"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share PDF"
+          }
+        }
+      }
+    },
     "detalle.continuar": {
       "extractionState": "manual",
       "localizations": {
@@ -1548,19 +1514,19 @@
         }
       }
     },
-    "detalle.enviadaEl": {
+    "detalle.estado": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sent on %1$@ · %2$@"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enviada el %1$@ · %2$@"
+            "value": "Estado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
           }
         }
       }
@@ -1616,6 +1582,23 @@
         }
       }
     },
+    "detalle.numero": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N.º de registro"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log number"
+          }
+        }
+      }
+    },
     "detalle.pausa": {
       "extractionState": "manual",
       "localizations": {
@@ -1653,16 +1636,16 @@
     "detalle.recordatorio": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remind me before it runs out"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avisarme antes de que venza"
+            "value": "Avisarme del plazo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me"
           }
         }
       }
@@ -1687,16 +1670,16 @@
     "detalle.reiterar": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write a reminder"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escribir reiteración"
+            "value": "Enviar una reiteración"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a reminder"
           }
         }
       }
@@ -1704,50 +1687,16 @@
     "detalle.respondido": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "They have replied"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Me han respondido"
           }
-        }
-      }
-    },
-    "detalle.rotulo": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Request %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solicitud %@"
-          }
-        }
-      }
-    },
-    "detalle.sinEnviar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not sent"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin enviar"
+            "value": "They have replied"
           }
         }
       }
@@ -1755,16 +1704,16 @@
     "detalle.subtitulo": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ · Art. %2$lld · %3$@"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · art. %2$lld · %3$@"
+            "value": "%1$@, %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
           }
         }
       }
@@ -1840,16 +1789,16 @@
     "enviada.fecha": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Date sent"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fecha de envío"
+            "value": "Enviada el"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent on"
           }
         }
       }
@@ -1874,16 +1823,16 @@
     "enviada.si": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yes, log it"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sí, anotarla"
+            "value": "Anotar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log it"
           }
         }
       }
@@ -1891,16 +1840,16 @@
     "enviada.texto": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acuse sends nothing and cannot check. If you have already sent it, log it with its date and the time limit will start counting."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acuse no envía nada ni puede comprobarlo. Si ya la has enviado, anótala con su fecha y empezará a contar el plazo."
+            "value": "El plazo empieza a contar desde este día. Acuse no puede comprobar si ha llegado: guarda el correo enviado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The time limit counts from this day. Acuse cannot tell whether it arrived: keep the sent email."
           }
         }
       }
@@ -1922,6 +1871,23 @@
         }
       }
     },
+    "error.almacen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your saved log could not be read. Nothing has been deleted. Close Acuse and open it again. If it still fails, you can erase everything in Settings and start afresh."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido leer tu registro guardado. No se ha borrado nada. Cierra Acuse y vuelve a abrirla. Si sigue igual, en Ajustes puedes borrar todo y empezar de cero."
+          }
+        }
+      }
+    },
     "error.guardar": {
       "extractionState": "manual",
       "localizations": {
@@ -1939,23 +1905,6 @@
         }
       }
     },
-    "estado.archivada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filed"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Archivada"
-          }
-        }
-      }
-    },
     "estado.borrador": {
       "extractionState": "manual",
       "localizations": {
@@ -1969,6 +1918,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Borrador"
+          }
+        }
+      }
+    },
+    "estado.cerrada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed"
           }
         }
       }
@@ -2007,6 +1973,23 @@
         }
       }
     },
+    "estado.enPlazo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En plazo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On time"
+          }
+        }
+      }
+    },
     "estado.fueraDePlazo": {
       "extractionState": "manual",
       "localizations": {
@@ -2041,36 +2024,19 @@
         }
       }
     },
-    "estado.registrada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logged"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Registrada"
-          }
-        }
-      }
-    },
     "evento.cerrada": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filed"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archivada"
+            "value": "Cerrada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed"
           }
         }
       }
@@ -2262,138 +2228,308 @@
         }
       }
     },
-    "filtro.cerradas": {
+    "exportar.boton": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Closed"
+            "value": "Export a copy"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar una copia"
+          }
+        }
+      }
+    },
+    "exportar.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy could not be saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido guardar la copia."
+          }
+        }
+      }
+    },
+    "exportar.hecho": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia guardada."
+          }
+        }
+      }
+    },
+    "exportar.nota": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy is an unencrypted file with your letters and your details. Keep it somewhere you trust."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia es un fichero sin cifrar con tus cartas y tus datos. Guárdala en un sitio de confianza."
+          }
+        }
+      }
+    },
+    "fila.borrador": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sin enviar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not sent"
+          }
+        }
+      }
+    },
+    "fila.cerrada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cerrada el %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "closed %@"
+          }
+        }
+      }
+    },
+    "fila.contestada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contestada el %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "answered %@"
+          }
+        }
+      }
+    },
+    "fila.hoy": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vence hoy"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "due today"
+          }
+        }
+      }
+    },
+    "fila.pausa": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cuenta en pausa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "count paused"
+          }
+        }
+      }
+    },
+    "fila.resumen": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "fila.vence": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vence el %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "due %@"
+          }
+        }
+      }
+    },
+    "fila.vencio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "venció el %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "was due %@"
+          }
+        }
+      }
+    },
+    "grupo.borradores": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borradores"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drafts"
+          }
+        }
+      }
+    },
+    "grupo.cerradas": {
+      "extractionState": "manual",
+      "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Cerradas"
           }
-        }
-      }
-    },
-    "filtro.cerradas.vacio": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No closed requests."
+            "value": "Closed"
           }
-        },
+        }
+      }
+    },
+    "grupo.contestadas": {
+      "extractionState": "manual",
+      "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay solicitudes cerradas."
+            "value": "Contestadas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answered"
           }
         }
       }
     },
-    "filtro.enPlazo": {
+    "grupo.enPausa": {
       "extractionState": "manual",
       "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperan tu respuesta"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On time"
+            "value": "Waiting for you"
           }
-        },
+        }
+      }
+    },
+    "grupo.enPlazo": {
+      "extractionState": "manual",
+      "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "En plazo"
           }
-        }
-      }
-    },
-    "filtro.enPlazo.vacio": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No requests on time."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay solicitudes en plazo."
+            "value": "On time"
           }
         }
       }
     },
-    "filtro.todas": {
+    "grupo.vencidas": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todas"
-          }
-        }
-      }
-    },
-    "filtro.todas.vacio": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No requests."
+            "value": "Fuera de plazo"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay solicitudes."
-          }
-        }
-      }
-    },
-    "filtro.vencidas": {
-      "extractionState": "manual",
-      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Overdue"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vencidas"
-          }
-        }
-      }
-    },
-    "filtro.vencidas.vacio": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No overdue requests."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay solicitudes vencidas."
           }
         }
       }
@@ -2411,23 +2547,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esto es información general, no asesoramiento jurídico."
-          }
-        }
-      }
-    },
-    "guias.enRevision": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guide under review"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guía en revisión"
           }
         }
       }
@@ -2517,36 +2636,19 @@
         }
       }
     },
-    "guias.rotulo": {
+    "guias.una": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guías"
+            "value": "Guía"
           }
-        }
-      }
-    },
-    "guias.titulo": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What to do"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qué hacer"
+            "value": "Guide"
           }
         }
       }
@@ -2568,53 +2670,342 @@
         }
       }
     },
-    "historial.accesible": {
+    "idioma.en": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. %2$@."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. %2$@."
+            "value": "Inglés"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
           }
         }
       }
     },
-    "historial.accesibleNota": {
+    "idioma.es": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@. %2$@. Note: %3$@."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@. %2$@. Nota: %3$@."
+            "value": "Español"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanish"
           }
         }
       }
     },
-    "historial.vence": {
+    "importar.anadidas.otros": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time limit runs out"
+            "value": "%lld requests added."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vence el plazo"
+            "value": "%lld solicitudes añadidas."
+          }
+        }
+      }
+    },
+    "importar.anadidas.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld request added."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld solicitud añadida."
+          }
+        }
+      }
+    },
+    "importar.boton": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a copy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar una copia"
+          }
+        }
+      }
+    },
+    "importar.confirmar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar"
+          }
+        }
+      }
+    },
+    "importar.duplicadas.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld were already there and have not been changed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ya estaban y no se han tocado."
+          }
+        }
+      }
+    },
+    "importar.duplicadas.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld was already there and has not been changed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ya estaba y no se ha tocado."
+          }
+        }
+      }
+    },
+    "importar.error.danada": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy is damaged or has been modified. Nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia está dañada o alguien la ha modificado. No se ha importado nada."
+          }
+        }
+      }
+    },
+    "importar.error.demasiadoGrande": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is over 10 MB: it is not an Acuse copy. Nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El fichero pasa de 10 MB: no es una copia de Acuse. No se ha importado nada."
+          }
+        }
+      }
+    },
+    "importar.error.ilegible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file could not be imported. Your log has not changed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido importar el fichero. Tu registro no ha cambiado."
+          }
+        }
+      }
+    },
+    "importar.error.noEsCopia": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That file is not an Acuse copy. Nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese fichero no es una copia de Acuse. No se ha importado nada."
+          }
+        }
+      }
+    },
+    "importar.error.versionNueva": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy is from another version of Acuse. Update the app and try again. Nothing was imported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia es de otra versión de Acuse. Actualiza la app y vuelve a probar. No se ha importado nada."
+          }
+        }
+      }
+    },
+    "importar.noSustituye": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It is added to your log without replacing anything. Only import copies you made yourself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se añade a tu registro sin sustituir nada. Importa solo copias que hayas hecho tú."
+          }
+        }
+      }
+    },
+    "importar.pregunta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import this copy?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Importar esta copia?"
+          }
+        }
+      }
+    },
+    "importar.renumeradas.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld have a new number."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tienen un número nuevo."
+          }
+        }
+      }
+    },
+    "importar.renumeradas.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld has a new number."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tiene un número nuevo."
+          }
+        }
+      }
+    },
+    "importar.resumen.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It contains %lld requests."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trae %lld solicitudes."
+          }
+        }
+      }
+    },
+    "importar.resumen.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It contains %lld request."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trae %lld solicitud."
+          }
+        }
+      }
+    },
+    "importar.traePerfil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It also contains the details of the person signing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También trae los datos de quien firma."
           }
         }
       }
@@ -2670,19 +3061,36 @@
         }
       }
     },
-    "licencias.datos": {
+    "licencias.codigo": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Acuse company directory is based on data from datarequests.org (Datenanfragen.de e. V.), published under the CC0 1.0 licence."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El directorio de empresas de Acuse se basa en los datos de datarequests.org (Datenanfragen.de e. V.), publicados con licencia CC0 1.0."
+            "value": "El código de Acuse es abierto, con licencia MIT. Copyright (c) 2026 Ian Brighouse."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Acuse source code is open, under the MIT licence. Copyright (c) 2026 Ian Brighouse."
+          }
+        }
+      }
+    },
+    "licencias.datos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de datarequests.org (Datenanfragen.de e. V.), CC0 1.0."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data from datarequests.org (Datenanfragen.de e. V.), CC0 1.0."
           }
         }
       }
@@ -2704,87 +3112,36 @@
         }
       }
     },
-    "licencias.intro": {
+    "licencias.icono": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acuse uses these third-party works, published under free licences."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acuse usa estas obras de terceros, publicadas con licencias libres."
+            "value": "Símbolo de Phosphor Icons, MIT."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol from Phosphor Icons, MIT."
           }
         }
       }
     },
-    "licencias.newsreader": {
+    "licencias.icono.nombre": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typeface by Production Type. Copyright 2020 The Newsreader Project Authors. SIL Open Font License 1.1."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tipografía de Production Type. Copyright 2020 The Newsreader Project Authors. SIL Open Font License 1.1."
+            "value": "Icono de la app"
           }
-        }
-      }
-    },
-    "licencias.ocultar": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide licence"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ocultar licencia"
-          }
-        }
-      }
-    },
-    "licencias.plex": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typeface by IBM. Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\". SIL Open Font License 1.1."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tipografía de IBM. Copyright © 2017 IBM Corp., con el nombre reservado «Plex». SIL Open Font License 1.1."
-          }
-        }
-      }
-    },
-    "licencias.ver": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show licence"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver licencia"
+            "value": "App icon"
           }
         }
       }
@@ -2792,50 +3149,67 @@
     "nueva.abrirFormulario": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Web form"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formulario"
+            "value": "Abrir el formulario web"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the web form"
           }
         }
       }
     },
-    "nueva.anotada": {
+    "nueva.abrirFormulario.largo": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logged as no. %@."
+            "value": "Copy and open the web form"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anotada con el n.º %@."
+            "value": "Copiar y abrir el formulario"
           }
         }
       }
     },
-    "nueva.anotada.nota": {
+    "nueva.ambito.pais": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The app cannot tell whether it arrived: keep the sent email."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La app no sabe si ha llegado: guarda el correo enviado."
+            "value": "En mi país"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In my country"
+          }
+        }
+      }
+    },
+    "nueva.ambito.todas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
           }
         }
       }
@@ -2976,6 +3350,40 @@
         }
       }
     },
+    "nueva.carta.conservar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener mi texto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep my text"
+          }
+        }
+      }
+    },
+    "nueva.carta.desactualizada": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You changed some details after editing the letter. The text may still have the old ones."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has cambiado datos después de editar la carta. El texto puede llevar los anteriores."
+          }
+        }
+      }
+    },
     "nueva.carta.error": {
       "extractionState": "manual",
       "localizations": {
@@ -2996,33 +3404,33 @@
     "nueva.carta.idioma": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letter language"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Idioma de la carta"
           }
-        }
-      }
-    },
-    "nueva.carta.para": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To: %@"
+            "value": "Letter language"
           }
-        },
+        }
+      }
+    },
+    "nueva.carta.redactarOtra": {
+      "extractionState": "manual",
+      "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para: %@"
+            "value": "Redactar de nuevo y perder mis cambios"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draft again and lose my edits"
           }
         }
       }
@@ -3030,33 +3438,16 @@
     "nueva.carta.restablecer": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reset text"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restablecer texto"
+            "value": "Volver al texto original"
           }
-        }
-      }
-    },
-    "nueva.carta.titular": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the letter"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisa la carta"
+            "value": "Back to the original text"
           }
         }
       }
@@ -3064,16 +3455,33 @@
     "nueva.copiada": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letter copied. Paste it into your email app. It is cleared from the clipboard after 10 minutes."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Carta copiada. Pégala en tu app de correo. Se borra del portapapeles a los 10 minutos."
+            "value": "Pégala en tu app de correo. Se borra del portapapeles a los 10 minutos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste it into your email app. It is cleared from the clipboard after 10 minutes."
+          }
+        }
+      }
+    },
+    "nueva.copiada.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carta copiada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letter copied"
           }
         }
       }
@@ -3081,16 +3489,16 @@
     "nueva.copiar": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar"
+            "value": "Copiar la carta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy the letter"
           }
         }
       }
@@ -3197,6 +3605,40 @@
         }
       }
     },
+    "nueva.datos.debeDecir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debe decir"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Should say"
+          }
+        }
+      }
+    },
+    "nueva.datos.dice": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dice"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It says"
+          }
+        }
+      }
+    },
     "nueva.datos.dni": {
       "extractionState": "manual",
       "localizations": {
@@ -3227,6 +3669,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dato incorrecto"
+          }
+        }
+      }
+    },
+    "nueva.datos.mas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir dirección u otros datos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add address or other details"
           }
         }
       }
@@ -3319,16 +3778,33 @@
     "nueva.datos.titular": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Who is signing?"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Quién firma?"
+            "value": "Quién firma"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who signs"
+          }
+        }
+      }
+    },
+    "nueva.derecho.detalle": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, artículo %2$lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, Article %2$lld"
           }
         }
       }
@@ -3336,16 +3812,16 @@
     "nueva.derecho.titular": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What do you want to ask for?"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Qué quieres pedir?"
+            "value": "Qué pides"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you ask for"
           }
         }
       }
@@ -3367,36 +3843,53 @@
         }
       }
     },
-    "nueva.destinatario.titular": {
+    "nueva.destinatarioManual": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Who to?"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿A quién?"
+            "value": "Escribir los datos a mano"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the details yourself"
           }
         }
       }
     },
-    "nueva.destinatarioManual": {
+    "nueva.elegirEmpresa": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter another recipient"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escribir otro destinatario"
+            "value": "Elegir empresa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose company"
+          }
+        }
+      }
+    },
+    "nueva.empresa": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empresa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Company"
           }
         }
       }
@@ -3537,19 +4030,53 @@
         }
       }
     },
-    "nueva.norma": {
+    "nueva.manual.nombre.corto": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applicable law"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Norma aplicable"
+            "value": "Nombre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "nueva.manual.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra empresa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another company"
+          }
+        }
+      }
+    },
+    "nueva.norma": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norma"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Law"
           }
         }
       }
@@ -3591,16 +4118,16 @@
     "nueva.pdf": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PDF"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "PDF"
+            "value": "Compartir en PDF"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share as PDF"
           }
         }
       }
@@ -3622,36 +4149,53 @@
         }
       }
     },
-    "nueva.sinResultados": {
+    "nueva.pdf.largo": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not on the list. No problem: enter the recipient yourself."
+            "value": "Create a PDF to send"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No está en la lista. No pasa nada: escribe tú el destinatario."
+            "value": "Crear PDF para enviarla"
           }
         }
       }
     },
-    "nueva.soloMiPais": {
+    "nueva.sinResultados": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only companies in my country"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo empresas de mi país"
+            "value": "No está en el directorio."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in the directory."
+          }
+        }
+      }
+    },
+    "nueva.sugeridas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugeridas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested"
           }
         }
       }
@@ -3669,40 +4213,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nueva solicitud"
-          }
-        }
-      }
-    },
-    "paginador.accesible": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Step %1$lld of %2$lld: %3$@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paso %1$lld de %2$lld: %3$@"
-          }
-        }
-      }
-    },
-    "paginador.rotulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Step %1$lld of %2$lld · %3$@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paso %1$lld de %2$lld · %3$@"
           }
         }
       }
@@ -3758,74 +4268,6 @@
         }
       }
     },
-    "paso.carta": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letter"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carta"
-          }
-        }
-      }
-    },
-    "paso.datos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your details"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus datos"
-          }
-        }
-      }
-    },
-    "paso.derecho": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Derecho"
-          }
-        }
-      }
-    },
-    "paso.destinatario": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recipient"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Destinatario"
-          }
-        }
-      }
-    },
     "pestana.ajustes": {
       "comment": "Título de la pestaña de ajustes.",
       "extractionState": "manual",
@@ -3863,19 +4305,307 @@
       }
     },
     "pestana.registro": {
-      "comment": "Título de la pestaña con el registro de solicitudes.",
       "extractionState": "manual",
       "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicitudes"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Requests"
           }
-        },
+        }
+      }
+    },
+    "plazo.cerrada": {
+      "extractionState": "manual",
+      "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registro"
+            "value": "Sin plazo en curso."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No time limit running."
+          }
+        }
+      }
+    },
+    "plazo.cerradaEl": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última anotación: %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last entry: %@."
+          }
+        }
+      }
+    },
+    "plazo.dias.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "días"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days"
+          }
+        }
+      }
+    },
+    "plazo.dias.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "día"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "day"
+          }
+        }
+      }
+    },
+    "plazo.hoy": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence hoy."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due today."
+          }
+        }
+      }
+    },
+    "plazo.hoyCorto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "plazo.orientativa": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha orientativa, contada desde el día que anotaste. No cuenta festivos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicative date, counted from the day you logged. Public holidays are not counted."
+          }
+        }
+      }
+    },
+    "plazo.pausa": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuenta en pausa."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count paused."
+          }
+        }
+      }
+    },
+    "plazo.quedan.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan %lld días."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days left."
+          }
+        }
+      }
+    },
+    "plazo.quedan.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queda %lld día."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld day left."
+          }
+        }
+      }
+    },
+    "plazo.sinPlazo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin enviar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent."
+          }
+        }
+      }
+    },
+    "plazo.tarde.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "días tarde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days late"
+          }
+        }
+      }
+    },
+    "plazo.tarde.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "día tarde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "day late"
+          }
+        }
+      }
+    },
+    "plazo.vence": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vence el %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due on %@."
+          }
+        }
+      }
+    },
+    "plazo.vencida.otros": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El plazo venció hace %lld días."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The time limit ran out %lld days ago."
+          }
+        }
+      }
+    },
+    "plazo.vencida.uno": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El plazo venció hace %lld día."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The time limit ran out %lld day ago."
+          }
+        }
+      }
+    },
+    "plazo.vencio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venció el %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was due on %@."
           }
         }
       }
@@ -3948,23 +4678,6 @@
         }
       }
     },
-    "regimen.rgpd": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GDPR (European Union)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RGPD (Unión Europea)"
-          }
-        }
-      }
-    },
     "regimen.rgpd.corto": {
       "extractionState": "manual",
       "localizations": {
@@ -3978,23 +4691,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "RGPD (UE)"
-          }
-        }
-      }
-    },
-    "regimen.uk": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "UK GDPR (United Kingdom)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "UK GDPR (Reino Unido)"
           }
         }
       }
@@ -4016,23 +4712,6 @@
         }
       }
     },
-    "registro.fila.accesible": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Request %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solicitud %@"
-          }
-        }
-      }
-    },
     "registro.nueva": {
       "extractionState": "manual",
       "localizations": {
@@ -4046,40 +4725,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nueva solicitud"
-          }
-        }
-      }
-    },
-    "registro.nueva.accesible": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New request"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nueva solicitud"
-          }
-        }
-      }
-    },
-    "registro.rotulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log book · %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Libro de registro · %@"
           }
         }
       }
@@ -4101,36 +4746,19 @@
         }
       }
     },
-    "registro.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your log"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Registro"
-          }
-        }
-      }
-    },
     "registro.vacio.texto": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every request you send will be logged here, with its number, its date and the day the time limit runs out."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aquí quedará anotada cada solicitud que envíes, con su número, su fecha y el día en que vence el plazo."
+            "value": "Pide a una empresa los datos que tiene de ti, o que los borre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask a company for the data it holds about you, or to erase it."
           }
         }
       }
@@ -4138,33 +4766,16 @@
     "registro.vacio.titulo": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your log is empty."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu registro está en blanco."
+            "value": "Sin solicitudes"
           }
-        }
-      }
-    },
-    "registro.verTodas": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show all"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver todas"
+            "value": "No requests"
           }
         }
       }
@@ -4172,33 +4783,16 @@
     "reiteracion.anotar": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I have sent it: log it"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La he enviado: anotarla"
+            "value": "Anotarla como enviada"
           }
-        }
-      }
-    },
-    "reiteracion.pie": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acuse sends nothing: you send it from your own email."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acuse no envía nada: la envías tú desde tu correo."
+            "value": "Log it as sent"
           }
         }
       }
@@ -4390,23 +4984,6 @@
         }
       }
     },
-    "respuesta.pie": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acuse only logs what you tell it: it does not read your email."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acuse solo anota lo que tú le dices: no lee tu correo."
-          }
-        }
-      }
-    },
     "respuesta.prorroga.frase": {
       "extractionState": "manual",
       "localizations": {
@@ -4420,6 +4997,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pueden sumar dos meses si hace falta por la complejidad o el número de solicitudes, y si te avisan con sus motivos dentro del primer mes."
+          }
+        }
+      }
+    },
+    "respuesta.prorroga.tarde": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "According to your log, they told you after the first month. The law requires them to tell you within that month. If you log it, Acuse will still add the two months."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Según tu registro, te avisaron pasado el primer mes. La norma pide avisar dentro de ese mes. Si la anotas, Acuse sumará igualmente los dos meses."
           }
         }
       }
@@ -4478,1104 +5072,16 @@
     "respuesta.titulo": {
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What did they reply?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Qué te han respondido?"
-          }
-        }
-      }
-    },
-    "sello.accesible": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log stamp. Number %1$@. %2$@. Article %3$lld."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sello de registro. Número %1$@. %2$@. Artículo %3$lld."
-          }
-        }
-      }
-    },
-    "sello.archivada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FILED"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ARCHIVADA"
-          }
-        }
-      }
-    },
-    "sello.articulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ART. %lld"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ART. %lld"
-          }
-        }
-      }
-    },
-    "sello.contestada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ANSWERED"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CONTESTADA"
-          }
-        }
-      }
-    },
-    "sello.fueraDePlazo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OVERDUE"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FUERA DE PLAZO"
-          }
-        }
-      }
-    },
-    "sello.orla": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ACUSE · PERSONAL LOG"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ACUSE · REGISTRO PERSONAL"
-          }
-        }
-      }
-    },
-    "sello.registrada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LOGGED"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "REGISTRADA"
-          }
-        }
-      }
-    },
-    "sello.sinSello": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No stamp"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin sello"
-          }
-        }
-      }
-    },
-    "solicitud.derecho": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ · Art. %2$lld"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ · art. %2$lld"
-          }
-        }
-      }
-    },
-    "taco.cerrada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CLOSED"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CERRADA"
-          }
-        }
-      }
-    },
-    "taco.dias.otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DAYS"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DÍAS"
-          }
-        }
-      }
-    },
-    "taco.dias.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DAY"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DÍA"
-          }
-        }
-      }
-    },
-    "taco.enPausa": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PAUSED"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EN PAUSA"
-          }
-        }
-      }
-    },
-    "taco.frase.cerrada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No time limit running."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin plazo en curso."
-          }
-        }
-      }
-    },
-    "taco.frase.cerradaEl": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last entry: %@."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Última anotación: %@."
-          }
-        }
-      }
-    },
-    "taco.frase.hoy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Due today."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vence hoy."
-          }
-        }
-      }
-    },
-    "taco.frase.pausa": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Count paused."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuenta en pausa."
-          }
-        }
-      }
-    },
-    "taco.frase.quedan.otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld days left."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quedan %lld días."
-          }
-        }
-      }
-    },
-    "taco.frase.quedan.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld day left."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Queda %lld día."
-          }
-        }
-      }
-    },
-    "taco.frase.sinPlazo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No time limit yet: not sent."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin plazo: todavía no está enviada."
-          }
-        }
-      }
-    },
-    "taco.frase.vence": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Due on %@."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vence el %@."
-          }
-        }
-      }
-    },
-    "taco.frase.vencida.otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The time limit ran out %lld days ago."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El plazo venció hace %lld días."
-          }
-        }
-      }
-    },
-    "taco.frase.vencida.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The time limit ran out %lld day ago."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El plazo venció hace %lld día."
-          }
-        }
-      }
-    },
-    "taco.frase.vencio": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It was due on %@."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Venció el %@."
-          }
-        }
-      }
-    },
-    "taco.hace": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LATE"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HACE"
-          }
-        }
-      }
-    },
-    "taco.hoy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TODAY"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HOY"
-          }
-        }
-      }
-    },
-    "taco.orientativa": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Indicative date, counted from the day you logged. Public holidays are not counted."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fecha orientativa, contada desde el día que anotaste. No cuenta festivos."
-          }
-        }
-      }
-    },
-    "taco.plazo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LIMIT"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PLAZO"
-          }
-        }
-      }
-    },
-    "taco.quedan.otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LEFT"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QUEDAN"
-          }
-        }
-      }
-    },
-    "taco.quedan.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "LEFT"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QUEDA"
-          }
-        }
-      }
-    },
-    "taco.vence": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DUE"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VENCE"
-          }
-        }
-      }
-    },
-    "error.almacen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your saved log could not be read. Nothing has been deleted. Close Acuse and open it again. If it still fails, you can erase everything in Settings and start afresh."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido leer tu registro guardado. No se ha borrado nada. Cierra Acuse y vuelve a abrirla. Si sigue igual, en Ajustes puedes borrar todo y empezar de cero."
-          }
-        }
-      }
-    },
-    "datos.nacimiento": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Date of birth"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fecha de nacimiento"
-          }
-        }
-      }
-    },
-    "exportar.boton": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export a copy"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportar una copia"
-          }
-        }
-      }
-    },
-    "exportar.nota": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The copy is an unencrypted file with your letters and your details. Keep it somewhere you trust."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La copia es un fichero sin cifrar con tus cartas y tus datos. Guárdala en un sitio de confianza."
-          }
-        }
-      }
-    },
-    "exportar.hecho": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy saved."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia guardada."
-          }
-        }
-      }
-    },
-    "exportar.error": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The copy could not be saved."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido guardar la copia."
-          }
-        }
-      }
-    },
-    "importar.boton": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import a copy"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar una copia"
-          }
-        }
-      }
-    },
-    "importar.pregunta": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import this copy?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Importar esta copia?"
-          }
-        }
-      }
-    },
-    "importar.confirmar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar"
-          }
-        }
-      }
-    },
-    "importar.resumen.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It contains %lld request."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trae %lld solicitud."
-          }
-        }
-      }
-    },
-    "importar.resumen.otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It contains %lld requests."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trae %lld solicitudes."
-          }
-        }
-      }
-    },
-    "importar.traePerfil": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It also contains the details of the person signing."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "También trae los datos de quien firma."
-          }
-        }
-      }
-    },
-    "importar.noSustituye": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It is added to your log without replacing anything. Only import copies you made yourself."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se añade a tu registro sin sustituir nada. Importa solo copias que hayas hecho tú."
-          }
-        }
-      }
-    },
-    "importar.anadidas.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld request added."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld solicitud añadida."
-          }
-        }
-      }
-    },
-    "importar.anadidas.otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld requests added."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld solicitudes añadidas."
-          }
-        }
-      }
-    },
-    "importar.duplicadas.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld was already there and has not been changed."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ya estaba y no se ha tocado."
-          }
-        }
-      }
-    },
-    "importar.duplicadas.otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld were already there and have not been changed."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ya estaban y no se han tocado."
-          }
-        }
-      }
-    },
-    "importar.renumeradas.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld has a new number."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld tiene un número nuevo."
-          }
-        }
-      }
-    },
-    "importar.renumeradas.otros": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld have a new number."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld tienen un número nuevo."
-          }
-        }
-      }
-    },
-    "importar.error.demasiadoGrande": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file is over 10 MB: it is not an Acuse copy. Nothing was imported."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El fichero pasa de 10 MB: no es una copia de Acuse. No se ha importado nada."
-          }
-        }
-      }
-    },
-    "importar.error.noEsCopia": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "That file is not an Acuse copy. Nothing was imported."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ese fichero no es una copia de Acuse. No se ha importado nada."
-          }
-        }
-      }
-    },
-    "importar.error.versionNueva": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The copy is from another version of Acuse. Update the app and try again. Nothing was imported."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La copia es de otra versión de Acuse. Actualiza la app y vuelve a probar. No se ha importado nada."
-          }
-        }
-      }
-    },
-    "importar.error.danada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The copy is damaged or has been modified. Nothing was imported."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La copia está dañada o alguien la ha modificado. No se ha importado nada."
-          }
-        }
-      }
-    },
-    "importar.error.ilegible": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file could not be imported. Your log has not changed."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido importar el fichero. Tu registro no ha cambiado."
-          }
-        }
-      }
-    },
-    "nueva.carta.desactualizada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You changed some details after editing the letter. The text may still have the old ones."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Has cambiado datos después de editar la carta. El texto puede llevar los anteriores."
-          }
-        }
-      }
-    },
-    "nueva.carta.redactarOtra": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Draft again (your edits are lost)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Redactar de nuevo (se pierden tus cambios)"
-          }
-        }
-      }
-    },
-    "nueva.carta.conservar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I have checked it: keep my text"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ya la he revisado: mantener mi texto"
-          }
-        }
-      }
-    },
-    "nueva.abrirFormulario.largo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy and open the web form"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiar y abrir el formulario"
-          }
-        }
-      }
-    },
-    "nueva.pdf.largo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create a PDF to send"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crear PDF para enviarla"
-          }
-        }
-      }
-    },
-    "respuesta.prorroga.tarde": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "According to your log, they told you after the first month. The law requires them to tell you within that month. If you log it, Acuse will still add the two months."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Según tu registro, te avisaron pasado el primer mes. La norma pide avisar dentro de ese mes. Si la anotas, Acuse sumará igualmente los dos meses."
-          }
-        }
-      }
-    },
-    "licencias.codigo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Acuse source code is published under the MIT licence. Copyright (c) 2026 Ian Brighouse. The works below have their own licences."
-          }
-        },
         "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El código de Acuse se publica con licencia MIT. Copyright (c) 2026 Ian Brighouse. Las obras de abajo tienen su propia licencia."
-          }
-        }
-      }
-    },
-    "ajustes.politica": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy policy on the web"
+            "value": "Respuesta"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Política de privacidad en la web"
-          }
-        }
-      }
-    },
-    "ajustes.soporte": {
-      "extractionState": "manual",
-      "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Support"
-          }
-        },
-        "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soporte"
+            "value": "Reply"
           }
         }
       }

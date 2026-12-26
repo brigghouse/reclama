@@ -69,5 +69,4 @@ El código es MIT (`LICENSE`). Lo que no es código propio conserva su licencia:
 | Qué | Licencia | Texto |
 |---|---|---|
 | `Acuse/Recursos/empresas.json`, derivado de [datenanfragen/data](https://github.com/datenanfragen/data) (Datenanfragen.de e. V.) | CC0 1.0 | `LICENCIAS/CC0-datenanfragen.txt` |
-| Tipografía Newsreader | SIL OFL 1.1 | `LICENCIAS/OFL-Newsreader.txt` |
-| Tipografía IBM Plex Mono | SIL OFL 1.1 | `LICENCIAS/OFL-IBMPlexMono.txt` |
+| Símbolo del icono, de [Phosphor Icons](https://github.com/phosphor-icons/core) | MIT | `LICENCIAS/MIT-Phosphor.txt` |

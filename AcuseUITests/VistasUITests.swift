@@ -49,6 +49,16 @@ final class VistasUITests: XCTestCase {
         el(app, id).typeText(texto + "\n")
     }
 
+    /// Abre el directorio desde el formulario y busca.
+    @MainActor
+    private func buscar(_ app: XCUIApplication, _ texto: String) {
+        pulsar(app, "nueva.elegida")
+        let campo = app.searchFields.firstMatch
+        XCTAssertTrue(campo.waitForExistence(timeout: 15), "No aparece el buscador")
+        campo.tap()
+        campo.typeText(texto)
+    }
+
     @MainActor
     private func bajar(_ app: XCUIApplication, _ nombre: String, veces: Int) {
         captura("\(nombre) 0")
@@ -65,6 +75,11 @@ final class VistasUITests: XCTestCase {
         pulsar(app, "registro.fila.2026/0002")
         XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
         bajar(app, "\(modo) detalle", veces: bajadas)
+        pulsar(app, "detalle.carta")
+        XCTAssertTrue(el(app, "pantalla.carta").waitForExistence(timeout: 15))
+        captura("\(modo) carta enviada")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
         app.navigationBars.buttons.firstMatch.tap()
         app.tabBars.buttons[pestanas[1]].tap()
         captura("\(modo) guías")
@@ -73,19 +88,27 @@ final class VistasUITests: XCTestCase {
         app.tabBars.buttons[pestanas[0]].tap()
 
         pulsar(app, "registro.nueva")
-        pulsar(app, "nueva.derecho.supresion")
-        captura("\(modo) derecho")
-        pulsar(app, "nueva.continuar")
-        escribir(app, "nueva.buscador", "bbva")
+        XCTAssertTrue(el(app, "nueva.elegida").waitForExistence(timeout: 15))
+        captura("\(modo) formulario vacío")
+        pulsar(app, "nueva.elegida")
+        XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 15))
+        captura("\(modo) empresas")
+        app.searchFields.firstMatch.tap()
+        app.searchFields.firstMatch.typeText("bbva")
+        XCTAssertTrue(el(app, "nueva.empresa.bbva-es").waitForExistence(timeout: 20))
         captura("\(modo) buscador")
         pulsar(app, "nueva.empresa.bbva-es")
-        captura("\(modo) destinatario")
-        pulsar(app, "nueva.continuar")
+        pulsar(app, "nueva.derecho.supresion")
         escribir(app, "nueva.datos.nombre", "Ana Ejemplo")
-        captura("\(modo) datos")
+        captura("\(modo) formulario")
+        app.swipeUp()
+        captura("\(modo) formulario abajo")
         pulsar(app, "nueva.continuar")
         XCTAssertTrue(el(app, "nueva.carta").waitForExistence(timeout: 15))
         bajar(app, "\(modo) carta", veces: bajadas)
+        pulsar(app, "nueva.enviarCorreo")
+        XCTAssertTrue(el(app, "nueva.marcarEnviada").waitForExistence(timeout: 15))
+        captura("\(modo) enviada")
     }
 
     /// Una empresa española del directorio real, su carta, y qué pasa si se edita y se cambia algo.
@@ -93,18 +116,15 @@ final class VistasUITests: XCTestCase {
     func testEmpresaRealYCartaEditada() {
         let app = arrancar()
         pulsar(app, "registro.nueva", espera: 30)
-        pulsar(app, "nueva.derecho.acceso")
-        pulsar(app, "nueva.continuar")
-        escribir(app, "nueva.buscador", "bbva")
+        buscar(app, "bbva")
         pulsar(app, "nueva.empresa.bbva-es")
         let elegida = el(app, "nueva.elegida")
         XCTAssertTrue(elegida.waitForExistence(timeout: 10))
         XCTAssertTrue(elegida.label.contains("derechosprotecciondatos@bbva.com"), elegida.label)
-        captura("real destinatario")
-        pulsar(app, "nueva.continuar")
+        captura("real formulario")
         escribir(app, "nueva.datos.nombre", "Ana Ejemplo")
         escribir(app, "nueva.datos.correo", "ana@example.com")
-        captura("real datos")
+        captura("real firma")
         pulsar(app, "nueva.continuar")
         let carta = el(app, "nueva.carta")
         XCTAssertTrue(carta.waitForExistence(timeout: 15))
@@ -112,18 +132,26 @@ final class VistasUITests: XCTestCase {
         XCTAssertTrue(texto.contains("Ana Ejemplo") && texto.contains("artículo 15"))
         XCTAssertFalse(texto.contains("{{") || texto.contains("[["), "Quedan huecos sin rellenar")
         bajar(app, "real carta", veces: 3)
-        app.swipeDown()
-        app.swipeDown()
-        app.swipeDown()
+        for _ in 0..<4 { app.swipeDown() }
 
-        escribir(app, "nueva.asunto", " (ampliada)")
-        pulsar(app, "nueva.idioma.en")
+        // Se edita el asunto y después se cambia el idioma en el formulario.
+        pulsar(app, "nueva.asunto")
+        el(app, "nueva.asunto").typeText(" (ampliada)")
+        captura("real carta editando")
+        pulsar(app, "nueva.listo")
+        app.navigationBars.buttons.firstMatch.tap()
+        pulsar(app, "nueva.idioma")
+        let ingles = app.buttons["Inglés"].firstMatch
+        XCTAssertTrue(ingles.waitForExistence(timeout: 10), "No se abre el menú de idioma")
+        captura("real idioma")
+        ingles.tap()
+        pulsar(app, "nueva.continuar")
         XCTAssertTrue(el(app, "nueva.redactarOtra").waitForExistence(timeout: 10), "No avisa de que la carta es la anterior")
         XCTAssertTrue(el(app, "nueva.enviarCorreo").waitForExistence(timeout: 10))
         XCTAssertFalse(el(app, "nueva.enviarCorreo").isEnabled)
         captura("real carta desactualizada")
         pulsar(app, "nueva.redactarOtra")
-        XCTAssertTrue(((carta.value as? String) ?? "").contains("Article 15"))
+        XCTAssertTrue(((el(app, "nueva.carta").value as? String) ?? "").contains("Article 15"))
         XCTAssertTrue(el(app, "nueva.enviarCorreo").isEnabled)
         captura("real carta en inglés")
     }
@@ -184,7 +212,7 @@ final class VistasUITests: XCTestCase {
     @MainActor
     func testLetraGrande() {
         let app = arrancar(["-sembrar"] + Self.letraGrande)
-        recorrer(app, "grande", pestanas: ["Registro", "Guías", "Ajustes"], bajadas: 4)
+        recorrer(app, "grande", pestanas: ["Solicitudes", "Guías", "Ajustes"], bajadas: 4)
     }
 
     /// Lo que enseña el conmutador de apps con una carta abierta.
@@ -230,14 +258,14 @@ final class VistasUITests: XCTestCase {
         captura("tienda-\(codigo)-5-guia")
         app.tabBars.buttons.firstMatch.tap()
         pulsar(app, "registro.nueva")
-        pulsar(app, "nueva.derecho.acceso")
-        sleep(1)
-        captura("tienda-\(codigo)-2-derecho")
-        pulsar(app, "nueva.continuar")
+        pulsar(app, "nueva.elegida")
         pulsar(app, "nueva.destinatarioManual")
         escribir(app, "nueva.manual.nombre", empresa)
         escribir(app, "nueva.manual.correo", correo)
-        pulsar(app, "nueva.continuar")
+        pulsar(app, "nueva.manual.hecho")
+        XCTAssertTrue(el(app, "nueva.elegida").waitForExistence(timeout: 15))
+        sleep(1)
+        captura("tienda-\(codigo)-2-derecho")
         escribir(app, "nueva.datos.nombre", nombre)
         pulsar(app, "nueva.continuar")
         XCTAssertTrue(el(app, "nueva.carta").waitForExistence(timeout: 15))
@@ -285,18 +313,17 @@ final class VistasUITests: XCTestCase {
         try auditar("guías")
         app.tabBars.buttons["Ajustes"].tap()
         try auditar("ajustes")
-        app.tabBars.buttons["Registro"].tap()
+        app.tabBars.buttons["Solicitudes"].tap()
         pulsar(app, "registro.fila.2026/0002")
         XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
         try auditar("detalle")
         app.navigationBars.buttons.firstMatch.tap()
         pulsar(app, "registro.nueva")
         XCTAssertTrue(el(app, "nueva.derecho.acceso").waitForExistence(timeout: 15))
-        try auditar("derecho")
-        pulsar(app, "nueva.derecho.acceso")
-        pulsar(app, "nueva.continuar")
-        XCTAssertTrue(el(app, "nueva.buscador").waitForExistence(timeout: 15))
-        try auditar("destinatario")
+        try auditar("formulario")
+        pulsar(app, "nueva.elegida")
+        XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 15))
+        try auditar("empresas")
         let informe = XCTAttachment(string: (fallos + ["--- por revisar"] + revisar).joined(separator: "\n"))
         informe.name = "auditoria"
         informe.lifetime = .keepAlways

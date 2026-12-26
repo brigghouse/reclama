@@ -19,7 +19,7 @@ enum Pestana: String, CaseIterable, Identifiable {
 
     var simbolo: String {
         switch self {
-        case .registro: "tray.full"
+        case .registro: "envelope"
         case .guias: "book"
         case .ajustes: "gearshape"
         }
@@ -44,7 +44,6 @@ struct Raiz: View {
                         .tag(pestana)
                     }
                 }
-                .tint(Color.tinta)
             } else {
                 PantallaBienvenida()
             }
@@ -63,24 +62,9 @@ struct Raiz: View {
 
     @ViewBuilder private func contenido(_ pestana: Pestana) -> some View {
         switch pestana {
-        case .registro: PantallaRegistro()
+        case .registro: PantallaSolicitudes()
         case .guias: PantallaGuias()
         case .ajustes: PantallaAjustes()
         }
-    }
-}
-
-extension View {
-    /// Barra de navegación del sistema en modo `inline` sin título visible: el título que se
-    /// ve es la `Cabecera` propia; este se rellena para VoiceOver y para el botón atrás.
-    func tituloDeBarra(_ titulo: String) -> some View {
-        navigationTitle(titulo)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text(verbatim: "").accessibilityHidden(true)
-                }
-            }
-            .toolbarBackground(Color.papel, for: .navigationBar)
     }
 }

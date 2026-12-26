@@ -1,71 +1,55 @@
 import SwiftUI
 
-/// Hoja a pantalla completa «Nueva solicitud»: P2 derecho → P3 destinatario → P4 datos → P5 carta.
+/// «Nueva solicitud»: un formulario y la carta. Nada más.
 struct FlujoNueva: View {
     @Environment(ModeloApp.self) private var app
     @Environment(\.dismiss) private var cerrar
     let borrador: FichaSolicitud?
 
     @State private var modelo: ModeloNueva?
-    @State private var ruta: [PasoNueva] = []
+    @State private var ruta: [RutaNueva] = []
     @State private var preguntarBorrador = false
 
     var body: some View {
         NavigationStack(path: $ruta) {
             Group {
                 if let modelo {
-                    PasoDerecho(modelo: modelo, ruta: $ruta)
-                        .navigationDestination(for: PasoNueva.self) { paso in
-                            Group {
-                                switch paso {
-                                case .derecho: PasoDerecho(modelo: modelo, ruta: $ruta)
-                                case .destinatario: PasoDestinatario(modelo: modelo, ruta: $ruta)
-                                case .datos: PasoDatos(modelo: modelo, ruta: $ruta)
-                                case .carta: PasoCarta(modelo: modelo, alTerminar: { cerrar() })
-                                }
-                            }
-                            .toolbar {
-                                ToolbarItem(placement: .topBarTrailing) {
-                                    BotonTexto(L("comun.cancelar"), id: "nueva.cancelar", enBarra: true) { cancelar() }
-                                }
+                    FormularioNueva(modelo: modelo, ruta: $ruta)
+                        .navigationDestination(for: RutaNueva.self) { destino in
+                            switch destino {
+                            case .empresas: PantallaEmpresas(modelo: modelo, ruta: $ruta)
+                            case .manual: PantallaManual(modelo: modelo, ruta: $ruta)
+                            case .carta: PasoCarta(modelo: modelo, alTerminar: { cerrar() })
                             }
                         }
                 } else {
-                    Color.papel.ignoresSafeArea()
+                    Color(.systemGroupedBackground).ignoresSafeArea()
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    BotonTexto(L("comun.cancelar"), id: "nueva.cancelar", enBarra: true) { cancelar() }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("comun.cancelar")) { cancelar() }
+                        .accessibilityIdentifier("nueva.cancelar")
+                        .confirmationDialog(L("nueva.cancelar.pregunta"), isPresented: $preguntarBorrador,
+                                            titleVisibility: .visible) {
+                            Button(L("nueva.cancelar.guardar")) {
+                                modelo?.guardarBorrador(en: app)
+                                cerrar()
+                            }
+                            Button(L("nueva.cancelar.descartar"), role: .destructive) { descartar() }
+                            Button(L("nueva.cancelar.seguir"), role: .cancel) {}
+                        }
                 }
             }
         }
-        .tint(Color.tinta)
+        .interactiveDismissDisabled(modelo.map { $0.hayDatos && !$0.terminada } ?? false)
         .onAppear {
             guard modelo == nil else { return }
-            let nuevo = ModeloNueva(
+            modelo = ModeloNueva(
                 regimen: app.regimenPorDefecto, idioma: app.idiomaCartaPorDefecto,
                 perfil: app.nucleo.perfil(), borrador: borrador
             )
-            modelo = nuevo
-            if let borrador, !borrador.cuerpo.isEmpty {
-                ruta = [.destinatario, .datos, .carta]
-            }
-        }
-        .confirmationDialog(L("nueva.cancelar.pregunta"), isPresented: $preguntarBorrador, titleVisibility: .visible) {
-            Button(L("nueva.cancelar.guardar")) {
-                modelo?.guardarBorrador(en: app)
-                cerrar()
-            }
-            Button(L("nueva.cancelar.descartar"), role: .destructive) {
-                if let borrador {
-                    app.cambiar { try $0.guardar(borrador) } // como estaba antes de abrirlo
-                } else if let id = modelo?.borrador?.id {
-                    app.cambiar { try $0.eliminar(id: id) }
-                }
-                cerrar()
-            }
-            Button(L("nueva.cancelar.seguir"), role: .cancel) {}
+            if let borrador, !borrador.cuerpo.isEmpty { ruta = [.carta] }
         }
     }
 
@@ -76,117 +60,229 @@ struct FlujoNueva: View {
             cerrar()
         }
     }
+
+    private func descartar() {
+        if let borrador {
+            app.cambiar { try $0.guardar(borrador) } // como estaba antes de abrirlo
+        } else if let id = modelo?.borrador?.id {
+            app.cambiar { try $0.eliminar(id: id) }
+        }
+        cerrar()
+    }
 }
 
-// MARK: - P2 Derecho
+// MARK: - Formulario
 
-struct PasoDerecho: View {
+/// A quién, qué y quién firma. Lo que tiene un valor razonable ya viene puesto.
+struct FormularioNueva: View {
     @Bindable var modelo: ModeloNueva
-    @Binding var ruta: [PasoNueva]
+    @Binding var ruta: [RutaNueva]
+    @State private var masDatos = false
 
     var body: some View {
-        Lienzo(id: "nueva.paso.derecho") {
-            Paginador(paso: 1, total: 4, nombre: PasoNueva.derecho.nombre).padding(.top, 8)
-            Text(L("nueva.derecho.titular"))
-                .texto(.titular, .tinta)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.bottom, 12)
-            Filete(fuerte: true)
-            ForEach(Derecho.allCases) { derecho in
-                FilaOpcion(
-                    elegida: modelo.derecho == derecho, altoMinimo: 88,
-                    id: "nueva.derecho.\(derecho.rawValue)", accion: { modelo.derecho = derecho }
-                ) {
-                    HStack(alignment: .top, spacing: 12) {
-                        CuadroArticulo(texto: String(derecho.articulo))
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(derecho.titulo).texto(.subtitulo, .tinta)
-                            Text(derecho.frase).texto(.cuerpo, .tinta2)
-                            Text(L("solicitud.derecho", derecho.nombre, derecho.articulo))
-                                .texto(.etiqueta, .tinta2)
+        Form {
+            empresa
+            Section {
+                ForEach(Derecho.allCases) { derecho in
+                    FilaMarcable(
+                        titulo: derecho.titulo, detalle: L("nueva.derecho.detalle", derecho.nombre, derecho.articulo),
+                        marcada: modelo.derecho == derecho, id: "nueva.derecho.\(derecho.rawValue)"
+                    ) { modelo.derecho = derecho }
+                }
+            } header: {
+                Encabezado(L("nueva.derecho.titular"))
+            } footer: {
+                if let derecho = modelo.derecho { Pie(derecho.frase) }
+            }
+            delDerecho
+            firma
+            Section {
+                Picker(L("nueva.norma"), selection: $modelo.regimen) {
+                    ForEach(Regimen.allCases, id: \.self) { Text($0.nombre).tag($0) }
+                }
+                .tint(Color.secundario)
+                .accessibilityIdentifier("nueva.regimen")
+                Picker(L("nueva.carta.idioma"), selection: $modelo.idioma) {
+                    Text(L("idioma.es")).tag("es")
+                    Text(L("idioma.en")).tag("en")
+                }
+                .tint(Color.secundario)
+                .accessibilityIdentifier("nueva.idioma")
+            } footer: {
+                Pie(modelo.regimen == .rgpdUE ? L("nueva.norma.rgpd") : L("nueva.norma.uk"))
+            }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .accessibilityIdentifier("nueva.formulario")
+        .navigationTitle(L("nueva.titulo"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button(L("comun.siguiente")) {
+                    modelo.pendienteDeRedactar = true
+                    ruta.append(.carta)
+                }
+                .disabled(!modelo.puedeContinuar)
+                .accessibilityIdentifier("nueva.continuar")
+            }
+        }
+        .onAppear { masDatos = !modelo.remitente.direccion.isEmpty || !modelo.remitente.otrosDatos.isEmpty }
+    }
+
+    private var empresa: some View {
+        Section {
+            NavigationLink(value: RutaNueva.empresas) {
+                if modelo.destinatarioValido {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(modelo.destinatarioNombre).font(.headline)
+                        Text(verbatim: modelo.destinoVisible)
+                            .font(.subheadline)
+                            .foregroundStyle(Color.secundario)
+                    }
+                } else {
+                    Label(L("nueva.elegirEmpresa"), systemImage: "building.2")
+                }
+            }
+            .accessibilityIdentifier("nueva.elegida")
+        } footer: {
+            if modelo.destinatarioValido {
+                VStack(alignment: .leading, spacing: 6) {
+                    Pie(L("nueva.destinatario.comprueba"))
+                    if !modelo.manual, let empresa = modelo.empresa {
+                        if empresa.necesitaID { Pie(L("nueva.empresa.pideID")) }
+                        if !empresa.camposRequeridos.isEmpty {
+                            Pie(L("nueva.empresa.pideCampos", empresa.camposRequeridos.joined(separator: ", ")))
                         }
-                        .multilineTextAlignment(.leading)
                     }
                 }
             }
-            Rotulo(L("nueva.norma"))
-            Segmentos(
-                opciones: [
-                    (Regimen.rgpdUE, L("regimen.rgpd.corto"), "nueva.regimen.rgpdUE"),
-                    (Regimen.ukGDPR, L("regimen.uk.corto"), "nueva.regimen.ukGDPR"),
-                ],
-                seleccion: $modelo.regimen
-            )
-            .padding(.top, 8)
-            Text(modelo.regimen == .rgpdUE ? L("nueva.norma.rgpd") : L("nueva.norma.uk"))
-                .texto(.nota).tintaDeAyuda()
-                .padding(.top, 8)
         }
-        .tituloDeBarra(L("nueva.titulo"))
-        .safeAreaInset(edge: .bottom) {
-            BarraInferior {
-                BotonPrincipal(L("comun.continuar"), id: "nueva.continuar") { ruta.append(.destinatario) }
-                    .disabled(modelo.derecho == nil)
+    }
+
+    @ViewBuilder private var delDerecho: some View {
+        switch modelo.derecho {
+        case .rectificacion:
+            Section {
+                Campo(nombre: L("nueva.datos.dice"), accesible: L("nueva.datos.incorrecto"),
+                      sugerencia: L("nueva.datos.incorrecto"), texto: $modelo.datoIncorrecto,
+                      id: "nueva.datos.incorrecto", varias: true)
+                Campo(nombre: L("nueva.datos.debeDecir"), accesible: L("nueva.datos.correcto"),
+                      sugerencia: L("nueva.datos.correcto"), texto: $modelo.datoCorrecto,
+                      id: "nueva.datos.correcto", varias: true)
+            } header: {
+                Encabezado(L("nueva.datos.corregir"))
             }
+        case .supresion:
+            Section {
+                FilaMarcable(titulo: L("nueva.datos.borrar.todo"), marcada: modelo.suprimirTodo,
+                             id: "nueva.datos.suprimirTodo") { modelo.suprimirTodo = true }
+                FilaMarcable(titulo: L("nueva.datos.borrar.parte"), marcada: !modelo.suprimirTodo,
+                             id: "nueva.datos.suprimirParte") { modelo.suprimirTodo = false }
+                if !modelo.suprimirTodo {
+                    abierto(L("nueva.datos.borrar.lista"), $modelo.datosASuprimir, "nueva.datos.aSuprimir")
+                }
+            } header: {
+                Encabezado(L("nueva.datos.borrar"))
+            }
+        case .oposicion:
+            Section {
+                FilaMarcable(titulo: L("nueva.datos.oponer.publicidad"), marcada: modelo.publicidadDirecta,
+                             id: "nueva.datos.publicidad") { modelo.publicidadDirecta = true }
+                FilaMarcable(titulo: L("nueva.datos.oponer.otro"), marcada: !modelo.publicidadDirecta,
+                             id: "nueva.datos.otroTratamiento") { modelo.publicidadDirecta = false }
+                if !modelo.publicidadDirecta {
+                    abierto(L("nueva.datos.motivo"), $modelo.motivo, "nueva.datos.motivo")
+                }
+            } header: {
+                Encabezado(L("nueva.datos.oponer"))
+            }
+        default:
+            EmptyView()
+        }
+    }
+
+    private func abierto(_ nombre: String, _ texto: Binding<String>, _ id: String) -> some View {
+        TextField(nombre, text: texto, prompt: Text(nombre).foregroundStyle(Color.secundario), axis: .vertical)
+            .lineLimit(2...)
+            .accessibilityLabel(nombre)
+            .accessibilityIdentifier(id)
+    }
+
+    private var firma: some View {
+        Section {
+            Campo(nombre: L("datos.nombre.corto"), accesible: L("datos.nombre"), sugerencia: L("datos.nombre"),
+                  texto: $modelo.remitente.nombre, id: "nueva.datos.nombre", contenido: .name, mayusculas: .words)
+            Campo(nombre: L("datos.correo.corto"), accesible: L("datos.correo"), sugerencia: L("datos.opcional"),
+                  texto: $modelo.remitente.correo, id: "nueva.datos.correo", teclado: .emailAddress,
+                  contenido: .emailAddress, mayusculas: .never)
+            if masDatos {
+                Campo(nombre: L("datos.direccion.corto"), accesible: L("datos.direccion"), sugerencia: L("datos.opcional"),
+                      texto: $modelo.remitente.direccion, id: "nueva.datos.direccion", varias: true,
+                      contenido: .fullStreetAddress)
+                Campo(nombre: L("datos.otros.corto"), accesible: L("datos.otros"), sugerencia: L("datos.otros.ayuda"),
+                      texto: $modelo.remitente.otrosDatos, id: "nueva.datos.otros", varias: true)
+            } else {
+                Button(L("nueva.datos.mas")) { withAnimation { masDatos = true } }
+                    .accessibilityIdentifier("nueva.datos.mas")
+            }
+            Toggle(L("nueva.datos.recordar"), isOn: $modelo.recordar)
+                .accessibilityIdentifier("nueva.datos.recordar")
+        } header: {
+            Encabezado(L("nueva.datos.titular"))
+        } footer: {
+            Pie(L("nueva.datos.dni"))
         }
     }
 }
 
-// MARK: - P3 Destinatario
+// MARK: - Empresa
 
-struct PasoDestinatario: View {
+/// El directorio, con buscador. Tocar una empresa la elige y vuelve al formulario.
+struct PantallaEmpresas: View {
     @Environment(ModeloApp.self) private var app
-    @Environment(\.dynamicTypeSize) private var tamanoTipo
     @Bindable var modelo: ModeloNueva
-    @Binding var ruta: [PasoNueva]
+    @Binding var ruta: [RutaNueva]
+
+    private var sinResultados: Bool { modelo.resultados.isEmpty && !modelo.cargando && !modelo.consulta.isEmpty }
 
     var body: some View {
-        Lienzo(id: "nueva.paso.destinatario") {
-            Paginador(paso: 2, total: 4, nombre: PasoNueva.destinatario.nombre).padding(.top, 8)
-            Text(L("nueva.destinatario.titular"))
-                .texto(.titular, .tinta)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.bottom, 12)
-            Campo(
-                rotulo: L("nueva.buscador"), texto: $modelo.consulta, id: "nueva.buscador",
-                mayusculas: .never, simbolo: "magnifyingglass"
-            )
-            FilaConmutador(titulo: L("nueva.soloMiPais"), activo: $modelo.soloMiPais, id: "nueva.soloMiPais")
-            Filete(fuerte: true)
-            resultados
-            BotonSecundario(L("nueva.destinatarioManual"), id: "nueva.destinatarioManual") {
-                modelo.abrirManual()
-            }
-            .padding(.top, 16)
-            if modelo.manual {
-                VStack(alignment: .leading, spacing: 16) {
-                    Campo(rotulo: L("nueva.manual.nombre"), texto: $modelo.manualNombre,
-                          id: "nueva.manual.nombre", contenido: .organizationName, mayusculas: .words)
-                    Campo(rotulo: L("nueva.manual.correo"), texto: $modelo.manualCorreo,
-                          id: "nueva.manual.correo", error: modelo.errorCorreoManual,
-                          teclado: .emailAddress, mayusculas: .never)
-                    Campo(rotulo: L("nueva.manual.direccion"), texto: $modelo.manualDireccion,
-                          id: "nueva.manual.direccion", multilinea: true,
-                          ayuda: L("nueva.manual.ayuda"))
+        List {
+            Section {
+                NavigationLink(value: RutaNueva.manual) {
+                    Label(L("nueva.destinatarioManual"), systemImage: "square.and.pencil")
                 }
-                .padding(.top, 16)
-            }
-            if let empresa = modelo.empresa, !modelo.manual {
-                if empresa.necesitaID {
-                    Aviso(L("nueva.empresa.pideID")).padding(.top, 16)
-                }
-                if !empresa.camposRequeridos.isEmpty {
-                    Aviso(L("nueva.empresa.pideCampos", empresa.camposRequeridos.joined(separator: ", ")))
-                        .padding(.top, 8)
+                .accessibilityIdentifier("nueva.destinatarioManual")
+            } footer: {
+                if sinResultados {
+                    Pie(L("nueva.sinResultados")).accessibilityIdentifier("nueva.sinResultados")
                 }
             }
-            if modelo.destinatarioValido {
-                Text(L("nueva.destinatario.comprueba"))
-                    .texto(.nota).tintaDeAyuda()
-                    .padding(.top, 12)
+            if modelo.cargando {
+                Section {
+                    HStack(spacing: 12) {
+                        ProgressView()
+                        Text(L("nueva.cargando")).foregroundStyle(Color.secundario)
+                    }
+                }
+            } else if !modelo.resultados.isEmpty {
+                Section {
+                    ForEach(modelo.resultados) { empresa in fila(empresa) }
+                } header: {
+                    if modelo.consulta.isEmpty { Encabezado(L("nueva.sugeridas")) }
+                }
             }
         }
-        .tituloDeBarra(L("paso.destinatario"))
+        .accessibilityIdentifier("nueva.empresas")
+        .searchable(text: $modelo.consulta, placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: L("nueva.buscador"))
+        .searchScopes($modelo.soloMiPais, activation: .onSearchPresentation) {
+            Text(L("nueva.ambito.pais")).tag(true)
+            Text(L("nueva.ambito.todas")).tag(false)
+        }
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .navigationTitle(L("nueva.empresa"))
+        .navigationBarTitleDisplayMode(.inline)
         .task(id: "\(modelo.consulta)|\(modelo.soloMiPais)") {
             let lento = Task {
                 try? await Task.sleep(for: .milliseconds(300))
@@ -201,174 +297,66 @@ struct PasoDestinatario: View {
                 modelo.cargando = false
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            BarraInferior {
-                // La elegida puede no estar ya en la lista si se ha cambiado la búsqueda.
-                if modelo.destinatarioValido {
-                    DestinoElegido(modelo: modelo).accessibilityIdentifier("nueva.elegida")
-                }
-                BotonPrincipal(L("comun.continuar"), id: "nueva.continuar") { ruta.append(.datos) }
-                    .disabled(!modelo.destinatarioValido)
-            }
-        }
     }
 
-    private var disposicionDeFila: AnyLayout {
-        tamanoTipo.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
-    }
-
-    @ViewBuilder private var resultados: some View {
-        if modelo.cargando {
-            Text(L("nueva.cargando")).texto(.etiqueta, .tinta2).padding(.top, 16)
-            ForEach(0..<3, id: \.self) { _ in
-                VStack(alignment: .leading, spacing: 8) {
-                    Rectangle().fill(Color.hundido).frame(width: 180, height: 20)
-                    Rectangle().fill(Color.hundido).frame(width: 120, height: 14)
-                }
-                .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
-                .accessibilityHidden(true)
-                Filete()
-            }
-        } else if modelo.resultados.isEmpty {
-            Text(L("nueva.sinResultados"))
-                .texto(.cuerpo, .tinta)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 16)
-                .accessibilityIdentifier("nueva.sinResultados")
-        } else {
-            ForEach(modelo.resultados) { empresa in
-                FilaOpcion(
-                    elegida: !modelo.manual && modelo.empresa?.slug == empresa.slug, altoMinimo: 64,
-                    id: "nueva.empresa.\(empresa.slug)", accion: {
-                        modelo.elegir(empresa)
-                        // Sin esto el teclado se queda abierto y tapa «Continuar».
-                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-                    }
-                ) {
-                    disposicionDeFila {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(empresa.nombre).texto(.subtitulo, .tinta)
-                            if !empresa.marcas.isEmpty {
-                                Text(empresa.marcas.joined(separator: ", "))
-                                    .texto(.cuerpo, .tinta2)
-                                    .lineLimit(1)
-                            }
-                        }
-                        .multilineTextAlignment(.leading)
-                        if !tamanoTipo.isAccessibilitySize { Spacer(minLength: 0) }
-                        Text(empresa.canalSugerido.nombre).texto(.etiqueta, .tinta2)
-                    }
-                }
-            }
+    private func fila(_ empresa: FichaEmpresa) -> some View {
+        let elegida = !modelo.manual && modelo.empresa?.slug == empresa.slug
+        var detalles: [String] = []
+        if !empresa.marcas.isEmpty { detalles.append(empresa.marcas.joined(separator: ", ")) }
+        if empresa.canalSugerido != .correo { detalles.append(empresa.canalSugerido.nombre) }
+        return FilaMarcable(
+            titulo: empresa.nombre, detalle: detalles.isEmpty ? nil : detalles.joined(separator: ". "),
+            marcada: elegida, id: "nueva.empresa.\(empresa.slug)"
+        ) {
+            modelo.elegir(empresa)
+            ruta.removeAll()
         }
+        .lineLimit(2)
     }
 }
 
-// MARK: - P4 Tus datos
-
-struct PasoDatos: View {
+/// Una empresa que no está en el directorio.
+struct PantallaManual: View {
     @Bindable var modelo: ModeloNueva
-    @Binding var ruta: [PasoNueva]
+    @Binding var ruta: [RutaNueva]
+    @State private var anterior: FichaEmpresa?
 
     var body: some View {
-        Lienzo(id: "nueva.paso.datos") {
-            Paginador(paso: 3, total: 4, nombre: PasoNueva.datos.nombre).padding(.top, 8)
-            Text(L("nueva.datos.titular"))
-                .texto(.titular, .tinta)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.bottom, 12)
-            VStack(alignment: .leading, spacing: 16) {
-                Campo(rotulo: L("datos.nombre"), texto: $modelo.remitente.nombre, id: "nueva.datos.nombre",
-                      contenido: .name, mayusculas: .words)
-                Campo(rotulo: L("datos.correo"), texto: $modelo.remitente.correo, id: "nueva.datos.correo",
-                      teclado: .emailAddress, contenido: .emailAddress, mayusculas: .never)
-                Campo(rotulo: L("datos.direccion"), texto: $modelo.remitente.direccion,
-                      id: "nueva.datos.direccion", multilinea: true, contenido: .fullStreetAddress)
-                Campo(rotulo: L("datos.otros"), texto: $modelo.remitente.otrosDatos, id: "nueva.datos.otros",
-                      multilinea: true, ayuda: L("datos.otros.ayuda"))
-            }
-            delDerecho
-            Casilla(titulo: L("nueva.datos.recordar"), marcada: $modelo.recordar, id: "nueva.datos.recordar")
-                .padding(.top, 16)
-            Aviso(L("nueva.datos.dni")).padding(.top, 16)
-        }
-        .tituloDeBarra(L("paso.datos"))
-        .safeAreaInset(edge: .bottom) {
-            BarraInferior {
-                BotonPrincipal(L("comun.continuar"), id: "nueva.continuar") {
-                    modelo.pendienteDeRedactar = true
-                    ruta.append(.carta)
+        Form {
+            Section {
+                Campo(nombre: L("nueva.manual.nombre.corto"), accesible: L("nueva.manual.nombre"),
+                      sugerencia: L("nueva.manual.nombre"), texto: $modelo.manualNombre, id: "nueva.manual.nombre",
+                      contenido: .organizationName, mayusculas: .words)
+                Campo(nombre: L("datos.correo.corto"), accesible: L("nueva.manual.correo"),
+                      sugerencia: L("nueva.manual.correo"), texto: $modelo.manualCorreo, id: "nueva.manual.correo",
+                      teclado: .emailAddress, mayusculas: .never)
+                Campo(nombre: L("datos.direccion.corto"), accesible: L("nueva.manual.direccion"),
+                      sugerencia: L("nueva.manual.direccion"), texto: $modelo.manualDireccion,
+                      id: "nueva.manual.direccion", varias: true)
+            } footer: {
+                if let error = modelo.errorCorreoManual {
+                    Text(error).foregroundStyle(Color.destructivo)
+                } else {
+                    Pie(L("nueva.manual.ayuda"))
                 }
-                .disabled(!modelo.datosValidos)
             }
         }
-    }
-
-    @ViewBuilder private var delDerecho: some View {
-        switch modelo.derecho {
-        case .rectificacion:
-            Rotulo(L("nueva.datos.corregir"))
-            VStack(alignment: .leading, spacing: 16) {
-                Campo(rotulo: L("nueva.datos.incorrecto"), texto: $modelo.datoIncorrecto,
-                      id: "nueva.datos.incorrecto", multilinea: true)
-                Campo(rotulo: L("nueva.datos.correcto"), texto: $modelo.datoCorrecto,
-                      id: "nueva.datos.correcto", multilinea: true)
+        .navigationTitle(L("nueva.manual.titulo"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button(L("comun.hecho")) { ruta.removeAll() }
+                    .disabled(!modelo.destinatarioValido)
+                    .accessibilityIdentifier("nueva.manual.hecho")
             }
-            .padding(.top, 8)
-        case .supresion:
-            Rotulo(L("nueva.datos.borrar"))
-            FilaOpcion(elegida: modelo.suprimirTodo, altoMinimo: 56, id: "nueva.datos.suprimirTodo",
-                       accion: { modelo.suprimirTodo = true }) {
-                Text(L("nueva.datos.borrar.todo")).texto(.cuerpo, .tinta)
-            }
-            FilaOpcion(elegida: !modelo.suprimirTodo, altoMinimo: 56, id: "nueva.datos.suprimirParte",
-                       accion: { modelo.suprimirTodo = false }) {
-                Text(L("nueva.datos.borrar.parte")).texto(.cuerpo, .tinta)
-            }
-            if !modelo.suprimirTodo {
-                Campo(rotulo: L("nueva.datos.borrar.lista"), texto: $modelo.datosASuprimir,
-                      id: "nueva.datos.aSuprimir", multilinea: true)
-                    .padding(.top, 12)
-            }
-        case .oposicion:
-            Rotulo(L("nueva.datos.oponer"))
-            FilaOpcion(elegida: modelo.publicidadDirecta, altoMinimo: 56, id: "nueva.datos.publicidad",
-                       accion: { modelo.publicidadDirecta = true }) {
-                Text(L("nueva.datos.oponer.publicidad")).texto(.cuerpo, .tinta)
-            }
-            FilaOpcion(elegida: !modelo.publicidadDirecta, altoMinimo: 56, id: "nueva.datos.otroTratamiento",
-                       accion: { modelo.publicidadDirecta = false }) {
-                Text(L("nueva.datos.oponer.otro")).texto(.cuerpo, .tinta)
-            }
-            if !modelo.publicidadDirecta {
-                Campo(rotulo: L("nueva.datos.motivo"), texto: $modelo.motivo,
-                      id: "nueva.datos.motivo", multilinea: true)
-                    .padding(.top, 12)
-            }
-        default:
-            EmptyView()
         }
-    }
-}
-
-/// A quién y adónde va la carta. El nombre se recorta antes que la dirección, que es lo que hay
-/// que comprobar.
-struct DestinoElegido: View {
-    let modelo: ModeloNueva
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(L("nueva.carta.para", modelo.destinatarioNombre))
-                .texto(.nota, .tinta)
-                .lineLimit(1)
-            Text(verbatim: modelo.destinoVisible)
-                .texto(.dato, .tinta)
-                .lineLimit(2)
-                .minimumScaleFactor(0.5)
+        .onAppear {
+            anterior = modelo.empresa
+            modelo.abrirManual()
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        .onDisappear {
+            // Volver sin rellenarlo deja la empresa que había.
+            if let anterior, !modelo.destinatarioValido { modelo.elegir(anterior) }
+        }
     }
 }

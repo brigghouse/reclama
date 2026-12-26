@@ -40,7 +40,7 @@ targets:
       - path: Acuse
         excludes:
           - "**/.gitkeep"
-      # Textos de licencia (OFL de las fuentes, CC0 de los datos): se copian como carpeta
+      # Textos de licencia (CC0 de los datos, MIT del símbolo del icono): se copian como carpeta
       # `LICENCIAS/` dentro de la app para mostrarlos en Ajustes > Licencias.
       - path: LICENCIAS
         type: folder
@@ -67,14 +67,7 @@ targets:
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [es, en]
         LSRequiresIPhoneOS: true
-        UILaunchScreen:
-          UIColorName: Papel
-        # Fuentes propias (DISENO.md 4.1; origen y licencia en LICENCIAS/FUENTES.md).
-        UIAppFonts:
-          - Newsreader-VF.ttf
-          - Newsreader-Italic-VF.ttf
-          - IBMPlexMono-Regular.ttf
-          - IBMPlexMono-Medium.ttf
+        UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:

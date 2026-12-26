@@ -12,7 +12,6 @@ enum EnlacesWeb {
     static var soporte: URL { URL(string: raiz + "soporte.html" + (Guias.idioma == "en" ? "#en" : "#es"))! }
 }
 
-/// P8. Ajustes.
 struct PantallaAjustes: View {
     @Environment(ModeloApp.self) private var app
     @Environment(\.openURL) private var abrirURL
@@ -27,32 +26,49 @@ struct PantallaAjustes: View {
     }
 
     var body: some View {
-        Lienzo(id: "pantalla.ajustes", tapaBarraDeEstado: true) {
-            Cabecera(rotulo: L("ajustes.rotulo", version), titulo: L("ajustes.titulo"))
+        Form {
             misDatos
-            paisYNorma
+            pais
             avisos
-            copia
-            Rotulo(L("ajustes.tusDatos"))
-            Text(L("ajustes.tusDatos.texto"))
-                .texto(.cuerpo, .tinta2)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 8)
-            SeccionCopia()
-            BotonTexto(L("ajustes.borrarTodo"), id: "ajustes.borrarTodo", destructivo: true) {
-                borrandoTodo = true
+            Section {
+                Toggle(L("ajustes.copia.incluir"), isOn: Binding(
+                    get: { enCopia },
+                    set: { valor in
+                        if !app.entorno.pruebasUI { CopiaDelSistema.fijar(incluida: valor) }
+                        enCopia = app.entorno.pruebasUI ? valor : CopiaDelSistema.incluida
+                    }
+                ))
+                .accessibilityIdentifier("ajustes.copia.incluir")
+                FilasCopia()
+            } header: {
+                Encabezado(L("ajustes.copia"))
+            } footer: {
+                Pie(L("exportar.nota"))
             }
             acercaDe
+            Section {
+                Button(L("ajustes.borrarTodo"), role: .destructive) { borrandoTodo = true }
+                    .foregroundStyle(Color.destructivo)
+                    .accessibilityIdentifier("ajustes.borrarTodo")
+                    .confirmationDialog(L("borrarTodo.pregunta"), isPresented: $borrandoTodo, titleVisibility: .visible) {
+                        Button(L("ajustes.borrarTodo"), role: .destructive) { app.borrarTodo() }
+                            .accessibilityIdentifier("borrarTodo.confirmar")
+                        Button(L("comun.cancelar"), role: .cancel) {}
+                    } message: {
+                        Text(L("borrarTodo.aviso"))
+                    }
+            }
         }
-        .toolbar(.hidden, for: .navigationBar)
-        .navigationTitle(L("ajustes.titulo"))
+        .accessibilityIdentifier("pantalla.ajustes")
+        .navigationTitle(L("pestana.ajustes"))
         .navigationDestination(for: PaginaAjustes.self) { pagina in
             switch pagina {
             case .avisoLegal:
                 PaginaTexto(titulo: L("ajustes.avisoLegal"), parrafos: [L("legal.p1"), L("legal.p2"), L("legal.p3")])
             case .privacidad:
                 PaginaTexto(titulo: L("ajustes.privacidad"),
-                            parrafos: [L("privacidad.p1"), L("privacidad.p2"), L("privacidad.p3"), L("privacidad.p4")])
+                            parrafos: [L("privacidad.p1"), L("privacidad.p2"), L("privacidad.p3"), L("privacidad.p4")],
+                            enlace: (L("ajustes.politica"), EnlacesWeb.privacidad))
             case .licencias:
                 PantallaLicencias()
             }
@@ -64,13 +80,6 @@ struct PantallaAjustes: View {
                 editandoPerfil = false
             }
         }
-        .sheet(isPresented: $borrandoTodo) {
-            HojaBorrarTodo {
-                borrandoTodo = false
-                app.borrarTodo()
-            }
-            .presentationDetents([.medium, .large])
-        }
         .onAppear {
             perfil = app.nucleo.perfil()
             enCopia = CopiaDelSistema.incluida
@@ -80,167 +89,86 @@ struct PantallaAjustes: View {
 
     // MARK: Secciones
 
-    @ViewBuilder private var misDatos: some View {
-        Rotulo(L("ajustes.misDatos"), separacion: 8)
-        VStack(alignment: .leading, spacing: 4) {
-            if let perfil, !perfil.vacio {
-                Text(perfil.nombre).texto(.cuerpoFuerte, .tinta)
-                if !perfil.correo.isEmpty { Text(perfil.correo).texto(.dato, .tinta2) }
-                if !perfil.direccion.isEmpty { Text(perfil.direccion).texto(.cuerpo, .tinta2) }
-            } else {
-                Text(L("ajustes.misDatos.vacio")).texto(.cuerpo, .tinta2)
-            }
-        }
-        .padding(.top, 8)
-        HStack(spacing: 24) {
-            BotonTexto(L("comun.editar"), id: "ajustes.perfil.editar") { editandoPerfil = true }
-            if let perfil, !perfil.vacio {
-                BotonTexto(L("comun.borrar"), id: "ajustes.perfil.borrar", destructivo: true) {
-                    app.cambiar { try $0.guardarPerfil(nil) }
-                    self.perfil = nil
+    private var misDatos: some View {
+        Section {
+            Button { editandoPerfil = true } label: {
+                HStack(spacing: 14) {
+                    Image(systemName: "person.crop.circle.fill")
+                        .font(.largeTitle)
+                        .foregroundStyle(Color.accentColor)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        if let perfil, !perfil.vacio {
+                            Text(perfil.nombre.isEmpty ? L("ajustes.misDatos") : perfil.nombre)
+                                .font(.headline)
+                                .foregroundStyle(Color.primary)
+                            if !perfil.correo.isEmpty {
+                                Text(perfil.correo).font(.subheadline).foregroundStyle(Color.secundario)
+                            }
+                        } else {
+                            Text(L("ajustes.misDatos")).font(.headline).foregroundStyle(Color.primary)
+                            Text(L("ajustes.misDatos.vacio")).font(.subheadline).foregroundStyle(Color.secundario)
+                        }
+                    }
+                    .multilineTextAlignment(.leading)
                 }
+                .padding(.vertical, 4)
             }
+            .accessibilityIdentifier("ajustes.perfil.editar")
+        } footer: {
+            Pie(L("ajustes.misDatos.texto"))
         }
     }
 
-    @ViewBuilder private var paisYNorma: some View {
-        Rotulo(L("ajustes.pais"))
-        ForEach(Pais.allCases) { opcion in
-            FilaOpcion(elegida: app.pais == opcion, altoMinimo: 56, id: "ajustes.pais.\(opcion.rawValue)",
-                       accion: { app.fijarPais(opcion) }) {
-                HStack {
-                    Text(opcion.nombre).texto(.cuerpo, .tinta)
-                    Spacer(minLength: 8)
-                    Text(opcion.regimen.nombreCorto).texto(.dato, .tinta2)
-                }
+    private var pais: some View {
+        Section {
+            Picker(L("ajustes.pais"), selection: Binding(get: { app.pais ?? .es }, set: { app.fijarPais($0) })) {
+                ForEach(Pais.allCases) { Text($0.nombre).tag($0) }
             }
+            .tint(Color.secundario)
+            .accessibilityIdentifier("ajustes.pais")
+        } footer: {
+            Pie(L("ajustes.pais.norma", app.regimenPorDefecto.nombre))
         }
     }
 
-    @ViewBuilder private var avisos: some View {
-        Rotulo(L("ajustes.avisos"))
-        FilaConmutador(
-            titulo: L("ajustes.avisos.conNombre"),
-            activo: Binding(get: { app.avisosConNombre }, set: { app.fijarAvisosConNombre($0) }),
-            id: "ajustes.avisos.conNombre"
-        )
-        Filete()
-        fila(L("ajustes.avisos.permiso"), valor: textoPermiso)
-        if app.permisoAvisos == .denegado {
-            Aviso(texto: L("avisos.denegado"), error: true) {
-                BotonTexto(L("avisos.abrirAjustes"), id: "ajustes.abrirAjustes") {
+    private var avisos: some View {
+        Section {
+            Toggle(L("ajustes.avisos.conNombre"), isOn: Binding(
+                get: { app.avisosConNombre }, set: { app.fijarAvisosConNombre($0) }
+            ))
+            .accessibilityIdentifier("ajustes.avisos.conNombre")
+            if app.permisoAvisos == .denegado {
+                Button(L("avisos.abrirAjustes")) {
                     if let url = URL(string: UIApplication.openNotificationSettingsURLString) { abrirURL(url) }
                 }
+                .accessibilityIdentifier("ajustes.abrirAjustes")
             }
-            .padding(.top, 12)
-        } else {
-            Text(L("ajustes.avisos.nota")).texto(.nota, .tinta2).padding(.top, 8)
+        } header: {
+            Encabezado(L("ajustes.avisos"))
+        } footer: {
+            if app.permisoAvisos == .denegado { Pie(L("avisos.denegado")) }
         }
     }
 
-    private var textoPermiso: String {
-        switch app.permisoAvisos {
-        case .noPedido: L("ajustes.avisos.noPedido")
-        case .concedido: L("ajustes.avisos.concedido")
-        case .denegado: L("ajustes.avisos.denegadoCorto")
+    private var acercaDe: some View {
+        Section {
+            enlace(L("ajustes.privacidad"), .privacidad)
+            enlace(L("ajustes.avisoLegal"), .avisoLegal)
+            enlace(L("ajustes.licencias"), .licencias)
+            // Se abre en Safari: la app no carga nada de internet por su cuenta.
+            Link(L("ajustes.soporte"), destination: EnlacesWeb.soporte)
+                .accessibilityHint(L("guias.fuente.pista"))
+                .accessibilityIdentifier("ajustes.soporte")
+        } header: {
+            Encabezado(L("ajustes.acercaDe"))
+        } footer: {
+            Pie(app.nucleo.metaDirectorio().map { L("ajustes.versiones", version, $0.fecha) } ?? L("ajustes.version", version))
         }
-    }
-
-    @ViewBuilder private var copia: some View {
-        Rotulo(L("ajustes.copia"))
-        FilaConmutador(
-            titulo: L("ajustes.copia.incluir"),
-            activo: Binding(
-                get: { enCopia },
-                set: { valor in
-                    if !app.entorno.pruebasUI { CopiaDelSistema.fijar(incluida: valor) }
-                    enCopia = app.entorno.pruebasUI ? valor : CopiaDelSistema.incluida
-                }
-            ),
-            id: "ajustes.copia.incluir"
-        )
-        Filete()
-        Text(L("ajustes.copia.nota")).texto(.nota, .tinta2).padding(.top, 8)
-    }
-
-    @ViewBuilder private var acercaDe: some View {
-        Rotulo(L("ajustes.acercaDe"))
-        fila(L("ajustes.version"), valor: version)
-        enlace(L("ajustes.avisoLegal"), .avisoLegal)
-        enlace(L("ajustes.privacidad"), .privacidad)
-        enlace(L("ajustes.licencias"), .licencias)
-        enlaceWeb(L("ajustes.politica"), EnlacesWeb.privacidad, id: "ajustes.politica")
-        enlaceWeb(L("ajustes.soporte"), EnlacesWeb.soporte, id: "ajustes.soporte")
-        if let meta = app.nucleo.metaDirectorio() {
-            fila(L("ajustes.base"), valor: "\(meta.fecha) · \(String(meta.commit.prefix(7)))")
-        } else {
-            fila(L("ajustes.base"), valor: L("ajustes.base.pendiente"))
-        }
-        Aviso(L("bienvenida.aviso")).padding(.top, 24)
-    }
-
-    private func fila(_ titulo: String, valor: String) -> some View {
-        VStack(spacing: 0) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(titulo).texto(.cuerpo, .tinta)
-                    Spacer(minLength: 12)
-                    Text(valor).texto(.dato, .tinta2)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(titulo).texto(.cuerpo, .tinta)
-                    Text(valor).texto(.dato, .tinta2)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(.vertical, 8)
-            .frame(minHeight: 56)
-            Filete()
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    /// Se abre en Safari: la app no carga nada de internet por su cuenta.
-    private func enlaceWeb(_ titulo: String, _ url: URL, id: String) -> some View {
-        Button { abrirURL(url) } label: {
-            VStack(spacing: 0) {
-                HStack {
-                    Text(titulo).texto(.cuerpo, .tinta).multilineTextAlignment(.leading)
-                    Spacer(minLength: 12)
-                    Image(systemName: "arrow.up.right")
-                        .foregroundStyle(Color.azulCalco)
-                        .accessibilityHidden(true)
-                }
-                .padding(.vertical, 8)
-                .frame(minHeight: 56)
-                Filete()
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(EstiloFilaPulsable())
-        .accessibilityHint(L("guias.fuente.pista"))
-        .accessibilityAddTraits(.isLink)
-        .accessibilityIdentifier(id)
     }
 
     private func enlace(_ titulo: String, _ pagina: PaginaAjustes) -> some View {
-        NavigationLink(value: pagina) {
-            VStack(spacing: 0) {
-                HStack {
-                    Text(titulo).texto(.cuerpo, .tinta)
-                    Spacer(minLength: 12)
-                    Image(systemName: "chevron.right")
-                        .foregroundStyle(Color.tinta2)
-                        .accessibilityHidden(true)
-                }
-                .padding(.vertical, 8)
-                .frame(minHeight: 56)
-                Filete()
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(EstiloFilaPulsable())
-        .accessibilityIdentifier("ajustes.\(pagina.rawValue)")
+        NavigationLink(titulo, value: pagina).accessibilityIdentifier("ajustes.\(pagina.rawValue)")
     }
 }
 
@@ -272,82 +200,75 @@ enum CopiaDelSistema {
 struct PaginaTexto: View {
     let titulo: String
     let parrafos: [String]
+    var enlace: (titulo: String, url: URL)?
 
     var body: some View {
-        Lienzo(id: "pantalla.texto") {
-            Cabecera(rotulo: L("ajustes.acercaDe"), titulo: titulo)
-            ForEach(Array(parrafos.enumerated()), id: \.offset) { _, parrafo in
-                Text(parrafo)
-                    .texto(.cuerpo, .tinta)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.vertical, 6)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                ForEach(Array(parrafos.enumerated()), id: \.offset) { _, parrafo in Text(parrafo) }
+                if let enlace {
+                    Link(enlace.titulo, destination: enlace.url)
+                        .frame(minHeight: 44)
+                        .accessibilityHint(L("guias.fuente.pista"))
+                        .accessibilityIdentifier("ajustes.politica")
+                }
             }
+            .lineSpacing(2)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
         }
-        .tituloDeBarra(titulo)
+        .accessibilityIdentifier("pantalla.texto")
+        .navigationTitle(titulo)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 /// «Mis datos»: lo que se precarga al firmar una solicitud.
 struct EditorPerfil: View {
+    @Environment(\.dismiss) private var cerrar
     @State private var perfil: FichaPerfil
+    private let habia: Bool
     let guardar: (FichaPerfil) -> Void
 
     init(inicial: FichaPerfil, guardar: @escaping (FichaPerfil) -> Void) {
         _perfil = State(initialValue: inicial)
+        habia = !inicial.vacio
         self.guardar = guardar
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(L("ajustes.misDatos.editar"))
-                    .texto(.titulo, .tinta)
-                    .accessibilityAddTraits(.isHeader)
-                Text(L("ajustes.misDatos.texto"))
-                    .texto(.cuerpo, .tinta2)
-                    .fixedSize(horizontal: false, vertical: true)
-                Campo(rotulo: L("datos.nombre"), texto: $perfil.nombre, id: "perfil.nombre",
-                      contenido: .name, mayusculas: .words)
-                Campo(rotulo: L("datos.correo"), texto: $perfil.correo, id: "perfil.correo",
-                      teclado: .emailAddress, contenido: .emailAddress, mayusculas: .never)
-                Campo(rotulo: L("datos.direccion"), texto: $perfil.direccion, id: "perfil.direccion",
-                      multilinea: true, contenido: .fullStreetAddress)
-                BotonPrincipal(L("comun.guardar"), id: "perfil.guardar") { guardar(perfil) }
+        NavigationStack {
+            Form {
+                Section {
+                    Campo(nombre: L("datos.nombre.corto"), accesible: L("datos.nombre"), sugerencia: L("datos.nombre"),
+                          texto: $perfil.nombre, id: "perfil.nombre", contenido: .name, mayusculas: .words)
+                    Campo(nombre: L("datos.correo.corto"), accesible: L("datos.correo"), sugerencia: L("datos.opcional"),
+                          texto: $perfil.correo, id: "perfil.correo", teclado: .emailAddress,
+                          contenido: .emailAddress, mayusculas: .never)
+                    Campo(nombre: L("datos.direccion.corto"), accesible: L("datos.direccion"), sugerencia: L("datos.opcional"),
+                          texto: $perfil.direccion, id: "perfil.direccion", varias: true, contenido: .fullStreetAddress)
+                }
+                if habia {
+                    Section {
+                        Button(L("ajustes.misDatos.borrar"), role: .destructive) { guardar(FichaPerfil()) }
+                            .foregroundStyle(Color.destructivo)
+                            .accessibilityIdentifier("ajustes.perfil.borrar")
+                    }
+                }
             }
-            .padding(Medida.margen)
-            .padding(.top, 8)
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .background(Color.papel.ignoresSafeArea())
-    }
-}
-
-/// Confirmación de «Borrar todo»: hay que escribir la palabra indicada.
-struct HojaBorrarTodo: View {
-    let borrar: () -> Void
-    @State private var escrito = ""
-
-    private var palabra: String { L("borrarTodo.palabra") }
-
-    private var coincide: Bool {
-        escrito.trimmingCharacters(in: .whitespaces).compare(palabra, options: [.caseInsensitive]) == .orderedSame
-    }
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(L("borrarTodo.titulo"))
-                    .texto(.titulo, .tinta)
-                    .accessibilityAddTraits(.isHeader)
-                Aviso(L("borrarTodo.aviso"), error: true)
-                Campo(rotulo: L("borrarTodo.campo", palabra), texto: $escrito, id: "borrarTodo.campo",
-                      mayusculas: .characters)
-                BotonPrincipal(L("borrarTodo.boton"), id: "borrarTodo.confirmar", destructivo: true, accion: borrar)
-                    .disabled(!coincide)
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(L("ajustes.misDatos"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("comun.cancelar")) { cerrar() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("comun.guardar")) { guardar(perfil) }.accessibilityIdentifier("perfil.guardar")
+                }
             }
-            .padding(Medida.margen)
-            .padding(.top, 8)
         }
-        .background(Color.papel.ignoresSafeArea())
     }
 }

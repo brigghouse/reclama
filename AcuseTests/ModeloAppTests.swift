@@ -49,7 +49,7 @@ final class ModeloAppTests: XCTestCase {
         let borrador = try XCTUnwrap(m.guardarBorrador(en: app))
         XCTAssertEqual(borrador.numeroRegistro, "2026/0001")
         XCTAssertEqual(app.solicitudes.first?.estado, .borrador)
-        XCTAssertEqual(app.aspectoTaco(borrador), .sinPlazo)
+        XCTAssertEqual(app.aspecto(borrador), .sinPlazo)
 
         let enviada = try XCTUnwrap(m.marcarEnviada(en: app, fecha: app.hoy))
         XCTAssertEqual(enviada.estado, .enviada)
@@ -58,6 +58,7 @@ final class ModeloAppTests: XCTestCase {
         let plazo = app.plazo(enviada)
         XCTAssertEqual(plazo.estado, .enPlazo)
         XCTAssertEqual(plazo.dias, 32)
+        XCTAssertEqual(app.restante(enviada), 1)
         XCTAssertEqual(iso(plazo.vencimiento), "2026-02-16")
 
         XCTAssertTrue(app.cambiar { try $0.anotarRespuesta(id: enviada.id, tipo: .satisfactoria, fecha: app.hoy, nota: "") })
@@ -77,7 +78,7 @@ final class ModeloAppTests: XCTestCase {
         m.redactar(con: app)
         let s = try XCTUnwrap(m.marcarEnviada(en: app, fecha: app.hoy))
         app.cambiar { try $0.anotarRespuesta(id: s.id, tipo: .pidenIdentificacion, fecha: app.hoy, nota: "") }
-        XCTAssertEqual(app.aspectoTaco(try XCTUnwrap(app.solicitud(s.id))), .enPausa)
+        XCTAssertEqual(app.aspecto(try XCTUnwrap(app.solicitud(s.id))), .enPausa)
         let contesta = try XCTUnwrap(Entorno.fecha("2026-01-20"))
         app.cambiar { try $0.anotarContestacionDelUsuario(id: s.id, fecha: contesta) }
         XCTAssertEqual(iso(app.plazo(try XCTUnwrap(app.solicitud(s.id))).vencimiento), "2026-02-20")
@@ -188,7 +189,7 @@ final class ModeloAppTests: XCTestCase {
     }
 
     @MainActor
-    func testOrdenDelRegistroYBorrarTodo() throws {
+    func testGruposDeLaListaYBorrarTodo() throws {
         var entorno = Entorno()
         entorno.pruebasUI = true
         entorno.saltarBienvenida = true
@@ -208,10 +209,16 @@ final class ModeloAppTests: XCTestCase {
         try crear("Vencida", hace: 45)
         try crear("Borrador", hace: nil)
         app.recargar()
-        XCTAssertEqual(app.registro(filtro: .todas).map(\.destinatarioNombre), ["Borrador", "Vencida", "Reciente"])
-        XCTAssertEqual(app.registro(filtro: .vencidas).map(\.destinatarioNombre), ["Vencida"])
-        XCTAssertEqual(app.registro(filtro: .enPlazo).map(\.destinatarioNombre), ["Reciente"])
-        XCTAssertTrue(app.registro(filtro: .cerradas).isEmpty)
+        XCTAssertEqual(app.grupos, [.vencidas, .enPlazo, .borradores])
+        XCTAssertEqual(app.solicitudes(de: .vencidas).map(\.destinatarioNombre), ["Vencida"])
+        XCTAssertEqual(app.solicitudes(de: .enPlazo).map(\.destinatarioNombre), ["Reciente"])
+        XCTAssertEqual(app.solicitudes(de: .borradores).map(\.destinatarioNombre), ["Borrador"])
+        XCTAssertTrue(app.solicitudes(de: .cerradas).isEmpty)
+        // Quedan 27 o 28 días de un mes: el anillo casi lleno, y vacío si ya venció.
+        let reciente = try XCTUnwrap(app.solicitudes(de: .enPlazo).first)
+        XCTAssertGreaterThan(app.restante(reciente), 0.85)
+        XCTAssertLessThan(app.restante(reciente), 1)
+        XCTAssertEqual(app.restante(try XCTUnwrap(app.solicitudes(de: .vencidas).first)), 0)
         app.borrarTodo()
         XCTAssertTrue(app.solicitudes.isEmpty)
         XCTAssertFalse(app.bienvenidaVista)

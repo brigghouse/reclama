@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- Oscuro. Símbolo: «stamp» de Phosphor Icons (MIT), con la base más gruesa. -->
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24302F"/><stop offset="1" stop-color="#0E1515"/></linearGradient><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="234"><stop offset="0" stop-color="#6FD6DD"/><stop offset="1" stop-color="#38AEB8"/></linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#f)"/>
+<g transform="translate(163.84 166.56) scale(2.720)" fill="url(#g)"><path d="M151.57,128l15.71-73.29A32,32,0,0,0,136,16H120A32,32,0,0,0,88.72,54.71L104.43,128H48a18,18,0,0,0-18,18v32a18,18,0,0,0,18,18H208a18,18,0,0,0,18-18V146a18,18,0,0,0-18-18Z"/><rect x="30" y="212" width="196" height="22" rx="11"/></g>
+</svg>

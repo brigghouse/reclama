@@ -13,12 +13,12 @@ enum PDFCarta {
         parrafo.lineSpacing = 4
         parrafo.paragraphSpacing = 2
         let normal: [NSAttributedString.Key: Any] = [
-            .font: Tipo.uiNewsreader(11.5, peso: 400),
+            .font: UIFont.systemFont(ofSize: 10.5),
             .paragraphStyle: parrafo,
             .foregroundColor: UIColor.black,
         ]
         let fuerte: [NSAttributedString.Key: Any] = [
-            .font: Tipo.uiNewsreader(11.5, peso: 650),
+            .font: UIFont.systemFont(ofSize: 10.5, weight: .semibold),
             .paragraphStyle: parrafo,
             .foregroundColor: UIColor.black,
         ]
