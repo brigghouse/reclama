@@ -9,7 +9,7 @@ struct PantallaRegistro: View {
 
     var body: some View {
         let filas = modelo.registro(filtro: filtro)
-        Lienzo(id: "pantalla.registro") {
+        Lienzo(id: "pantalla.registro", tapaBarraDeEstado: true) {
             Cabecera(
                 rotulo: L("registro.rotulo", String(Fechas.ano(modelo.hoy))),
                 titulo: L("registro.titulo"),

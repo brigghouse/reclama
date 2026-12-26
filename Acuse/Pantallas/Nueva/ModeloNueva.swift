@@ -136,11 +136,15 @@ final class ModeloNueva {
         return (!c.isEmpty && !Correo.pareceCorreo(c)) ? L("nueva.manual.correoInvalido") : nil
     }
 
-    /// «BBVA · derechos@…»: a quién va, siempre a la vista.
-    var resumenDestinatario: String {
-        let adonde = !destinatarioCorreo.isEmpty ? destinatarioCorreo
+    /// Adónde va la carta: correo, web del formulario o dirección postal.
+    var destinoVisible: String {
+        !destinatarioCorreo.isEmpty ? destinatarioCorreo
             : formulario?.host() ?? destinatarioDireccion.replacingOccurrences(of: "\n", with: ", ")
-        return [destinatarioNombre, adonde].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// Un asunto es una sola línea: Intro en el campo no puede partirlo.
+    private var asuntoEnUnaLinea: String {
+        asunto.split(whereSeparator: \.isNewline).joined(separator: " ").trimmingCharacters(in: .whitespaces)
     }
 
     var destinatarioValido: Bool {
@@ -230,6 +234,7 @@ final class ModeloNueva {
     @discardableResult
     func guardarBorrador(en app: ModeloApp) -> FichaSolicitud? {
         guard let derecho, !terminada else { return nil }
+        if asunto != asuntoEnUnaLinea { asunto = asuntoEnUnaLinea }
         var s: FichaSolicitud
         if let existente = borrador {
             s = existente

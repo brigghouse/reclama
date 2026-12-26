@@ -19,6 +19,7 @@ Me dirijo a ustedes para ejercer mi derecho de rectificación, conforme al artí
 
 Esta solicitud se refiere también a los servicios y marcas que ustedes gestionan: {{marcas}}.
 [[fin]]
+
 Los siguientes datos personales que tratan sobre mí son inexactos o están incompletos:
 
 Dato incorrecto: {{dato_incorrecto}}

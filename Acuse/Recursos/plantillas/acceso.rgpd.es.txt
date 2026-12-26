@@ -19,6 +19,7 @@ Me dirijo a ustedes para ejercer mi derecho de acceso, conforme al artículo 15 
 
 Esta solicitud se refiere también a los servicios y marcas que ustedes gestionan: {{marcas}}.
 [[fin]]
+
 Les solicito que me confirmen si tratan datos personales que me conciernen y, en ese caso, que me faciliten:
 
 1. Una copia de mis datos personales objeto de tratamiento.

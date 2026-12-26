@@ -292,6 +292,21 @@ final class ModeloAppTests: XCTestCase {
         XCTAssertEqual(ModeloNueva(regimen: .rgpdUE, idioma: "es", perfil: conOtros, borrador: nil).remitente.otrosDatos, "")
     }
 
+    /// Intro en el asunto no lo parte, y el párrafo de marcas va separado del siguiente.
+    @MainActor
+    func testAsuntoEnUnaLineaYParrafos() throws {
+        let (app, _) = modelo()
+        let m = nueva(en: app)
+        m.manual = false
+        m.empresa = FichaEmpresa(slug: "x", nombre: "Banco X", marcas: ["Marca X"], correo: "a@example.com", canalSugerido: .correo)
+        m.redactar(con: app)
+        XCTAssertTrue(m.cuerpo.contains("Marca X.\n\nLes solicito"), m.cuerpo)
+        m.asunto += "\nurgente\n"
+        let s = try XCTUnwrap(m.guardarBorrador(en: app))
+        XCTAssertFalse(s.asunto.contains("\n"))
+        XCTAssertTrue(s.asunto.hasSuffix(" urgente"))
+    }
+
     // MARK: Copia
 
     @MainActor

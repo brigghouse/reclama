@@ -19,6 +19,7 @@ I am writing to exercise my right to object under Article 21 of the UK General D
 
 This request also covers the services and brands you operate: {{marcas}}.
 [[fin]]
+
 [[si publicidad_directa]]
 I object to the processing of my personal data for direct marketing purposes, including profiling related to direct marketing (Article 21(2) and (3) UK GDPR). I do not need to give reasons for this objection.
 

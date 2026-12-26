@@ -8,6 +8,7 @@ struct AcuseApp: App {
         WindowGroup {
             Raiz()
                 .environment(modelo)
+                .preferredColorScheme(modelo.entorno.oscuro ? .dark : nil)
                 .task {
                     PDFCarta.limpiar()
                     await modelo.refrescarPermisoAvisos()

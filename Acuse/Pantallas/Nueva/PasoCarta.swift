@@ -69,9 +69,9 @@ struct PasoCarta: View {
                     .accessibilityLabel(L("nueva.carta.accesible"))
                     .accessibilityIdentifier("nueva.carta")
             }
-            Text(L("nueva.carta.para", modelo.resumenDestinatario))
-                .texto(.dato, .tinta2)
+            DestinoElegido(modelo: modelo)
                 .padding(.top, 8)
+
             if sinMail {
                 Aviso(texto: L("correo.sinMail"), error: true) {
                     if mailto != nil {
@@ -120,6 +120,8 @@ struct PasoCarta: View {
             modelo.guardarBorrador(en: app)
         }
         .onChange(of: modelo.idioma) { _, _ in
+            // Con el teclado abierto no se verían ni el aviso ni los botones.
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
             modelo.redactar(con: app)
         }
         .sheet(isPresented: $componiendo, onDismiss: { preguntar = true }) {

@@ -20,7 +20,7 @@ struct PantallaAjustes: View {
     }
 
     var body: some View {
-        Lienzo(id: "pantalla.ajustes") {
+        Lienzo(id: "pantalla.ajustes", tapaBarraDeEstado: true) {
             Cabecera(rotulo: L("ajustes.rotulo", version), titulo: L("ajustes.titulo"))
             misDatos
             paisYNorma

@@ -19,6 +19,7 @@ I am writing to exercise my right to rectification under Article 16 of the UK Ge
 
 This request also covers the services and brands you operate: {{marcas}}.
 [[fin]]
+
 The following personal data you hold about me are inaccurate or incomplete:
 
 Incorrect data: {{dato_incorrecto}}

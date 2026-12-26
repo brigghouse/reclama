@@ -113,6 +113,8 @@ struct Paginador: View {
 /// Marco común de pantalla: `ScrollView` sobre `Papel` con el margen lateral de la retícula.
 struct Lienzo<Contenido: View>: View {
     var id: String = ""
+    /// En las pestañas no hay barra de navegación: sin esto el texto pasa por debajo del reloj.
+    var tapaBarraDeEstado = false
     @ViewBuilder var contenido: Contenido
 
     var body: some View {
@@ -125,6 +127,12 @@ struct Lienzo<Contenido: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if tapaBarraDeEstado {
+                Color.papel.frame(height: 1).background(Color.papel.ignoresSafeArea(edges: .top))
+                    .accessibilityHidden(true)
+            }
+        }
         .background(Color.papel.ignoresSafeArea())
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(id)

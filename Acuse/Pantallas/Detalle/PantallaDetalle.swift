@@ -136,11 +136,8 @@ struct PantallaDetalle: View {
     @ViewBuilder private func taco(_ s: FichaSolicitud, aspecto: AspectoTaco, vencida: Bool) -> some View {
         TacoGrande(aspecto: aspecto, prorrogada: s.prorrogada)
             .overlay(alignment: .bottomTrailing) {
-                if vencida {
-                    SelloRectangular(clase: .fueraDePlazo, numero: s.numeroRegistro, ancho: 128)
-                        .offset(x: 12, y: 12)
-                        .accessibilityHidden(true)
-                } else if s.estado == .respondida || s.estado == .cerrada {
+                // Vencida: el taco ya es negro y un sello negro encima solo tapaba la fecha.
+                if !vencida && (s.estado == .respondida || s.estado == .cerrada) {
                     SelloRectangular(
                         clase: s.estado == .cerrada ? .archivada : .contestada,
                         numero: s.numeroRegistro, fecha: aspecto.fecha, ancho: 128

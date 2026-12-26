@@ -15,7 +15,10 @@ func LP(_ clave: String, _ n: Int) -> String {
 /// Formatos de fecha de la interfaz. Los meses salen en el idioma de la app.
 enum Fechas {
     static var localeApp: Locale {
-        Locale(identifier: Bundle.main.preferredLocalizations.first ?? "es")
+        // El idioma lo pone la app; el orden de día y mes, la región del usuario si coincide.
+        let idioma = Bundle.main.preferredLocalizations.first ?? "es"
+        if Locale.current.language.languageCode?.identifier == idioma { return .current }
+        return Locale(identifier: idioma == "en" ? "en_GB" : "es_ES")
     }
 
     static var calendario: Calendar {

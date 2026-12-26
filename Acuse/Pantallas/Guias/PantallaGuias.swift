@@ -5,7 +5,7 @@ struct PantallaGuias: View {
     @State private var guias: [FichaGuia] = []
 
     var body: some View {
-        Lienzo(id: "pantalla.guias") {
+        Lienzo(id: "pantalla.guias", tapaBarraDeEstado: true) {
             Cabecera(rotulo: L("guias.rotulo"), titulo: L("guias.titulo"))
             if guias.isEmpty {
                 Text(L("guias.vacio")).texto(.cuerpo, .tinta2).padding(.top, 24)

@@ -19,6 +19,7 @@ Me dirijo a ustedes para ejercer mi derecho de oposición, conforme al artículo
 
 Esta solicitud se refiere también a los servicios y marcas que ustedes gestionan: {{marcas}}.
 [[fin]]
+
 [[si publicidad_directa]]
 Me opongo a que mis datos personales se traten con fines de mercadotecnia directa, incluida la elaboración de perfiles relacionada con ella (artículo 21, apartados 2 y 3, del UK GDPR). Este derecho no exige que alegue ningún motivo.
 

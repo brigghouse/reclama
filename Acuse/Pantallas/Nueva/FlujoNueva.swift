@@ -136,6 +136,7 @@ struct PasoDerecho: View {
 
 struct PasoDestinatario: View {
     @Environment(ModeloApp.self) private var app
+    @Environment(\.dynamicTypeSize) private var tamanoTipo
     @Bindable var modelo: ModeloNueva
     @Binding var ruta: [PasoNueva]
 
@@ -204,16 +205,18 @@ struct PasoDestinatario: View {
             BarraInferior {
                 // La elegida puede no estar ya en la lista si se ha cambiado la búsqueda.
                 if modelo.destinatarioValido {
-                    Text(L("nueva.carta.para", modelo.resumenDestinatario))
-                        .texto(.dato, .tinta)
-                        .lineLimit(3)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityIdentifier("nueva.elegida")
+                    DestinoElegido(modelo: modelo).accessibilityIdentifier("nueva.elegida")
                 }
                 BotonPrincipal(L("comun.continuar"), id: "nueva.continuar") { ruta.append(.datos) }
                     .disabled(!modelo.destinatarioValido)
             }
         }
+    }
+
+    private var disposicionDeFila: AnyLayout {
+        tamanoTipo.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
     }
 
     @ViewBuilder private var resultados: some View {
@@ -240,7 +243,7 @@ struct PasoDestinatario: View {
                     elegida: !modelo.manual && modelo.empresa?.slug == empresa.slug, altoMinimo: 64,
                     id: "nueva.empresa.\(empresa.slug)", accion: { modelo.elegir(empresa) }
                 ) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    disposicionDeFila {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(empresa.nombre).texto(.subtitulo, .tinta)
                             if !empresa.marcas.isEmpty {
@@ -250,7 +253,7 @@ struct PasoDestinatario: View {
                             }
                         }
                         .multilineTextAlignment(.leading)
-                        Spacer(minLength: 0)
+                        if !tamanoTipo.isAccessibilitySize { Spacer(minLength: 0) }
                         Text(empresa.canalSugerido.nombre).texto(.etiqueta, .tinta2)
                     }
                 }
@@ -343,5 +346,25 @@ struct PasoDatos: View {
         default:
             EmptyView()
         }
+    }
+}
+
+/// A quién y adónde va la carta. El nombre se recorta antes que la dirección, que es lo que hay
+/// que comprobar.
+struct DestinoElegido: View {
+    let modelo: ModeloNueva
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(L("nueva.carta.para", modelo.destinatarioNombre))
+                .texto(.nota, .tinta)
+                .lineLimit(1)
+            Text(verbatim: modelo.destinoVisible)
+                .texto(.dato, .tinta)
+                .lineLimit(2)
+                .minimumScaleFactor(0.5)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }

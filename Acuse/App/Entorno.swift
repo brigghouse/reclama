@@ -9,6 +9,7 @@ struct Entorno: Sendable {
     var correoSimulado = false
     /// Reloj fijo (`-fechaFija 2026-01-15`).
     var fechaFija: Date?
+    var oscuro = false
     /// Datos de ejemplo en el registro.
     var sembrar = false
 
@@ -18,6 +19,7 @@ struct Entorno: Sendable {
         e.pruebasUI = args.contains("-pruebasUI")
         e.saltarBienvenida = args.contains("-saltarBienvenida")
         e.correoSimulado = args.contains("-correoSimulado")
+        e.oscuro = e.pruebasUI && args.contains("-oscuro")
         e.sembrar = args.contains("-sembrar")
         if let i = args.firstIndex(of: "-fechaFija"), args.indices.contains(i + 1) {
             e.fechaFija = Entorno.fecha(args[i + 1])

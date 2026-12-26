@@ -19,6 +19,7 @@ Me dirijo a ustedes para ejercer mi derecho de supresión, conforme al artículo
 
 Esta solicitud se refiere también a los servicios y marcas que ustedes gestionan: {{marcas}}.
 [[fin]]
+
 [[si suprimir_todo]]
 Les solicito que supriman sin dilación indebida todos los datos personales que me conciernen.
 [[fin]]
