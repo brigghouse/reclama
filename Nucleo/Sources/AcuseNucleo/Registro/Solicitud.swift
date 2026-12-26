@@ -100,6 +100,8 @@ public struct Solicitud: Codable, Identifiable, Equatable, Hashable, Sendable {
     public var resultado: Resultado?
     public var notas: String
     public var eventos: [Evento]
+    /// Quién firmó la carta. Hace falta para reiterarla aunque no se guarde «Mis datos».
+    public var remitente: Perfil?
 
     public init(
         id: UUID = UUID(),
@@ -124,7 +126,8 @@ public struct Solicitud: Codable, Identifiable, Equatable, Hashable, Sendable {
         recordatorioActivo: Bool = false,
         resultado: Resultado? = nil,
         notas: String = "",
-        eventos: [Evento] = []
+        eventos: [Evento] = [],
+        remitente: Perfil? = nil
     ) {
         self.id = id
         self.numeroRegistro = numeroRegistro
@@ -149,6 +152,7 @@ public struct Solicitud: Codable, Identifiable, Equatable, Hashable, Sendable {
         self.resultado = resultado
         self.notas = notas
         self.eventos = eventos
+        self.remitente = remitente
     }
 
     /// Verdadero si alguna vez se anotó una respuesta del responsable.

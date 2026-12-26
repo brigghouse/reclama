@@ -189,8 +189,9 @@ struct PasoDestinatario: View {
                 try? await Task.sleep(for: .milliseconds(300))
                 if !Task.isCancelled { modelo.cargando = true }
             }
-            let pais = modelo.soloMiPais ? app.pais?.codigoDirectorio : nil
-            let encontrados = await app.nucleo.buscarEmpresas(modelo.consulta, pais: pais)
+            let encontrados = await app.nucleo.buscarEmpresas(
+                modelo.consulta, pais: app.pais, soloMiPais: modelo.soloMiPais
+            )
             lento.cancel()
             if !Task.isCancelled {
                 modelo.resultados = encontrados

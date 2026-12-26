@@ -127,7 +127,6 @@ final class EmpresasTests: XCTestCase {
 
     func testSuplementoPropio() throws {
         let url = Apoyo.recursos.appendingPathComponent("empresas-propias.json")
-        guard FileManager.default.fileExists(atPath: url.path) else { return }
         let propias = try JSONDecoder().decode([Empresa].self, from: Data(contentsOf: url))
         let slugsDeOrigen = Set(deOrigen.map(\.slug))
         var vistos = Set<String>()
@@ -145,6 +144,9 @@ final class EmpresasTests: XCTestCase {
             XCTAssertEqual(empresa.calidad, .verificada, empresa.slug)
         }
         XCTAssertEqual(repo.propias.count, propias.count)
+        // Mínimos del plan (T06).
+        XCTAssertGreaterThanOrEqual(propias.filter { $0.paises == ["es"] }.count, 30)
+        XCTAssertGreaterThanOrEqual(propias.filter { $0.paises == ["gb"] }.count, 15)
     }
 
     // MARK: T07 (buscador)
@@ -171,14 +173,15 @@ final class EmpresasTests: XCTestCase {
     }
 
     func testBusquedasEnElSuplemento() {
-        guard !repo.propias.isEmpty else { return }
         let b = repo.buscador
-        for (consulta, pais) in [("movistar", PaisUsuario.espana), ("BBVA", .espana), ("caixa", .espana), ("tesco", .reinoUnido)] {
-            let resultado = b.buscar(consulta, pais: pais)
-            if repo.propias.contains(where: { Buscador.normalizar($0.nombre + " " + $0.marcas.joined(separator: " ")).contains(Buscador.normalizar(consulta)) }) {
-                XCTAssertTrue(resultado.prefix(3).contains { $0.origen == .propio }, consulta)
-            }
+        for (consulta, pais, slug) in [
+            ("BBVA", PaisUsuario.espana, "bbva-es"), ("yoigo", .espana, "yoigo"), ("línea directa", .espana, "linea-directa"),
+            ("LINEA DIRECTA", .espana, "linea-directa"), ("greggs", .reinoUnido, "greggs"), ("nandos", .reinoUnido, "nandos-gb"),
+        ] {
+            XCTAssertEqual(b.buscar(consulta, pais: pais).first?.slug, slug, consulta)
         }
+        // Una ficha española no aparece a quien vive en Reino Unido con el filtro puesto.
+        XCTAssertFalse(b.buscar("eroski", pais: .reinoUnido).contains { $0.slug == "eroski" })
     }
 
     func testFiltroDePais() {

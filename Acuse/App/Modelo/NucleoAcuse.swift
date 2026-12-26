@@ -1,12 +1,13 @@
 import Foundation
 
 /// Lo que la interfaz necesita de la lógica de la app.
-///
-/// PROVISIONAL: el núcleo real lo escribe otro rol en un paquete Swift (API-NUCLEO.md). Mientras
-/// no exista, la app usa `NucleoProvisional`. Cuando exista, se escribe un adaptador que cumpla
-/// este protocolo con el paquete y no hay que tocar las pantallas.
+/// La única implementación es `NucleoReal`, sobre el paquete `AcuseNucleo`; las pruebas usan la
+/// misma, con el registro en memoria.
 @MainActor
 protocol NucleoAcuse: AnyObject {
+    /// Falso si hay un registro guardado que no se puede leer.
+    var almacenDisponible: Bool { get }
+
     // Registro
     func solicitudes() -> [FichaSolicitud]
     func crearBorrador(derecho: Derecho, regimen: Regimen, hoy: Date) throws -> FichaSolicitud
@@ -30,7 +31,7 @@ protocol NucleoAcuse: AnyObject {
     func redactarReiteracion(de solicitud: FichaSolicitud, remitente: FichaPerfil, hoy: Date) throws -> Carta
 
     // Directorio de empresas
-    func buscarEmpresas(_ consulta: String, pais: String?) async -> [FichaEmpresa]
+    func buscarEmpresas(_ consulta: String, pais: Pais?, soloMiPais: Bool) async -> [FichaEmpresa]
     func metaDirectorio() -> MetaDirectorio?
 
     // Perfil («Mis datos»)

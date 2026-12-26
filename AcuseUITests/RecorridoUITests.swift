@@ -103,4 +103,41 @@ final class RecorridoUITests: XCTestCase {
         XCTAssertTrue(el(app, "pantalla.guia").waitForExistence(timeout: 15), "No se abre la guía de reclamación")
         XCTAssertTrue(app.staticTexts["No contestan: reclamar ante la AEPD"].exists)
     }
+
+    /// Directorio real: se busca una empresa, se elige y la carta sale a su nombre.
+    @MainActor
+    func testBuscarUnaEmpresaRealYRedactarLaCarta() {
+        let app = arrancar(["-correoSimulado"])
+        pulsar(app, "registro.nueva", espera: 30)
+        pulsar(app, "nueva.derecho.acceso")
+        pulsar(app, "nueva.continuar")
+        escribir(app, "nueva.buscador", "spotify")
+        pulsar(app, "nueva.empresa.spotify", espera: 20)
+        pulsar(app, "nueva.continuar")
+        escribir(app, "nueva.datos.nombre", "Ana Ejemplo")
+        pulsar(app, "nueva.continuar")
+        let carta = el(app, "nueva.carta")
+        XCTAssertTrue(carta.waitForExistence(timeout: 15), "No aparece la carta")
+        let texto = (carta.value as? String) ?? ""
+        XCTAssertTrue(texto.contains("Spotify AB"), "La carta no va dirigida a la empresa elegida")
+        XCTAssertTrue(texto.contains("artículo 12.3"), "La carta no sale de las plantillas del núcleo")
+    }
+
+    /// Sin argumentos de prueba, como la abre quien la instala: el directorio también está.
+    @MainActor
+    func testLaAppInstaladaTraeElDirectorio() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
+        app.launch()
+        if el(app, "bienvenida.pais.es").waitForExistence(timeout: 20) {
+            pulsar(app, "bienvenida.pais.es")
+            pulsar(app, "bienvenida.empezar")
+        }
+        pulsar(app, "registro.nueva", espera: 30)
+        pulsar(app, "nueva.derecho.acceso")
+        pulsar(app, "nueva.continuar")
+        escribir(app, "nueva.buscador", "bbva")
+        XCTAssertTrue(el(app, "nueva.empresa.bbva-es").waitForExistence(timeout: 20), "El directorio no trae BBVA")
+    }
 }

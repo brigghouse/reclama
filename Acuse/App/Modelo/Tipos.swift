@@ -1,7 +1,7 @@
 import Foundation
 
 // Tipos que usa la interfaz. Los nombres y casos de las enumeraciones siguen PLAN.md 4.1 para
-// que el cambio al paquete del núcleo (API-NUCLEO.md) sea un adaptador y no una reescritura.
+// que `NucleoReal` los convierta a los del paquete `AcuseNucleo` caso a caso.
 
 enum Derecho: String, Codable, CaseIterable, Sendable, Identifiable {
     case acceso, rectificacion, supresion, oposicion
@@ -29,19 +29,19 @@ enum Regimen: String, Codable, CaseIterable, Sendable {
     var nombreCorto: String { self == .rgpdUE ? L("regimen.rgpd.corto") : L("regimen.uk.corto") }
 }
 
-enum Estado: String, Codable, Sendable {
+enum Estado: String, Codable, CaseIterable, Sendable {
     case borrador, enviada, esperandoUsuario, respondida, cerrada
 }
 
-enum Canal: String, Codable, Sendable {
+enum Canal: String, Codable, CaseIterable, Sendable {
     case correo, formulario, postal, otro
 
     var nombre: String { L("canal.\(rawValue)") }
 }
 
-enum TipoEvento: String, Codable, Sendable {
+enum TipoEvento: String, Codable, CaseIterable, Sendable {
     case creada, enviada, pidenIdentificacion, pidenAclaracion, usuarioContesta
-    case prorrogaComunicada, respuesta, reiteracionEnviada, reclamacionAnotada, cerrada, nota
+    case prorrogaComunicada, respuesta, reiteracionEnviada, reclamacionAnotada, cerrada, reabierta, nota
 
     var titulo: String { L("evento.\(rawValue)") }
 
@@ -54,7 +54,7 @@ enum TipoEvento: String, Codable, Sendable {
     }
 }
 
-enum Resultado: String, Codable, Sendable {
+enum Resultado: String, Codable, CaseIterable, Sendable {
     case satisfactoria, insatisfactoria, sinRespuesta
 }
 
@@ -79,8 +79,6 @@ enum Pais: String, CaseIterable, Sendable, Identifiable {
     var nombre: String { L("pais.\(rawValue)") }
     var regimen: Regimen { self == .gb ? .ukGDPR : .rgpdUE }
     var idiomaCarta: String { self == .gb ? "en" : "es" }
-    /// Código de `relevant-countries` del directorio; `nil` = sin filtro propio.
-    var codigoDirectorio: String? { self == .ue ? nil : rawValue }
 }
 
 struct FichaEvento: Identifiable, Codable, Sendable, Hashable {
@@ -115,6 +113,8 @@ struct FichaSolicitud: Identifiable, Codable, Sendable, Hashable {
     var resultado: Resultado?
     var notas: String = ""
     var eventos: [FichaEvento] = []
+    /// Quién firma la carta: sirve para reiterarla aunque no se recuerden «Mis datos».
+    var remitente: FichaPerfil?
 
     var resumenDerecho: String { L("solicitud.derecho", derecho.nombre, derecho.articulo) }
 }
@@ -141,7 +141,7 @@ struct FichaEmpresa: Identifiable, Sendable, Hashable {
     var id: String { slug }
 }
 
-struct FichaPerfil: Codable, Sendable, Equatable {
+struct FichaPerfil: Codable, Sendable, Hashable {
     var nombre = ""
     var correo = ""
     var direccion = ""

@@ -4,6 +4,8 @@ import SwiftUI
 struct HojaRespuesta: View {
     let hoy: Date
     let desde: Date?
+    /// Solo cabe una prórroga: si ya se anotó, no se vuelve a ofrecer.
+    var prorrogada = false
     let anotar: (TipoRespuesta, Date, String) -> Void
 
     @State private var tipo: TipoRespuesta?
@@ -18,7 +20,7 @@ struct HojaRespuesta: View {
                     .accessibilityAddTraits(.isHeader)
                     .padding(.bottom, 12)
                 Filete(fuerte: true)
-                ForEach(TipoRespuesta.allCases) { opcion in
+                ForEach(TipoRespuesta.allCases.filter { $0 != .prorroga || !prorrogada }) { opcion in
                     FilaOpcion(elegida: tipo == opcion, id: "respuesta.\(opcion.rawValue)", accion: { tipo = opcion }) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(opcion.titulo).texto(.cuerpoFuerte, .tinta)
@@ -56,6 +58,7 @@ struct HojaFecha: View {
     let boton: String
     let idBoton: String
     let hoy: Date
+    var desde: Date?
     let anotar: (Date) -> Void
 
     @State private var fecha = Date()
@@ -65,7 +68,7 @@ struct HojaFecha: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text(titulo).texto(.titulo, .tinta).accessibilityAddTraits(.isHeader)
                 Text(texto).texto(.cuerpo, .tinta2).fixedSize(horizontal: false, vertical: true)
-                DatePicker(selection: $fecha, in: ...hoy, displayedComponents: .date) {
+                DatePicker(selection: $fecha, in: (desde ?? .distantPast)...max(hoy, desde ?? hoy), displayedComponents: .date) {
                     Text(L("respuesta.fecha")).texto(.cuerpo, .tinta)
                 }
                 .datePickerStyle(.compact)

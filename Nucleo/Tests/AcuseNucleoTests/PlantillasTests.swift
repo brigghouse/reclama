@@ -276,6 +276,10 @@ final class PlantillasTests: XCTestCase {
         XCTAssertTrue(carta.asunto.contains("2026/0003"))
         XCTAssertTrue(carta.cuerpo.contains("right to object (Article 21 UK GDPR)"))
         XCTAssertTrue(carta.cuerpo.contains("20 February 2026"))
+        // Si la solicitud guarda quién la firmó, firma esa persona aunque no haya perfil.
+        s.remitente = Perfil(nombre: "Ana Ejemplo")
+        let sinPerfil = try plantillas.reiteracion(de: s, perfil: Perfil(), fecha: Apoyo.fecha(2026, 2, 20), calendario: cal)
+        XCTAssertTrue(sinPerfil.cuerpo.hasSuffix("Ana Ejemplo"))
     }
 
     func testNombreObligatorioYPlantillaInexistente() {

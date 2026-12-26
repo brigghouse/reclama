@@ -517,13 +517,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The time limit for a request ran out yesterday."
+            "value": "According to your log, the time limit for a request ran out yesterday."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plazo de una solicitud venció ayer."
+            "value": "Según tu registro, el plazo de una solicitud venció ayer."
           }
         }
       }
@@ -534,13 +534,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The time limit for your request to %@ ran out yesterday."
+            "value": "According to your log, the time limit for your request to %@ ran out yesterday."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plazo de tu solicitud a %@ venció ayer."
+            "value": "Según tu registro, el plazo de tu solicitud a %@ venció ayer."
           }
         }
       }
@@ -1027,13 +1027,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The clock restarts from that day."
+            "value": "Acuse will count a full time limit from that day, so as not to treat it as overdue too early. The legal time limit may end sooner."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plazo vuelve a contar desde ese día."
+            "value": "Acuse contará un plazo completo desde ese día, para no darlo por vencido antes de tiempo. El plazo legal puede terminar antes."
           }
         }
       }
@@ -1622,13 +1622,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The clock does not run until you reply."
+            "value": "Acuse has stopped the count until you log your reply. This is a precaution: the legal time limit is not always suspended. It depends on the company having good reason to ask you and doing so without delay."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plazo no corre hasta que contestes."
+            "value": "Acuse ha parado la cuenta hasta que anotes tu contestación. Es una cautela: el plazo legal no siempre se suspende. Depende de que la empresa tuviera motivos para preguntarte y lo hiciera sin demora."
           }
         }
       }
@@ -1792,13 +1792,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can send a reminder or complain."
+            "value": "First check for public holidays or later receipt. Then you can send a reminder or complain."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puedes reiterar la solicitud o reclamar."
+            "value": "Comprueba antes si había festivos o si la recibieron más tarde. Después puedes reiterar la solicitud o reclamar."
           }
         }
       }
@@ -2642,13 +2642,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The letters are general templates: check them before sending. Due dates are indicative and do not count public holidays."
+            "value": "The letters are general templates: check them before sending. Due dates are indicative: they are counted from the days you log, while the law counts from the day the company receives the request, and they do not take public holidays into account."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las cartas son modelos generales: revísalas antes de enviarlas. Las fechas de vencimiento son orientativas y no cuentan festivos."
+            "value": "Las cartas son modelos generales: revísalas antes de enviarlas. Las fechas de vencimiento son orientativas: se cuentan desde los días que tú anotas, mientras que la ley cuenta desde que la empresa recibe la solicitud, y no tienen en cuenta los festivos."
           }
         }
       }
@@ -4345,13 +4345,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The time limit is paused until you reply."
+            "value": "Until you reply, the time limit may be on hold. Acuse stops the count."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plazo queda en pausa hasta que contestes."
+            "value": "Mientras no contestes, el plazo puede quedar en suspenso. Acuse para la cuenta."
           }
         }
       }
@@ -4379,13 +4379,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The time limit is paused until you reply."
+            "value": "Until you reply, the time limit may be on hold. Acuse stops the count."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plazo queda en pausa hasta que contestes."
+            "value": "Mientras no contestes, el plazo puede quedar en suspenso. Acuse para la cuenta."
           }
         }
       }
@@ -4430,13 +4430,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The time limit becomes three months from the start date."
+            "value": "They can add two months if needed because of the complexity or number of requests, and if they tell you why within the first month."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El plazo pasa a ser de tres meses desde la fecha de inicio."
+            "value": "Pueden sumar dos meses si hace falta por la complejidad o el número de solicitudes, y si te avisan con sus motivos dentro del primer mes."
           }
         }
       }
@@ -4787,13 +4787,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time limit paused."
+            "value": "Count paused."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plazo en pausa."
+            "value": "Cuenta en pausa."
           }
         }
       }
@@ -4957,13 +4957,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Indicative date. Public holidays are not counted."
+            "value": "Indicative date, counted from the day you logged. Public holidays are not counted."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fecha orientativa. No cuenta festivos."
+            "value": "Fecha orientativa, contada desde el día que anotaste. No cuenta festivos."
           }
         }
       }
@@ -5032,6 +5032,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "VENCE"
+          }
+        }
+      }
+    },
+    "error.almacen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your saved log could not be read. Nothing has been deleted. Close Acuse and open it again. If it still fails, you can erase everything in Settings and start afresh."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido leer tu registro guardado. No se ha borrado nada. Cierra Acuse y vuelve a abrirla. Si sigue igual, en Ajustes puedes borrar todo y empezar de cero."
           }
         }
       }

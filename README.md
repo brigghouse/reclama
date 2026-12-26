@@ -19,9 +19,9 @@ español e inglés. Las funciones todavía no están implementadas.
 
 ```
 project.yml          Definición del proyecto (XcodeGen). El .xcodeproj no se guarda en git.
+Nucleo/              Paquete AcuseNucleo: plazos, plantillas, empresas, registro, copia (se prueba en Linux)
 Acuse/
   App/               Punto de entrada y raíz con las pestañas
-  Nucleo/            Lógica pura: plazos, plantillas, empresas, registro, copia
   Datos/             Modelos SwiftData
   Servicios/         Correo, PDF, avisos locales
   Pantallas/         Una carpeta por pantalla

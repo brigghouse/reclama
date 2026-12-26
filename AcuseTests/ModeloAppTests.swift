@@ -1,7 +1,7 @@
 import XCTest
 @testable import Acuse
 
-/// La interfaz contra el núcleo provisional: recorrido crear → enviar → plazo → respuesta, y el
+/// La interfaz contra el núcleo de verdad, con el registro en memoria: recorrido crear → enviar → plazo → respuesta, y el
 /// permiso de avisos pedido solo al activar un recordatorio.
 final class ModeloAppTests: XCTestCase {
     @MainActor
@@ -11,7 +11,7 @@ final class ModeloAppTests: XCTestCase {
         entorno.saltarBienvenida = true
         entorno.fechaFija = Entorno.fecha(hoy)
         let avisos = AvisosSimulados(estado: permiso)
-        let app = ModeloApp(entorno: entorno, nucleo: NucleoProvisional(enMemoria: true), avisos: avisos, preferencias: nil)
+        let app = ModeloApp(entorno: entorno, nucleo: NucleoReal(enMemoria: true), avisos: avisos, preferencias: nil)
         return (app, avisos)
     }
 
@@ -87,11 +87,15 @@ final class ModeloAppTests: XCTestCase {
 
     @MainActor
     func testReglasDeVencimiento() throws {
-        var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = try XCTUnwrap(TimeZone(identifier: "Europe/Madrid"))
+        let nucleo = NucleoReal(enMemoria: true)
         func v(_ a: Int, _ m: Int, _ d: Int, prorrogada: Bool = false) -> [Int] {
+            let cal = Fechas.calendario
             let base = cal.date(from: DateComponents(year: a, month: m, day: d, hour: 12)) ?? Date()
-            let fin = NucleoProvisional.vencimiento(fechaBase: base, prorrogada: prorrogada, calendario: cal)
+            var s = FichaSolicitud(numeroRegistro: "2026/0001", derecho: .acceso, regimen: .rgpdUE, fechaCreacion: base)
+            s.estado = .enviada
+            s.fechaBase = base
+            s.prorrogada = prorrogada
+            let fin = nucleo.plazo(de: s, hoy: base).vencimiento ?? base
             let p = cal.dateComponents([.year, .month, .day], from: fin)
             return [p.year ?? 0, p.month ?? 0, p.day ?? 0]
         }
@@ -105,7 +109,7 @@ final class ModeloAppTests: XCTestCase {
 
     @MainActor
     func testNumeracionNoReutilizaYCambiaConElAno() throws {
-        let nucleo = NucleoProvisional(enMemoria: true)
+        let nucleo = NucleoReal(enMemoria: true)
         let a = try nucleo.crearBorrador(derecho: .acceso, regimen: .rgpdUE, hoy: try XCTUnwrap(Entorno.fecha("2026-05-01")))
         try nucleo.eliminar(id: a.id)
         let b = try nucleo.crearBorrador(derecho: .acceso, regimen: .rgpdUE, hoy: try XCTUnwrap(Entorno.fecha("2026-05-02")))
@@ -130,6 +134,21 @@ final class ModeloAppTests: XCTestCase {
         XCTAssertTrue(app.avisosPlanificados().isEmpty)
     }
 
+    /// Reiterar funciona aunque el usuario no guarde «Mis datos»: firma quien firmó la original.
+    @MainActor
+    func testReiterarSinPerfilGuardado() throws {
+        let (app, _) = modelo()
+        let m = nueva(en: app, derecho: .supresion)
+        m.redactar(con: app)
+        let s = try XCTUnwrap(m.marcarEnviada(en: app, fecha: app.hoy))
+        XCTAssertNil(app.nucleo.perfil())
+        let hoy = try XCTUnwrap(Entorno.fecha("2026-03-01"))
+        let carta = try app.nucleo.redactarReiteracion(de: s, remitente: FichaPerfil(), hoy: hoy)
+        XCTAssertTrue(carta.cuerpo.contains("Ana Ejemplo") && carta.cuerpo.contains("artículo 17"))
+        XCTAssertTrue(carta.asunto.contains(s.numeroRegistro))
+        XCTAssertTrue(app.cambiar { try $0.anotarEvento(id: s.id, tipo: .reiteracionEnviada, fecha: hoy, nota: "") })
+    }
+
     @MainActor
     func testPermisoDenegadoNoActivaElRecordatorio() async throws {
         let (app, avisos) = modelo(permiso: .denegado)
@@ -144,7 +163,7 @@ final class ModeloAppTests: XCTestCase {
 
     @MainActor
     func testCartasEnLosDosIdiomasYRegimenes() throws {
-        let nucleo = NucleoProvisional(enMemoria: true)
+        let nucleo = NucleoReal(enMemoria: true)
         for derecho in Derecho.allCases {
             for regimen in Regimen.allCases {
                 for idioma in ["es", "en"] {
@@ -174,7 +193,7 @@ final class ModeloAppTests: XCTestCase {
         entorno.pruebasUI = true
         entorno.saltarBienvenida = true
         entorno.fechaFija = Entorno.fecha("2026-03-15")
-        let nucleo = NucleoProvisional(enMemoria: true)
+        let nucleo = NucleoReal(enMemoria: true)
         let app = ModeloApp(entorno: entorno, nucleo: nucleo, avisos: AvisosSimulados(), preferencias: nil)
         let hoy = app.hoy
         func crear(_ nombre: String, hace dias: Int?) throws {

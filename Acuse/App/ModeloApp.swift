@@ -48,19 +48,20 @@ final class ModeloApp {
         }
         avisosConNombre = preferencias?.bool(forKey: Clave.conNombre) ?? false
         solicitudes = nucleo.solicitudes()
+        if !nucleo.almacenDisponible { error = L("error.almacen") }
     }
 
     /// Modelo para la app real o para las pruebas de interfaz, según los argumentos.
-    static func deArranque() -> ModeloApp {
-        let entorno = Entorno.actual()
+    /// El núcleo es siempre `NucleoReal`; en pruebas solo cambia que el registro va en memoria.
+    static func deArranque(entorno: Entorno = .actual()) -> ModeloApp {
         if entorno.pruebasUI {
-            let nucleo = NucleoProvisional(enMemoria: true, empresasDePrueba: true)
+            let nucleo = NucleoReal(enMemoria: true)
             let modelo = ModeloApp(entorno: entorno, nucleo: nucleo, avisos: AvisosSimulados(), preferencias: nil)
             if entorno.sembrar { modelo.sembrar() }
             return modelo
         }
         return ModeloApp(
-            entorno: entorno, nucleo: NucleoProvisional(enMemoria: false),
+            entorno: entorno, nucleo: NucleoReal(enMemoria: false),
             avisos: AvisosDelSistema(), preferencias: .standard
         )
     }

@@ -63,7 +63,11 @@ public enum MaquinaEstados {
             "pidenIdentificacion", "pidenAclaracion", "prorrogaComunicada", "respuesta",
             "reiteracionEnviada", "reclamacionAnotada", "cerrar", "nota",
         ],
-        .esperandoUsuario: ["usuarioContesta", "cerrar", "nota"],
+        // La empresa puede contestar, volver a preguntar o anunciar una prórroga mientras espera.
+        .esperandoUsuario: [
+            "usuarioContesta", "pidenIdentificacion", "pidenAclaracion", "prorrogaComunicada", "respuesta",
+            "cerrar", "nota",
+        ],
         .respondida: ["reclamacionAnotada", "cerrar", "nota"],
         .cerrada: ["reabrir", "nota"],
     ]
@@ -133,6 +137,7 @@ public enum MaquinaEstados {
         case .cerrar(let fecha):
             try comprobar(fecha, noAnteriorAlEnvioDe: s)
             s.estado = .cerrada
+            s.recordatorioActivo = false
             if s.resultado == nil { s.resultado = .sinRespuesta }
             tipo = .cerrada
 

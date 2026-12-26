@@ -113,6 +113,22 @@ final class RegistroTests: XCTestCase {
         XCTAssertEqual(try MaquinaEstados.aplicar(.cerrar(fecha: envio), a: espera).estado, .cerrada)
     }
 
+    func testCerrarApagaElRecordatorio() throws {
+        var s = try enviada()
+        s.recordatorioActivo = true
+        XCTAssertFalse(try MaquinaEstados.aplicar(.cerrar(fecha: envio), a: s).recordatorioActivo)
+    }
+
+    func testProrrogaMientrasSeEsperaAlUsuario() throws {
+        var s = try enviada()
+        s = try MaquinaEstados.aplicar(.pidenAclaracion(fecha: envio), a: s)
+        s = try MaquinaEstados.aplicar(.prorrogaComunicada(fecha: envio), a: s)
+        XCTAssertEqual(s.estado, .esperandoUsuario)
+        XCTAssertTrue(s.prorrogada)
+        s = try MaquinaEstados.aplicar(.respuesta(fecha: envio, resultado: .satisfactoria), a: s)
+        XCTAssertEqual(s.estado, .respondida)
+    }
+
     func testReiteracionYNota() throws {
         var s = try enviada()
         XCTAssertFalse(MaquinaEstados.puedeReiterar(s, hoy: Apoyo.fecha(2026, 2, 16), calculadora: calc))
@@ -136,7 +152,7 @@ final class RegistroTests: XCTestCase {
         let validas: [Estado: Set<String>] = [
             .borrador: ["marcarEnviada", "nota"],
             .enviada: ["pidenIdentificacion", "pidenAclaracion", "prorrogaComunicada", "respuesta", "reiteracionEnviada", "reclamacionAnotada", "cerrar", "nota"],
-            .esperandoUsuario: ["usuarioContesta", "cerrar", "nota"],
+            .esperandoUsuario: ["usuarioContesta", "pidenIdentificacion", "pidenAclaracion", "prorrogaComunicada", "respuesta", "cerrar", "nota"],
             .respondida: ["reclamacionAnotada", "cerrar", "nota"],
             .cerrada: ["reabrir", "nota"],
         ]

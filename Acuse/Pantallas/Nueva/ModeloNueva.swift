@@ -64,7 +64,15 @@ final class ModeloNueva {
             derecho = borrador.derecho
             self.regimen = borrador.regimen
             self.idioma = borrador.idiomaCarta
-            if !borrador.destinatarioNombre.isEmpty {
+            if let firma = borrador.remitente { remitente = firma }
+            if let slug = borrador.destinatarioSlug {
+                // Elegida del directorio: se conserva con su formulario.
+                empresa = FichaEmpresa(
+                    slug: slug, nombre: borrador.destinatarioNombre, correo: borrador.destinatarioCorreo,
+                    direccion: borrador.destinatarioDireccion, formulario: borrador.destinatarioFormulario,
+                    canalSugerido: borrador.canal
+                )
+            } else if !borrador.destinatarioNombre.isEmpty {
                 manual = true
                 manualNombre = borrador.destinatarioNombre
                 manualCorreo = borrador.destinatarioCorreo ?? ""
@@ -209,6 +217,7 @@ final class ModeloNueva {
         s.asunto = asunto
         s.cuerpo = cuerpo
         s.cuerpoEditado = editada
+        s.remitente = remitente.vacio ? nil : remitente
         let guardada = s
         guard app.cambiar({ try $0.guardar(guardada) }) else {
             error = L("error.guardar")

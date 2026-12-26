@@ -208,8 +208,10 @@ public struct Plantillas: Sendable {
         )
     }
 
-    /// Carta de reiteración de una solicitud ya enviada, en su mismo régimen e idioma.
+    /// Carta de reiteración de una solicitud ya enviada, en su mismo régimen e idioma. Firma quien
+    /// firmó la original; `perfil` solo se usa si la solicitud no lo guarda.
     public func reiteracion(de solicitud: Solicitud, perfil: Perfil, fecha: Date, calendario: Calendar) throws -> Carta {
+        let perfil = solicitud.remitente ?? perfil
         var contexto = ContextoCarta(
             fecha: fecha,
             nombre: perfil.nombre,

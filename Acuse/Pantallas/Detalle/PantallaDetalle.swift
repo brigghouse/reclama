@@ -70,7 +70,7 @@ struct PantallaDetalle: View {
             .padding(.top, 48)
         }
         .sheet(isPresented: $hojaRespuesta) {
-            HojaRespuesta(hoy: app.hoy, desde: s.fechaEnvio) { tipo, fecha, nota in
+            HojaRespuesta(hoy: app.hoy, desde: s.fechaEnvio, prorrogada: s.prorrogada) { tipo, fecha, nota in
                 app.cambiar { try $0.anotarRespuesta(id: s.id, tipo: tipo, fecha: fecha, nota: nota) }
                 hojaRespuesta = false
             }
@@ -79,7 +79,7 @@ struct PantallaDetalle: View {
         .sheet(isPresented: $hojaContestado) {
             HojaFecha(
                 titulo: L("contestado.titulo"), texto: L("contestado.texto"), boton: L("contestado.anotar"),
-                idBoton: "contestado.anotar", hoy: app.hoy
+                idBoton: "contestado.anotar", hoy: app.hoy, desde: s.fechaEnvio
             ) { fecha in
                 app.cambiar { try $0.anotarContestacionDelUsuario(id: s.id, fecha: fecha) }
                 hojaContestado = false
@@ -366,7 +366,7 @@ struct PantallaDetalle: View {
                     copiada = true
                 }
                 BotonSecundario(L("nueva.pdf"), simbolo: "arrow.down.doc", id: "detalle.pdf") {
-                    let firma = app.nucleo.perfil()?.nombre ?? ""
+                    let firma = s.remitente?.nombre ?? app.nucleo.perfil()?.nombre ?? ""
                     if let url = PDFCarta.fichero(numero: s.numeroRegistro, asunto: s.asunto, cuerpo: s.cuerpo,
                                                   pieFirma: firma) {
                         pdf = FicheroCompartido(url: url)
