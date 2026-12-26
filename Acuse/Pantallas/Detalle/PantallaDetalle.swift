@@ -99,7 +99,7 @@ struct PantallaDetalle: View {
                 LectorGuia(guia: guia)
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
-                            BotonTexto(L("comun.cerrar"), id: "guia.cerrar") { self.guia = nil }
+                            BotonTexto(L("comun.cerrar"), id: "guia.cerrar", enBarra: true) { self.guia = nil }
                         }
                     }
             }

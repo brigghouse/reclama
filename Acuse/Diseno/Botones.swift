@@ -56,15 +56,18 @@ struct EstiloBotonSecundario: ButtonStyle {
 /// Botón de texto: `AzulCalco` con subrayado. Variante destructiva en `Bermellon`.
 struct EstiloBotonTexto: ButtonStyle {
     var destructivo = false
+    /// En la barra, el sistema ya dibuja la cápsula: sin subrayado y con aire a los lados.
+    var enBarra = false
 
     func makeBody(configuration: Configuration) -> some View {
         let color: Color = destructivo ? .bermellon : .azulCalco
         configuration.label
             .texto(.boton, color)
-            .padding(.bottom, 3)
+            .padding(.bottom, enBarra ? 0 : 3)
             .overlay(alignment: .bottom) {
-                Rectangle().fill(color).frame(height: 1)
+                if !enBarra { Rectangle().fill(color).frame(height: 1) }
             }
+            .padding(.horizontal, enBarra ? 8 : 0)
             .frame(minHeight: Medida.tactil)
             .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.6 : 1)
@@ -124,18 +127,20 @@ struct BotonTexto: View {
     let titulo: String
     var id: String = ""
     var destructivo = false
+    var enBarra = false
     let accion: () -> Void
 
-    init(_ titulo: String, id: String = "", destructivo: Bool = false, accion: @escaping () -> Void) {
+    init(_ titulo: String, id: String = "", destructivo: Bool = false, enBarra: Bool = false, accion: @escaping () -> Void) {
         self.titulo = titulo
         self.id = id
         self.destructivo = destructivo
+        self.enBarra = enBarra
         self.accion = accion
     }
 
     var body: some View {
         Button(action: accion) { Text(titulo) }
-            .buttonStyle(EstiloBotonTexto(destructivo: destructivo))
+            .buttonStyle(EstiloBotonTexto(destructivo: destructivo, enBarra: enBarra))
             .accessibilityIdentifier(id)
     }
 }

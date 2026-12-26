@@ -26,7 +26,7 @@ struct FlujoNueva: View {
                             }
                             .toolbar {
                                 ToolbarItem(placement: .topBarTrailing) {
-                                    BotonTexto(L("comun.cancelar"), id: "nueva.cancelar") { cancelar() }
+                                    BotonTexto(L("comun.cancelar"), id: "nueva.cancelar", enBarra: true) { cancelar() }
                                 }
                             }
                         }
@@ -36,7 +36,7 @@ struct FlujoNueva: View {
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    BotonTexto(L("comun.cancelar"), id: "nueva.cancelar") { cancelar() }
+                    BotonTexto(L("comun.cancelar"), id: "nueva.cancelar", enBarra: true) { cancelar() }
                 }
             }
         }
@@ -241,7 +241,11 @@ struct PasoDestinatario: View {
             ForEach(modelo.resultados) { empresa in
                 FilaOpcion(
                     elegida: !modelo.manual && modelo.empresa?.slug == empresa.slug, altoMinimo: 64,
-                    id: "nueva.empresa.\(empresa.slug)", accion: { modelo.elegir(empresa) }
+                    id: "nueva.empresa.\(empresa.slug)", accion: {
+                        modelo.elegir(empresa)
+                        // Sin esto el teclado se queda abierto y tapa «Continuar».
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                    }
                 ) {
                     disposicionDeFila {
                         VStack(alignment: .leading, spacing: 2) {

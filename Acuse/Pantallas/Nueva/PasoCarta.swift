@@ -15,6 +15,7 @@ struct PasoCarta: View {
     @State private var componiendo = false
     @State private var sinMail = false
     @State private var preguntar = false
+    @State private var correoEnviado = false
     @State private var fechaEnvio = Date()
     @State private var pdf: FicheroCompartido?
     @State private var copiada = false
@@ -124,10 +125,14 @@ struct PasoCarta: View {
             UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
             modelo.redactar(con: app)
         }
-        .sheet(isPresented: $componiendo, onDismiss: { preguntar = true }) {
+        .sheet(isPresented: $componiendo, onDismiss: { preguntar = correoEnviado }) {
             CompositorCorreo(
                 para: modelo.destinatarioCorreo, asunto: modelo.asunto, cuerpo: modelo.cuerpo,
-                alTerminar: { _ in componiendo = false }
+                alTerminar: { enviado in
+                    // Si se cancela el correo no tiene sentido preguntar si se ha enviado.
+                    correoEnviado = enviado
+                    componiendo = false
+                }
             )
             .ignoresSafeArea()
         }
