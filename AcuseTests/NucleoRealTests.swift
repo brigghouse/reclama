@@ -24,6 +24,7 @@ final class NucleoRealTests: XCTestCase {
         let spotify = await nucleo.buscarEmpresas("spotify", pais: .es, soloMiPais: true)
         XCTAssertEqual(spotify.first?.nombre, "Spotify AB")
         XCTAssertEqual(spotify.first?.correo, "privacy@spotify.com")
+        XCTAssertEqual(spotify.first?.camposRequeridos, [L("datos.nombre"), L("datos.correo")])
         // Del suplemento propio, por su marca y sin tilde.
         let propia = await nucleo.buscarEmpresas("linea directa", pais: .es, soloMiPais: true)
         XCTAssertEqual(propia.first?.slug, "linea-directa")

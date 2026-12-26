@@ -5,7 +5,9 @@ import Foundation
 public struct Buscador: Sendable {
     private struct Entrada: Sendable {
         let nombre: String
-        let marcas: [String]
+        /// Nombre y marcas normalizados en UTF-8: comparar octetos es mucho más rápido que `String`.
+        let nombreUTF8: [UInt8]
+        let marcasUTF8: [[UInt8]]
         /// 0 = probada, 1 = verificada, 2 = extraída sin revisar.
         let rangoCalidad: Int
         let propia: Bool
@@ -18,9 +20,11 @@ public struct Buscador: Sendable {
     public init(empresas: [Empresa]) {
         self.empresas = empresas
         self.indice = empresas.map { empresa in
-            Entrada(
-                nombre: Self.normalizar(empresa.nombre),
-                marcas: empresa.marcas.map(Self.normalizar),
+            let nombre = Self.normalizar(empresa.nombre)
+            return Entrada(
+                nombre: nombre,
+                nombreUTF8: Array(nombre.utf8),
+                marcasUTF8: empresa.marcas.map { Array(Self.normalizar($0).utf8) },
                 rangoCalidad: empresa.calidad == .probada ? 0 : (empresa.calidad == .verificada ? 1 : 2),
                 propia: empresa.origen == .propio
             )
@@ -55,13 +59,14 @@ public struct Buscador: Sendable {
         let q = Self.normalizar(consulta)
         guard !q.isEmpty else { return sugeridas(pais: pais, limite: min(limite, 12)) }
         let codigo = pais?.codigoPais
+        let octetos = Array(q.utf8)
 
         // (rango de coincidencia, rango de país, calidad, índice)
         var candidatos: [(Int, Int, Int, Int)] = []
         for (i, entrada) in indice.enumerated() {
             let empresa = empresas[i]
             if soloMiPais && !empresa.aplica(a: codigo) { continue }
-            guard let coincidencia = Self.rango(de: q, en: entrada) else { continue }
+            guard let coincidencia = Self.rango(de: octetos, en: entrada) else { continue }
             let delPais = codigo != nil && empresa.paises.contains(codigo!)
             let rangoPais = delPais ? 0 : (empresa.paises.contains("all") ? 1 : 2)
             candidatos.append((coincidencia, rangoPais, entrada.rangoCalidad, i))
@@ -80,21 +85,46 @@ public struct Buscador: Sendable {
 
     /// 0 nombre empieza por la consulta; 1 una marca empieza; 2 una palabra del nombre o de una
     /// marca empieza; 3 la contiene. `nil` si no coincide.
-    private static func rango(de q: String, en entrada: Entrada) -> Int? {
-        if entrada.nombre.hasPrefix(q) { return 0 }
-        var mejor: Int?
-        for marca in entrada.marcas {
-            if marca.hasPrefix(q) { return 1 }
-            if mejor != 2, empiezaPalabra(q, en: marca) { mejor = 2 } else if mejor == nil, marca.contains(q) { mejor = 3 }
+    private static func rango(de q: [UInt8], en entrada: Entrada) -> Int? {
+        let nombre = posicion(de: q, en: entrada.nombreUTF8)
+        if nombre == .principio { return 0 }
+        var mejor = nombre
+        for marca in entrada.marcasUTF8 {
+            guard let p = posicion(de: q, en: marca) else { continue }
+            if p == .principio { return 1 }
+            if mejor != .palabra { mejor = p }
         }
-        if empiezaPalabra(q, en: entrada.nombre) { return 2 }
-        if mejor == 2 { return 2 }
-        if entrada.nombre.contains(q) { return 3 }
-        return mejor
+        return mejor.map { $0 == .palabra ? 2 : 3 }
     }
 
-    private static func empiezaPalabra(_ q: String, en texto: String) -> Bool {
-        texto.contains(" " + q) || texto.contains("-" + q) || texto.contains("(" + q) || texto.contains("/" + q)
+    private enum Posicion { case principio, palabra, dentro }
+
+    /// La mejor posición en que aparece `q`: principio del texto, de una palabra o dentro.
+    private static func posicion(de q: [UInt8], en texto: [UInt8]) -> Posicion? {
+        texto.withUnsafeBufferPointer { t in
+            q.withUnsafeBufferPointer { q in
+                let n = q.count, limite = t.count - n
+                guard n > 0, limite >= 0 else { return nil }
+                let primero = q[0]
+                var dentro = false
+                var i = 0
+                while i <= limite {
+                    if t[i] == primero {
+                        var j = 1
+                        while j < n, t[i + j] == q[j] { j += 1 }
+                        if j == n {
+                            if i == 0 { return .principio }
+                            switch t[i - 1] {
+                            case 0x20, 0x2D, 0x28, 0x2F: return .palabra // espacio - ( /
+                            default: dentro = true
+                            }
+                        }
+                    }
+                    i += 1
+                }
+                return dentro ? .dentro : nil
+            }
+        }
     }
 
     // MARK: Sugeridas

@@ -248,12 +248,23 @@ extension NucleoReal {
         Perfil(nombre: p.nombre, correo: p.correo, direccion: p.direccion, otrosDatos: p.otrosDatos)
     }
 
+    /// La base describe los campos en inglés o alemán: los habituales se dicen en el idioma de la app.
+    static func nombre(_ campo: CampoRequerido) -> String {
+        switch campo.tipo {
+        case .name: L("datos.nombre")
+        case .email: L("datos.correo")
+        case .address: L("datos.direccion")
+        case .birthdate: L("datos.nacimiento")
+        case .input, .textarea: campo.desc
+        }
+    }
+
     static func ficha(_ e: Empresa) -> FichaEmpresa {
         FichaEmpresa(
             slug: e.slug, nombre: e.nombre, marcas: e.marcas, correo: e.correo,
             direccion: e.direccion.isEmpty ? nil : e.direccion, formulario: e.formulario,
             canalSugerido: Canal(rawValue: e.canalPorDefecto.rawValue) ?? .otro, necesitaID: e.necesitaID,
-            camposRequeridos: e.camposRequeridos.filter { !$0.opcional && !$0.desc.isEmpty }.map(\.desc)
+            camposRequeridos: e.camposRequeridos.filter { !$0.opcional && !$0.desc.isEmpty }.map(nombre)
         )
     }
 
