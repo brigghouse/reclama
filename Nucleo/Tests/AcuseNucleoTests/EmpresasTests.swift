@@ -14,7 +14,7 @@ final class EmpresasTests: XCTestCase {
 
     func testDecodificaTodoYCoincideConMeta() throws {
         let meta = try XCTUnwrap(repo.meta)
-        XCTAssertEqual(meta.total, 3075)
+        XCTAssertEqual(meta.total, 3074)
         XCTAssertEqual(deOrigen.count, meta.total)
         XCTAssertEqual(meta.commit, "1b73fe464cc294b499f279d00f303cf3f8634f76")
         XCTAssertEqual(meta.fechaCommit, "2026-12-22")
@@ -112,7 +112,7 @@ final class EmpresasTests: XCTestCase {
         let inicio = Date()
         let r = try await RepositorioEmpresas.cargar(directorio: Apoyo.recursos)
         let segundos = Date().timeIntervalSince(inicio)
-        XCTAssertGreaterThanOrEqual(r.empresas.count, 3075)
+        XCTAssertGreaterThanOrEqual(r.empresas.count, 3074)
         // El plan pide menos de 500 ms en el simulador; aquí se deja margen para una compilación de depuración.
         XCTAssertLessThan(segundos, 3.0)
         do {

@@ -205,6 +205,58 @@ final class VistasUITests: XCTestCase {
         captura("de vuelta")
     }
 
+    // MARK: Capturas de la ficha (solo con `capturas.yml`)
+
+    /// Cinco pantallas con empresas inventadas: en la ficha no sale ninguna marca real.
+    @MainActor
+    private func tienda(_ codigo: String, region: String, extra: [String], empresa: String, correo: String, nombre: String,
+                        pestanaGuias: String, guia: String) throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["CAPTURAS_TIENDA"] == "1", "Solo para la ficha")
+        let app = arrancar(["-sembrar"] + extra, idioma: codigo, region: region)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 60))
+        sleep(1)
+        captura("tienda-\(codigo)-1-registro")
+        pulsar(app, "registro.fila.2026/0001")
+        XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
+        sleep(1)
+        captura("tienda-\(codigo)-4-plazo")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.tabBars.buttons[pestanaGuias].tap()
+        let ficha = app.staticTexts[guia].firstMatch
+        XCTAssertTrue(ficha.waitForExistence(timeout: 15))
+        ficha.tap()
+        XCTAssertTrue(el(app, "pantalla.guia").waitForExistence(timeout: 15))
+        sleep(1)
+        captura("tienda-\(codigo)-5-guia")
+        app.tabBars.buttons.firstMatch.tap()
+        pulsar(app, "registro.nueva")
+        pulsar(app, "nueva.derecho.acceso")
+        sleep(1)
+        captura("tienda-\(codigo)-2-derecho")
+        pulsar(app, "nueva.continuar")
+        pulsar(app, "nueva.destinatarioManual")
+        escribir(app, "nueva.manual.nombre", empresa)
+        escribir(app, "nueva.manual.correo", correo)
+        pulsar(app, "nueva.continuar")
+        escribir(app, "nueva.datos.nombre", nombre)
+        pulsar(app, "nueva.continuar")
+        XCTAssertTrue(el(app, "nueva.carta").waitForExistence(timeout: 15))
+        sleep(1)
+        captura("tienda-\(codigo)-3-carta")
+    }
+
+    @MainActor
+    func testTiendaEspanol() throws {
+        try tienda("es", region: "es_ES", extra: [], empresa: "Ejemplo Telecom, S.A.", correo: "privacidad@example.com",
+                   nombre: "Ana Ejemplo", pestanaGuias: "Guías", guia: "Qué derecho te conviene")
+    }
+
+    @MainActor
+    func testTiendaIngles() throws {
+        try tienda("en", region: "en_GB", extra: ["-paisReinoUnido"], empresa: "Example Telecom Ltd", correo: "privacy@example.com",
+                   nombre: "Ann Example", pestanaGuias: "Guides", guia: "Which right suits you")
+    }
+
     /// T16: auditoría de accesibilidad de Apple en las pantallas principales.
     @MainActor
     func testAuditoriaDeAccesibilidad() throws {

@@ -46,7 +46,7 @@ Other details: {{otros_datos}}
 
 If you need any further information to confirm my identity, please let me know as soon as possible.
 
-Under Article 12(3) GDPR, you must respond without undue delay and in any event within one month of receipt of this request. Under Article 12(5) GDPR, your response must be free of charge.
+Under Article 12(3) GDPR, you must respond without undue delay and in any event within one month of receipt of this request, unless you tell me within that month that you need an extension, and why. Under Article 12(5) GDPR, your response must be free of charge.
 
 Yours faithfully,
 

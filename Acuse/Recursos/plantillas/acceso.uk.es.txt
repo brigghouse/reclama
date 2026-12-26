@@ -46,7 +46,7 @@ Otros datos: {{otros_datos}}
 
 Si necesitan algún dato más para confirmar mi identidad, les ruego que me lo indiquen cuanto antes.
 
-Les recuerdo que el UK GDPR les obliga a responder sin dilación indebida y, en cualquier caso, en el plazo de un mes, y que la respuesta es gratuita.
+Les recuerdo que, conforme a los artículos 12 y 12A del UK GDPR, deben responder sin dilación indebida y, en cualquier caso, en el plazo de un mes, salvo que dentro de ese mes me comuniquen una prórroga y sus motivos. La respuesta es gratuita.
 
 Atentamente,
 

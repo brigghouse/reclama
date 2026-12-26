@@ -34,7 +34,7 @@ Reasons: {{motivo}}
 [[fin]]
 [[si oposicion_general]]
 
-Please stop processing my data unless you can demonstrate compelling legitimate grounds that override my interests, rights and freedoms, and confirm your decision to me in writing.
+Please stop processing my data unless you can demonstrate compelling legitimate grounds that override my interests, rights and freedoms or that you need the data to establish, exercise or defend legal claims, and confirm your decision to me in writing.
 [[fin]]
 
 You can use the following details to find me in your systems:
@@ -52,7 +52,7 @@ Other details: {{otros_datos}}
 
 If you need any further information to confirm my identity, please let me know as soon as possible.
 
-Under Article 12(3) GDPR, you must respond without undue delay and in any event within one month of receipt of this request. Under Article 12(5) GDPR, your response must be free of charge.
+Under Article 12(3) GDPR, you must respond without undue delay and in any event within one month of receipt of this request, unless you tell me within that month that you need an extension, and why. Under Article 12(5) GDPR, your response must be free of charge.
 
 Yours faithfully,
 

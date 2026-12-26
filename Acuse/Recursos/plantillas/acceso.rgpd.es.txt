@@ -46,7 +46,7 @@ Otros datos: {{otros_datos}}
 
 Si necesitan algún dato más para confirmar mi identidad, les ruego que me lo indiquen cuanto antes.
 
-Les recuerdo que, conforme al artículo 12.3 del RGPD, deben responder sin dilación indebida y, en cualquier caso, en el plazo de un mes a partir de la recepción de esta solicitud. Conforme al artículo 12.5 del RGPD, la respuesta es gratuita.
+Les recuerdo que, conforme al artículo 12.3 del RGPD, deben responder en el plazo de un mes a partir de la recepción de esta solicitud, salvo que dentro de ese mes me comuniquen una prórroga y sus motivos. Conforme al artículo 12.5 del RGPD, la respuesta es gratuita.
 
 Atentamente,
 

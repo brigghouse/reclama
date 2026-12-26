@@ -17,7 +17,7 @@ Dear Data Protection Officer,
 On {{fecha_solicitud}} I sent you a request to exercise my {{derecho_citado}}. My reference for that request is {{numero_registro}}.
 
 [[si sin_prorroga]]
-The one-month time limit set by the UK GDPR has passed and I have not received a response that deals with my request.
+The one-month time limit set by Articles 12 and 12A UK GDPR has passed and I have not received a response that deals with my request.
 [[fin]]
 [[si prorrogada]]
 The time limit for your response under the UK GDPR, including the extension you told me about, has passed and I have not received a response that deals with my request.
@@ -25,7 +25,7 @@ The time limit for your response under the UK GDPR, including the extension you 
 
 Please deal with it within 14 days of the date of this letter.
 
-I would remind you that Article 77 UK GDPR gives me the right to lodge a complaint with the Information Commissioner's Office (ICO) if my request is not dealt with.
+Please also treat this letter as a complaint to you under section 164A of the Data Protection Act 2018, which requires you to acknowledge it within 30 days of receiving it. I may also complain to the Information Commission (formerly the ICO) under section 165 of that Act.
 
 You can use the following details to find me in your systems:
 

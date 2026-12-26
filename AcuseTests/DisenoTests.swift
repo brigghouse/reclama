@@ -45,18 +45,18 @@ final class DisenoTests: XCTestCase {
     func testGuiasDelPaquete() {
         for idioma in ["es", "en"] {
             let todas = Guias.todas(idioma: idioma)
-            XCTAssertEqual(todas.map(\.id), ["G1", "G2", "G3", "G4"])
-            for guia in todas where guia.verificada {
+            XCTAssertEqual(todas.map(\.id), ["G1", "G2", "G3", "G4", "G5", "G6"])
+            for guia in todas {
                 XCTAssertFalse(guia.fuentes.isEmpty, "\(guia.id) no tiene fuentes")
                 XCTAssertGreaterThan(guia.cuerpo.count, 200)
                 XCTAssertFalse(guia.titulo.isEmpty)
             }
-            // G3 (ICO) sigue sin verificar: no se enseña su procedimiento.
-            XCTAssertEqual(todas.first { $0.id == "G3" }?.verificada, false)
+            // Verificadas contra la ley (LEGAL.md).
+            XCTAssertTrue(todas.allSatisfy(\.verificada))
+            // El artículo 77 del UK GDPR está derogado desde el 19/06/2026.
+            XCTAssertEqual(todas.first { $0.id == "G3" }?.cuerpo.contains("77"), false)
         }
-        XCTAssertFalse(Guias.visibles().contains { $0.id == "G3" })
-        XCTAssertFalse(Guias.reclamar(regimen: .ukGDPR).verificada)
-        XCTAssertFalse(Guias.reclamar(regimen: .ukGDPR).fuentes.isEmpty)
+        XCTAssertEqual(Guias.reclamar(regimen: .ukGDPR).id, "G3")
         XCTAssertEqual(Guias.reclamar(regimen: .rgpdUE).id, "G2")
     }
 }

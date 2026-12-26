@@ -40,7 +40,7 @@ enum Guias {
         todas().filter(\.verificada)
     }
 
-    /// Guía de reclamación ante la autoridad según el régimen: G2 (AEPD) o G3 (ICO). Si la guía
+    /// Guía de reclamación ante la autoridad según el régimen: G2 (AEPD) o G3 (Reino Unido). Si la guía
     /// no está verificada todavía, se enseña solo el enlace oficial, sin explicar el
     /// procedimiento.
     static func reclamar(regimen: Regimen) -> FichaGuia {

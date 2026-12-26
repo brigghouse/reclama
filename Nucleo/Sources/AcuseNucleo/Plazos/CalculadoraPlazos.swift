@@ -20,7 +20,7 @@ public struct Plazo: Equatable, Sendable {
     public let estado: EstadoDePlazo
 }
 
-/// Cálculo del vencimiento (PLAN 6.1). Regla del ICO: mismo día del mes siguiente; si no
+/// Cálculo del vencimiento (PLAN 6.1). Regla del Reglamento 1182/71, art. 3: mismo día del mes siguiente; si no
 /// existe, el último día de ese mes; si cae en sábado o domingo, el lunes. No cuenta festivos:
 /// la fecha es orientativa y la interfaz debe decirlo.
 public struct CalculadoraPlazos: Sendable {

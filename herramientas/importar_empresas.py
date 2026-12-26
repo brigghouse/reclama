@@ -22,6 +22,17 @@ from pathlib import Path
 
 COMMIT_FIJADO = "1b73fe464cc294b499f279d00f303cf3f8634f76"
 
+# Correos que son de una persona (nombre o apellidos), no un buzón de privacidad: no se
+# reparten dentro de una app. La ficha se queda con su dirección postal. Repasados el 26/12/2026.
+CORREOS_PERSONALES = {
+    "acnw3", "antec-servicepool", "bv-bestseller-verlag", "cyberhealth-gmbh", "dlrg-de",
+    "drkrug-nuernberg", "elitenetzwerk-bayern", "erzbistum-bamberg", "fax",
+    "kirchenkreis-altholstein", "many-electronics-gmbh", "schnelltestberlin",
+    "werde-lebensretter-ug", "wws-security",
+}
+# Fichas que se quitan enteras: su único contacto es una persona y un domicilio que parece particular.
+FICHAS_FUERA = {"inthestyle"}
+
 CLAVES = {
     "slug": "s",
     "nombre": "n",
@@ -112,7 +123,14 @@ def main():
         if ficha.get("nsfw") is True:
             descartadas_nsfw += 1
             continue
+        if ficha["slug"] in FICHAS_FUERA:
+            continue
         empresa = convertir(ficha)
+        if empresa["s"] in CORREOS_PERSONALES:
+            empresa.pop("e")
+            empresa.pop("t", None)
+            # «℅ Nombre Apellido» también es una persona.
+            empresa["a"] = "\n".join(l for l in empresa["a"].splitlines() if not l.startswith("℅"))
         if not (empresa.get("e") or empresa.get("f") or empresa["a"]):
             sin_contacto += 1
             continue

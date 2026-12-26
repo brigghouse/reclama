@@ -26,7 +26,7 @@ Me opongo a que mis datos personales se traten con fines de mercadotecnia direct
 Les solicito que dejen de tratar mis datos con esos fines y de enviarme comunicaciones comerciales, y que me confirmen por escrito que lo han hecho.
 [[fin]]
 [[si oposicion_general]]
-Me opongo, por motivos relacionados con mi situación particular, al tratamiento de mis datos personales que ustedes basan en su interés legítimo o en una misión de interés público, incluida la elaboración de perfiles (artículo 21, apartado 1, del UK GDPR).
+Me opongo, por motivos relacionados con mi situación particular, al tratamiento de mis datos personales que ustedes basan en un interés legítimo, en un interés legítimo reconocido o en una misión de interés público, incluida la elaboración de perfiles (artículo 21, apartado 1, del UK GDPR).
 [[fin]]
 [[si tiene_motivo]]
 
@@ -34,7 +34,7 @@ Motivos: {{motivo}}
 [[fin]]
 [[si oposicion_general]]
 
-Les solicito que dejen de tratar mis datos, salvo que acrediten motivos legítimos imperiosos que prevalezcan sobre mis intereses, derechos y libertades, y que me confirmen por escrito su decisión.
+Les solicito que dejen de tratar mis datos, salvo que acrediten motivos legítimos imperiosos que prevalezcan sobre mis intereses, derechos y libertades o que los necesitan para formular, ejercer o defender reclamaciones, y que me confirmen por escrito su decisión.
 [[fin]]
 
 Para localizarme en sus sistemas pueden utilizar estos datos:
@@ -52,7 +52,7 @@ Otros datos: {{otros_datos}}
 
 Si necesitan algún dato más para confirmar mi identidad, les ruego que me lo indiquen cuanto antes.
 
-Les recuerdo que el UK GDPR les obliga a responder sin dilación indebida y, en cualquier caso, en el plazo de un mes, y que la respuesta es gratuita.
+Les recuerdo que, conforme a los artículos 12 y 12A del UK GDPR, deben responder sin dilación indebida y, en cualquier caso, en el plazo de un mes, salvo que dentro de ese mes me comuniquen una prórroga y sus motivos. La respuesta es gratuita.
 
 Atentamente,
 

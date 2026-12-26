@@ -14,7 +14,7 @@ El repositorio se llama `reclama` (nombre provisional del proyecto); la app se l
 
 En desarrollo. La app crea solicitudes (acceso, rectificación, supresión y oposición), propone
 el destinatario, redacta la carta en español o inglés, lleva el registro y calcula plazos
-orientativos. Faltan la exportación y la importación desde Ajustes.
+orientativos. El registro se puede exportar e importar.
 
 ## Estructura
 

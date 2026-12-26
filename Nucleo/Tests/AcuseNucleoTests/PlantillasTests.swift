@@ -256,8 +256,14 @@ final class PlantillasTests: XCTestCase {
             XCTAssertTrue(es.cuerpo.contains(trozo), trozo)
         }
         let uk = try plantillas.carta(.reiteracion, regimen: .ukGDPR, idioma: .en, contexto: contextoMinimo(), calendario: cal)
-        for trozo in ["right to erasure (Article 17 UK GDPR)", "14 days", "Article 77 UK GDPR", "Information Commissioner's Office (ICO)", "1 December 2025"] {
+        for trozo in ["right to erasure (Article 17 UK GDPR)", "14 days", "section 164A of the Data Protection Act 2018", "Information Commission (formerly the ICO)", "section 165", "1 December 2025"] {
             XCTAssertTrue(uk.cuerpo.contains(trozo), trozo)
+        }
+        // Derogado desde el 19/06/2026 (Data (Use and Access) Act 2025, s. 103(6)).
+        for idioma in [IdiomaCarta.es, .en] {
+            let carta = try plantillas.carta(.reiteracion, regimen: .ukGDPR, idioma: idioma, contexto: contextoMinimo(), calendario: cal)
+            XCTAssertFalse(carta.cuerpo.contains("77"))
+            XCTAssertTrue(carta.cuerpo.contains("164A"))
         }
         var sinDatos = contextoMinimo()
         sinDatos.derechoOriginal = nil

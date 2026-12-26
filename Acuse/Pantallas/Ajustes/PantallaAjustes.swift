@@ -5,6 +5,13 @@ enum PaginaAjustes: String, Hashable, Sendable {
     case avisoLegal, privacidad, licencias
 }
 
+/// Páginas públicas de la app (`docs/`, GitHub Pages).
+enum EnlacesWeb {
+    private static let raiz = "https://brigghouse.github.io/reclama/"
+    static var privacidad: URL { URL(string: raiz + (Guias.idioma == "en" ? "privacy.html" : "privacidad.html"))! }
+    static var soporte: URL { URL(string: raiz + "soporte.html" + (Guias.idioma == "en" ? "#en" : "#es"))! }
+}
+
 /// P8. Ajustes.
 struct PantallaAjustes: View {
     @Environment(ModeloApp.self) private var app
@@ -162,6 +169,8 @@ struct PantallaAjustes: View {
         enlace(L("ajustes.avisoLegal"), .avisoLegal)
         enlace(L("ajustes.privacidad"), .privacidad)
         enlace(L("ajustes.licencias"), .licencias)
+        enlaceWeb(L("ajustes.politica"), EnlacesWeb.privacidad, id: "ajustes.politica")
+        enlaceWeb(L("ajustes.soporte"), EnlacesWeb.soporte, id: "ajustes.soporte")
         if let meta = app.nucleo.metaDirectorio() {
             fila(L("ajustes.base"), valor: "\(meta.fecha) · \(String(meta.commit.prefix(7)))")
         } else {
@@ -189,6 +198,29 @@ struct PantallaAjustes: View {
             Filete()
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// Se abre en Safari: la app no carga nada de internet por su cuenta.
+    private func enlaceWeb(_ titulo: String, _ url: URL, id: String) -> some View {
+        Button { abrirURL(url) } label: {
+            VStack(spacing: 0) {
+                HStack {
+                    Text(titulo).texto(.cuerpo, .tinta).multilineTextAlignment(.leading)
+                    Spacer(minLength: 12)
+                    Image(systemName: "arrow.up.right")
+                        .foregroundStyle(Color.azulCalco)
+                        .accessibilityHidden(true)
+                }
+                .padding(.vertical, 8)
+                .frame(minHeight: 56)
+                Filete()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(EstiloFilaPulsable())
+        .accessibilityHint(L("guias.fuente.pista"))
+        .accessibilityAddTraits(.isLink)
+        .accessibilityIdentifier(id)
     }
 
     private func enlace(_ titulo: String, _ pagina: PaginaAjustes) -> some View {

@@ -4209,13 +4209,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It reminds the company that the time limit has passed and gives it 14 more days. Check it before sending."
+            "value": "It reminds the company that the time limit has passed and gives it 14 more days. In the UK it also asks them to treat it as a formal complaint. Check it before sending."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recuerda a la empresa que el plazo ha vencido y le da 14 días más. Revísala antes de enviarla."
+            "value": "Recuerda a la empresa que el plazo ha vencido y le da 14 días más. En el Reino Unido pide también que la traten como queja formal. Revísala antes de enviarla."
           }
         }
       }
@@ -5542,6 +5542,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "El código de Acuse se publica con licencia MIT. Copyright (c) 2026 Ian Brighouse. Las obras de abajo tienen su propia licencia."
+          }
+        }
+      }
+    },
+    "ajustes.politica": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy on the web"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad en la web"
+          }
+        }
+      }
+    },
+    "ajustes.soporte": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soporte"
           }
         }
       }

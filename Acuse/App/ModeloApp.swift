@@ -40,7 +40,7 @@ final class ModeloApp {
         self.preferencias = preferencias
         let guardado = preferencias?.string(forKey: Clave.pais).flatMap(Pais.init(rawValue:))
         if entorno.saltarBienvenida {
-            pais = guardado ?? .es
+            pais = guardado ?? (entorno.paisReinoUnido ? .gb : .es)
             bienvenidaVista = true
         } else {
             pais = guardado
@@ -54,12 +54,14 @@ final class ModeloApp {
     /// Modelo para la app real o para las pruebas de interfaz, según los argumentos.
     /// El núcleo es siempre `NucleoReal`; en pruebas solo cambia que el registro va en memoria.
     static func deArranque(entorno: Entorno = .actual()) -> ModeloApp {
+        #if DEBUG
         if entorno.pruebasUI {
             let nucleo = NucleoReal(enMemoria: true)
             let modelo = ModeloApp(entorno: entorno, nucleo: nucleo, avisos: AvisosSimulados(), preferencias: nil)
             if entorno.sembrar { modelo.sembrar() }
             return modelo
         }
+        #endif
         return ModeloApp(
             entorno: entorno, nucleo: NucleoReal(enMemoria: false),
             avisos: AvisosDelSistema(), preferencias: .standard
@@ -268,31 +270,41 @@ final class ModeloApp {
         }
     }
 
-    // MARK: Datos de ejemplo (solo con `-pruebasUI -sembrar`)
+    // MARK: Datos de ejemplo (solo en Debug, con `-pruebasUI -sembrar`)
 
+    #if DEBUG
+    /// Empresas inventadas, en la norma y el idioma del país con el que arranca la prueba.
     private func sembrar() {
+        let uk = regimenPorDefecto == .ukGDPR
         func dia(_ desfase: Int) -> Date {
             Fechas.calendario.date(byAdding: .day, value: desfase, to: hoy) ?? hoy
         }
         func crear(_ derecho: Derecho, _ nombre: String, enviadaHace dias: Int?) -> UUID? {
-            guard var s = try? nucleo.crearBorrador(derecho: derecho, regimen: .rgpdUE, hoy: dia(-(dias ?? 0))) else { return nil }
+            guard var s = try? nucleo.crearBorrador(derecho: derecho, regimen: regimenPorDefecto, hoy: dia(-(dias ?? 0))) else { return nil }
             s.destinatarioNombre = nombre
-            s.destinatarioCorreo = "privacidad@example.com"
-            s.asunto = "Ejercicio del derecho (artículo \(derecho.articulo) del RGPD)"
-            s.cuerpo = "Carta de ejemplo para \(nombre).\n\nAtentamente,\n\nAna Ejemplo"
+            s.destinatarioCorreo = uk ? "privacy@example.com" : "privacidad@example.com"
+            if uk {
+                s.idiomaCarta = "en"
+                s.asunto = "Exercise of my right (Article \(derecho.articulo) UK GDPR)"
+                s.cuerpo = "Sample letter to \(nombre).\n\nYours faithfully,\n\nAnn Example"
+            } else {
+                s.asunto = "Ejercicio del derecho (artículo \(derecho.articulo) del RGPD)"
+                s.cuerpo = "Carta de ejemplo para \(nombre).\n\nAtentamente,\n\nAna Ejemplo"
+            }
             try? nucleo.guardar(s)
             if let dias { try? nucleo.marcarEnviada(id: s.id, fecha: dia(-dias)) }
             return s.id
         }
-        _ = crear(.acceso, "Ejemplo Telecom, S.A.", enviadaHace: 10)
-        _ = crear(.supresion, "Tienda de Muestra", enviadaHace: 45)
-        if let id = crear(.oposicion, "Banco de Muestra", enviadaHace: 20) {
+        _ = crear(.acceso, uk ? "Example Telecom Ltd" : "Ejemplo Telecom, S.A.", enviadaHace: 10)
+        _ = crear(.supresion, uk ? "Sample Shop" : "Tienda de Muestra", enviadaHace: 45)
+        if let id = crear(.oposicion, uk ? "Sample Bank" : "Banco de Muestra", enviadaHace: 20) {
             try? nucleo.anotarRespuesta(id: id, tipo: .pidenIdentificacion, fecha: dia(-12), nota: "")
         }
-        if let id = crear(.rectificacion, "Aseguradora Ficticia", enviadaHace: 60) {
+        if let id = crear(.rectificacion, uk ? "Made-up Insurance" : "Aseguradora Ficticia", enviadaHace: 60) {
             try? nucleo.anotarRespuesta(id: id, tipo: .satisfactoria, fecha: dia(-40), nota: "")
         }
-        _ = crear(.acceso, "Gimnasio Inventado", enviadaHace: nil)
+        _ = crear(.acceso, uk ? "Invented Gym" : "Gimnasio Inventado", enviadaHace: nil)
         recargar()
     }
+    #endif
 }

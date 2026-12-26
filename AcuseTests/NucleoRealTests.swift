@@ -43,7 +43,7 @@ final class NucleoRealTests: XCTestCase {
     @MainActor
     func testLosRecursosVanEnLaApp() throws {
         let meta = try XCTUnwrap(NucleoReal(enMemoria: true).metaDirectorio())
-        XCTAssertEqual(meta.total, 3075)
+        XCTAssertEqual(meta.total, 3074)
         XCTAssertNotNil(Bundle.main.url(forResource: "empresas-propias", withExtension: "json"))
         for tipo in TipoCarta.allCases {
             for regimen in AcuseNucleo.Regimen.allCases {
