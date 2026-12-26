@@ -1381,16 +1381,16 @@
     "detalle.canal": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent via"
+          }
+        },
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Canal"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sent by"
           }
         }
       }
@@ -2367,16 +2367,16 @@
     "fila.pausa": {
       "extractionState": "manual",
       "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "cuenta en pausa"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "count paused"
+            "value": "waiting for you"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esperan tu respuesta"
           }
         }
       }
@@ -2483,53 +2483,19 @@
         }
       }
     },
-    "grupo.enPausa": {
+    "grupo.enCurso": {
       "extractionState": "manual",
       "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esperan tu respuesta"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for you"
+            "value": "In progress"
           }
-        }
-      }
-    },
-    "grupo.enPlazo": {
-      "extractionState": "manual",
-      "localizations": {
+        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En plazo"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On time"
-          }
-        }
-      }
-    },
-    "grupo.vencidas": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fuera de plazo"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overdue"
+            "value": "En curso"
           }
         }
       }

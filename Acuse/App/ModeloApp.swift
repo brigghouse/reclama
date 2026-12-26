@@ -3,7 +3,7 @@ import Observation
 
 /// Los bloques de la lista de solicitudes, en el orden en que se enseñan.
 enum GrupoSolicitudes: String, CaseIterable, Identifiable, Sendable {
-    case vencidas, enPlazo, enPausa, contestadas, borradores, cerradas
+    case enCurso, contestadas, borradores, cerradas
 
     var id: String { rawValue }
     var titulo: String { L("grupo.\(rawValue)") }
@@ -158,8 +158,7 @@ final class ModeloApp {
     private func grupo(_ s: FichaSolicitud) -> GrupoSolicitudes {
         switch s.estado {
         case .borrador: .borradores
-        case .enviada: vencida(s) ? .vencidas : .enPlazo
-        case .esperandoUsuario: .enPausa
+        case .enviada, .esperandoUsuario: .enCurso
         case .respondida: .contestadas
         case .cerrada: .cerradas
         }
@@ -171,11 +170,11 @@ final class ModeloApp {
         return GrupoSolicitudes.allCases.filter { $0 != .cerradas && presentes.contains($0) }
     }
 
-    /// Las de un bloque: con plazo, por vencimiento; las demás, la más reciente primero.
+    /// Las de un bloque: con plazo, por vencimiento (lo vencido, arriba); las demás, la más reciente primero.
     func solicitudes(de bloque: GrupoSolicitudes) -> [FichaSolicitud] {
         let lejos = Date.distantFuture
         return solicitudes.filter { grupo($0) == bloque }.sorted { a, b in
-            if bloque == .vencidas || bloque == .enPlazo {
+            if bloque == .enCurso {
                 let va = plazo(a).vencimiento ?? lejos, vb = plazo(b).vencimiento ?? lejos
                 if va != vb { return va < vb }
             }

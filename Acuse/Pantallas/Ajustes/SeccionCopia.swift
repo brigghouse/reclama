@@ -83,7 +83,7 @@ struct FilasCopia: View {
         do {
             let datos = try LectorCopia.leer(url)
             pendiente = Pendiente(datos: datos, resumen: try app.nucleo.leerCopia(datos))
-            confirmando = true
+            alCerrarse { confirmando = true }
         } catch {
             mensaje = Mensaje(texto: ((error as? ErrorImportacion) ?? .ilegible).texto, error: true)
         }

@@ -117,12 +117,6 @@ struct PantallaDetalle: View {
                     .padding(.top, 6)
                     .accessibilityLabel([aspecto.frase, aspecto.fraseFecha].compactMap { $0 }.joined(separator: " "))
                     .accessibilityIdentifier("detalle.plazo")
-                if let texto = aclaracion(aspecto, vencida: vencida) {
-                    Text(texto)
-                        .font(.footnote)
-                        .foregroundStyle(Color.secundario)
-                        .padding(.top, 2)
-                }
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
@@ -130,15 +124,6 @@ struct PantallaDetalle: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
-    }
-
-    private func aclaracion(_ aspecto: Aspecto, vencida: Bool) -> String? {
-        switch aspecto {
-        case .enPlazo, .venceHoy: L("plazo.orientativa")
-        case .vencida: L("plazo.orientativa") + " " + L("detalle.vencida.ayuda")
-        case .enPausa: L("detalle.pausa")
-        default: nil
-        }
     }
 
     @ViewBuilder private func principal(_ s: FichaSolicitud, vencida: Bool) -> some View {
@@ -177,10 +162,14 @@ struct PantallaDetalle: View {
                     reclamar(s)
                 }
                 fila(L("detalle.cerrar"), "archivebox", "detalle.cerrar") { cerrar(s) }
+            } footer: {
+                Pie(vencida ? L("plazo.orientativa") + " " + L("detalle.vencida.ayuda") : L("plazo.orientativa"))
             }
         case .esperandoUsuario:
             Section {
                 fila(L("detalle.respondido"), "envelope.open", "detalle.respondido") { hojaRespuesta = true }
+            } footer: {
+                Pie(L("detalle.pausa"))
             }
         case .respondida:
             if s.resultado == .insatisfactoria {

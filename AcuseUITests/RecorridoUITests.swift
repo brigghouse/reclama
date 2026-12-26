@@ -36,8 +36,20 @@ final class RecorridoUITests: XCTestCase {
         let e = el(app, id)
         XCTAssertTrue(e.waitForExistence(timeout: 15), "No aparece el campo «\(id)»")
         e.tap()
+        // Con el teclado anterior todavía cerrándose, el primer toque puede no enfocar.
+        if (e.value(forKey: "hasKeyboardFocus") as? Bool) != true {
+            sleep(1)
+            e.tap()
+        }
         // Intro cierra el teclado y el siguiente campo queda a la vista.
         e.typeText(texto + "\n")
+    }
+
+    /// Las filas de abajo no existen hasta que la lista llega a ellas.
+    @MainActor
+    private func asomar(_ app: XCUIApplication, _ id: String) {
+        for _ in 0..<5 where !el(app, id).waitForExistence(timeout: 2) { app.swipeUp() }
+        XCTAssertTrue(el(app, id).exists, "No aparece «\(id)»")
     }
 
     /// Abre el directorio desde el formulario y busca.
@@ -85,17 +97,18 @@ final class RecorridoUITests: XCTestCase {
         XCTAssertTrue(plazo.waitForExistence(timeout: 15), "No aparece el plazo en el expediente")
         XCTAssertTrue(plazo.label.contains("32"), "Plazo inesperado: \(plazo.label)")
         XCTAssertTrue(plazo.label.contains("16 de febrero"), "Vencimiento inesperado: \(plazo.label)")
-        let estado = el(app, "detalle.estado")
-        XCTAssertTrue(estado.label.contains("En plazo"), estado.label)
+        asomar(app, "detalle.estado")
+        XCTAssertTrue(el(app, "detalle.estado").label.contains("En plazo"), el(app, "detalle.estado").label)
+        for _ in 0..<2 { app.swipeDown() }
 
         // Registrar la respuesta.
         pulsar(app, "detalle.respondido")
         pulsar(app, "respuesta.satisfactoria")
         pulsar(app, "respuesta.anotar")
-        let contestada = NSPredicate(format: "label CONTAINS %@", "Contestada")
-        expectation(for: contestada, evaluatedWith: estado)
-        waitForExpectations(timeout: 15)
-        XCTAssertTrue(el(app, "detalle.cerrar").exists, "Tras la respuesta debe ofrecerse cerrar la solicitud")
+        XCTAssertTrue(el(app, "detalle.cerrar").waitForExistence(timeout: 15), "Tras la respuesta debe ofrecerse cerrar la solicitud")
+        XCTAssertTrue(plazo.label.contains("Sin plazo en curso"), plazo.label)
+        asomar(app, "detalle.estado")
+        XCTAssertTrue(el(app, "detalle.estado").label.contains("Contestada"), el(app, "detalle.estado").label)
     }
 
     /// Con datos sembrados: una solicitud vencida ofrece reiterar y la guía de reclamación.
@@ -104,8 +117,7 @@ final class RecorridoUITests: XCTestCase {
         let app = arrancar(["-sembrar"], fecha: "2026-03-15")
         pulsar(app, "registro.fila.2026/0002", espera: 30)
         XCTAssertTrue(el(app, "detalle.reiterar").waitForExistence(timeout: 15))
-        XCTAssertTrue(el(app, "detalle.estado").waitForExistence(timeout: 5))
-        XCTAssertTrue(el(app, "detalle.estado").label.contains("Fuera de plazo"))
+        XCTAssertTrue(el(app, "detalle.plazo").label.contains("El plazo venció hace"), el(app, "detalle.plazo").label)
         pulsar(app, "detalle.comoReclamar")
         XCTAssertTrue(el(app, "pantalla.guia").waitForExistence(timeout: 15), "No se abre la guía de reclamación")
         XCTAssertTrue(app.staticTexts["No contestan: reclamar ante la AEPD"].exists)

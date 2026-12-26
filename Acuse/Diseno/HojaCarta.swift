@@ -12,8 +12,12 @@ struct HojaPapel<Contenido: View>: View {
             .padding(.horizontal, tamano.isAccessibilitySize ? 16 : 26)
             .padding(.vertical, 32)
             .frame(maxWidth: .infinity, minHeight: 500, alignment: .topLeading)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 3))
-            .shadow(color: .black.opacity(0.1), radius: 10, y: 3)
+            .background {
+                // La sombra va en el papel y no en el conjunto, que también sombrearía la letra.
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(Color(.secondarySystemGroupedBackground))
+                    .shadow(color: .black.opacity(0.12), radius: 10, y: 3)
+            }
     }
 }
 

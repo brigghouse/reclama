@@ -34,6 +34,11 @@ final class VistasUITests: XCTestCase {
     @MainActor
     private func pulsar(_ app: XCUIApplication, _ id: String, espera: TimeInterval = 20) {
         let e = el(app, id)
+        // En una lista, las filas de fuera de la vista no existen: se buscan hacia arriba y hacia abajo.
+        if !e.waitForExistence(timeout: espera / 4) {
+            for _ in 0..<8 where !e.exists { app.swipeDown(velocity: .fast) }
+            for _ in 0..<10 where !e.exists { app.swipeUp() }
+        }
         XCTAssertTrue(e.waitForExistence(timeout: espera), "No aparece «\(id)»")
         var intentos = 0
         while !e.isHittable && intentos < 8 {
@@ -46,6 +51,11 @@ final class VistasUITests: XCTestCase {
     @MainActor
     private func escribir(_ app: XCUIApplication, _ id: String, _ texto: String) {
         pulsar(app, id)
+        // Con el teclado anterior todavía cerrándose, el primer toque puede no enfocar.
+        if (el(app, id).value(forKey: "hasKeyboardFocus") as? Bool) != true {
+            sleep(1)
+            el(app, id).tap()
+        }
         el(app, id).typeText(texto + "\n")
     }
 
@@ -74,6 +84,15 @@ final class VistasUITests: XCTestCase {
         captura("\(modo) registro")
         pulsar(app, "registro.fila.2026/0002")
         XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
+        captura("\(modo) detalle")
+        pulsar(app, "detalle.reiterar")
+        XCTAssertTrue(el(app, "reiteracion.enviar").waitForExistence(timeout: 15))
+        captura("\(modo) reiteración")
+        app.navigationBars.buttons.matching(NSPredicate(format: "label IN %@", ["Cancelar", "Cancel"])).firstMatch.tap()
+        pulsar(app, "detalle.respondido")
+        pulsar(app, "respuesta.prorroga")
+        captura("\(modo) respuesta")
+        app.navigationBars.buttons.matching(NSPredicate(format: "label IN %@", ["Cancelar", "Cancel"])).firstMatch.tap()
         bajar(app, "\(modo) detalle", veces: bajadas)
         pulsar(app, "detalle.carta")
         XCTAssertTrue(el(app, "pantalla.carta").waitForExistence(timeout: 15))
@@ -190,9 +209,11 @@ final class VistasUITests: XCTestCase {
             if enMiIPhone.exists { enMiIPhone.tap() }
         }
         XCTAssertTrue(fichero.waitForExistence(timeout: 20), "El selector no enseña la copia")
+        sleep(2)
         captura("importar")
-        fichero.tap()
+        fichero.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
         let confirmar = app.buttons["Importar"].firstMatch
+        if !confirmar.waitForExistence(timeout: 8), fichero.exists { fichero.tap() }
         XCTAssertTrue(confirmar.waitForExistence(timeout: 20), "No enseña lo que trae la copia antes de importar")
         captura("importar pregunta")
         confirmar.tap()
@@ -292,10 +313,10 @@ final class VistasUITests: XCTestCase {
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
         var fallos: [String] = []
         var revisar: [String] = []
-        // El contraste se mide sobre píxeles: bajo las barras de abajo sale falso, y un botón
-        // desactivado no tiene que cumplirlo. «Text clipped» y «Dynamic Type» también dan falsos con
-        // la letra monoespaciada con espaciado y con los números decorativos: se anotan, y lo que se
-        // mira de verdad son las capturas de `testLetraGrande`.
+        // El contraste se mide sobre píxeles: bajo la barra de pestañas sale falso (a veces sin decir
+        // de qué elemento) y un botón desactivado no tiene que cumplirlo. El de los colores propios lo
+        // comprueba `DisenoTests`. «Text clipped» y «Dynamic Type» dan falsos con las filas del
+        // sistema: se anotan, y lo que se mira de verdad son las capturas de `testLetraGrande`.
         let limite = app.frame.height * 0.84
         func auditar(_ pantalla: String) throws {
             try app.performAccessibilityAudit(for: .all) { problema in
@@ -303,7 +324,7 @@ final class VistasUITests: XCTestCase {
                 let marco = e?.frame ?? .zero
                 let linea = "\(pantalla): \(problema.compactDescription) [\(e?.identifier ?? "")|\(e?.label.prefix(60) ?? "")] \(marco)"
                 let falso = problema.auditType == .textClipped || problema.auditType == .dynamicType
-                    || (problema.auditType == .contrast && (marco.maxY > limite || e?.isEnabled == false))
+                    || (problema.auditType == .contrast && (e == nil || marco.isEmpty || marco.maxY > limite || e?.isEnabled == false))
                 if falso { revisar.append(linea) } else { fallos.append(linea) }
                 return true
             }

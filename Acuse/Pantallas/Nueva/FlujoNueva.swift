@@ -311,7 +311,6 @@ struct PantallaEmpresas: View {
             modelo.elegir(empresa)
             ruta.removeAll()
         }
-        .lineLimit(2)
     }
 }
 

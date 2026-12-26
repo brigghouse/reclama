@@ -129,7 +129,7 @@ struct FilaMarcable: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(titulo).foregroundStyle(Color.primary)
                     if let detalle {
-                        Text(detalle).font(.subheadline).foregroundStyle(Color.secundario)
+                        Text(detalle).font(.subheadline).foregroundStyle(Color.secundario).lineLimit(2)
                     }
                 }
                 .multilineTextAlignment(.leading)
@@ -167,7 +167,7 @@ struct Campo: View {
     var body: some View {
         let disposicion = tamano.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: varias ? .top : .firstTextBaseline, spacing: 12))
         disposicion {
             Text(nombre)
                 .frame(width: tamano.isAccessibilitySize ? nil : ancho, alignment: .leading)
