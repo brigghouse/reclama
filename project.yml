@@ -49,6 +49,7 @@ targets:
       - package: AcuseNucleo
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID)
         PRODUCT_NAME: Acuse
         # Icono del Diseñador (Diseno/AppIcon-1024.png), copiado en Recursos/Assets.xcassets/AppIcon.appiconset.
@@ -93,6 +94,7 @@ targets:
       - target: Acuse
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).tests
         GENERATE_INFOPLIST_FILE: YES
 
@@ -105,6 +107,7 @@ targets:
       - target: Acuse
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID).uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: Acuse
