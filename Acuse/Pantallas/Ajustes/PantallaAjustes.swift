@@ -20,6 +20,8 @@ struct PantallaAjustes: View {
     @State private var editandoPerfil = false
     @State private var borrandoTodo = false
     @State private var enCopia = true
+    @State private var eligiendoCopia = false
+    @State private var copiaElegida: FicheroElegido?
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -39,7 +41,7 @@ struct PantallaAjustes: View {
                     }
                 ))
                 .accessibilityIdentifier("ajustes.copia.incluir")
-                FilasCopia()
+                FilasCopia(eligiendo: $eligiendoCopia, elegido: copiaElegida)
             } header: {
                 Encabezado(L("ajustes.copia"))
             } footer: {
@@ -60,6 +62,9 @@ struct PantallaAjustes: View {
             }
         }
         .accessibilityIdentifier("pantalla.ajustes")
+        .fileImporter(isPresented: $eligiendoCopia, allowedContentTypes: [.json]) { resultado in
+            copiaElegida = FicheroElegido(url: try? resultado.get())
+        }
         .navigationTitle(L("pestana.ajustes"))
         .navigationDestination(for: PaginaAjustes.self) { pagina in
             switch pagina {

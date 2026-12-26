@@ -1,14 +1,23 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// Lo que ha salido del selector de Archivos; sin dirección, si ha fallado.
+struct FicheroElegido: Equatable {
+    var id = UUID()
+    var url: URL?
+}
+
 /// Exportar e importar el registro (PLAN.md 4.3). La copia se valida y se enseña lo que trae antes
 /// de mezclarla; nunca sustituye lo que ya hay.
 struct FilasCopia: View {
     @Environment(ModeloApp.self) private var app
+    /// El selector lo presenta la pantalla entera: si lo presenta una fila y la lista cambia mientras
+    /// se abre, el selector se queda sin responder.
+    @Binding var eligiendo: Bool
+    let elegido: FicheroElegido?
 
     @State private var documento: DocumentoCopia?
     @State private var exportando = false
-    @State private var eligiendo = false
     @State private var pendiente: Pendiente?
     @State private var confirmando = false
     @State private var mensaje: Mensaje?
@@ -36,15 +45,14 @@ struct FilasCopia: View {
                 case .failure: mensaje = Mensaje(texto: L("exportar.error"), error: true)
                 }
             }
-        Button(L("importar.boton")) {
-            mensaje = nil
-            eligiendo = true
-        }
-        .accessibilityIdentifier("ajustes.importar")
-        .fileImporter(isPresented: $eligiendo, allowedContentTypes: [.json]) { resultado in
-            switch resultado {
-            case let .success(url): preparar(url)
-            case .failure: mensaje = Mensaje(texto: ErrorImportacion.ilegible.texto, error: true)
+        Button(L("importar.boton")) { eligiendo = true }
+            .accessibilityIdentifier("ajustes.importar")
+            .onChange(of: elegido) { _, nuevo in
+            guard let nuevo else { return }
+            if let url = nuevo.url {
+                preparar(url)
+            } else {
+                mensaje = Mensaje(texto: ErrorImportacion.ilegible.texto, error: true)
             }
         }
         .confirmationDialog(
@@ -70,7 +78,6 @@ struct FilasCopia: View {
     }
 
     private func exportar() {
-        mensaje = nil
         guard let listo = app.exportar() else {
             mensaje = Mensaje(texto: L("exportar.error"), error: true)
             return
