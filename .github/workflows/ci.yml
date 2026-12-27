@@ -60,8 +60,8 @@ jobs:
 
   pruebas:
     needs: sintaxis
-    runs-on: macos-26
-    timeout-minutes: 40
+    runs-on: macos-26-intel   # más lento, pero sin horas de cola
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:

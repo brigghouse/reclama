@@ -19,7 +19,6 @@ struct FilasCopia: View {
     @State private var documento: DocumentoCopia?
     @State private var exportando = false
     @State private var pendiente: Pendiente?
-    @State private var confirmando = false
     @State private var mensaje: Mensaje?
 
     private struct Pendiente {
@@ -55,15 +54,22 @@ struct FilasCopia: View {
                 mensaje = Mensaje(texto: ErrorImportacion.ilegible.texto, error: true)
             }
         }
-        .confirmationDialog(
-            L("importar.pregunta"), isPresented: $confirmando, titleVisibility: .visible, presenting: pendiente
-        ) { copia in
+        // Lo que trae se enseña en la lista y no en un aviso: iOS descarta un aviso que llega mientras
+        // el selector todavía se está cerrando, y la copia elegida se quedaba sin respuesta.
+        if let copia = pendiente {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("importar.pregunta")).font(.headline)
+                Text(LP("importar.resumen", copia.resumen.solicitudes) + " "
+                     + (copia.resumen.traePerfil && app.nucleo.perfil() == nil ? L("importar.traePerfil") + " " : "")
+                     + L("importar.noSustituye"))
+                    .font(.subheadline)
+                    .foregroundStyle(Color.secundario)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("ajustes.copia.resumen")
             Button(L("importar.confirmar")) { importar(copia.datos) }
+                .fontWeight(.semibold)
             Button(L("comun.cancelar"), role: .cancel) { pendiente = nil }
-        } message: { copia in
-            Text(LP("importar.resumen", copia.resumen.solicitudes) + " "
-                 + (copia.resumen.traePerfil && app.nucleo.perfil() == nil ? L("importar.traePerfil") + " " : "")
-                 + L("importar.noSustituye"))
         }
         if let mensaje {
             Group {
@@ -87,10 +93,11 @@ struct FilasCopia: View {
     }
 
     private func preparar(_ url: URL) {
+        pendiente = nil
         do {
             let datos = try LectorCopia.leer(url)
             pendiente = Pendiente(datos: datos, resumen: try app.nucleo.leerCopia(datos))
-            alCerrarse { confirmando = true }
+            mensaje = nil
         } catch {
             mensaje = Mensaje(texto: ((error as? ErrorImportacion) ?? .ilegible).texto, error: true)
         }
