@@ -6,9 +6,8 @@ toca Guardar
 quiza Reemplazar
 espera Copia guardada.
 toca ajustes.importar
-quiza Explorar
-quiza En mi iPhone
-pausa 6
+ve acuse-copia = Explorar, En mi iPhone
+pausa 2
 toca acuse-copia
 toca ajustes.copia.confirmar
 espera ya estaban
