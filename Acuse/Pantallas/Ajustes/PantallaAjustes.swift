@@ -62,8 +62,12 @@ struct PantallaAjustes: View {
             }
         }
         .accessibilityIdentifier("pantalla.ajustes")
-        .fileImporter(isPresented: $eligiendoCopia, allowedContentTypes: [.json]) { resultado in
-            copiaElegida = FicheroElegido(url: try? resultado.get())
+        .sheet(isPresented: $eligiendoCopia) {
+            SelectorCopia { url in
+                eligiendoCopia = false
+                if let url { copiaElegida = FicheroElegido(url: url) }
+            }
+            .ignoresSafeArea()
         }
         .navigationTitle(L("pestana.ajustes"))
         .navigationDestination(for: PaginaAjustes.self) { pagina in
