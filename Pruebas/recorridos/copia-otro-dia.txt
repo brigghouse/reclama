@@ -1,16 +1,26 @@
-# Importar sin haber exportado en la misma sesión, que es lo normal.
+# Importar una copia guardada antes, que es lo normal. Si el primer toque no basta, se ve cuál sirve.
 abre -pruebasUI -sembrar -saltarBienvenida
 toca Ajustes
 toca ajustes.exportar
 toca Guardar
+quiza Reemplazar
 espera Copia guardada.
 abre -pruebasUI -saltarBienvenida
 toca Ajustes
 toca ajustes.importar
 quiza Explorar
 quiza En mi iPhone
+pausa 5
 toca acuse-copia
-captura tras tocar el fichero
+pausa 5
+captura tras un toque
+quiza acuse-copia
+pausa 5
+captura tras dos toques
+quiza Recientes
+quiza acuse-copia
+pausa 5
+captura desde recientes
 espera ajustes.copia.resumen
 toca Importar
 captura importada

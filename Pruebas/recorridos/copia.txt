@@ -3,6 +3,7 @@ abre -pruebasUI -sembrar -saltarBienvenida
 toca Ajustes
 toca ajustes.exportar
 toca Guardar
+quiza Reemplazar
 espera Copia guardada.
 toca ajustes.importar
 quiza Explorar
