@@ -3,6 +3,8 @@ import SwiftUI
 /// Primera apertura: qué hace Acuse, qué no hace y dónde vive el usuario. El país sale de la
 /// región del iPhone y se puede cambiar.
 struct PantallaBienvenida: View {
+    /// Crece con la letra: con un ancho fijo, el icono acababa pegado al texto.
+    @ScaledMetric(relativeTo: .title2) private var anchoIcono: CGFloat = 36
     @Environment(ModeloApp.self) private var modelo
     @State private var pais: Pais? = Pais.sugerido()
 
@@ -58,7 +60,7 @@ struct PantallaBienvenida: View {
             Image(systemName: simbolo)
                 .font(.title2)
                 .foregroundStyle(Color.accentColor)
-                .frame(width: 36)
+                .frame(width: anchoIcono)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("bienvenida.paso\(n).titulo")).font(.headline)
