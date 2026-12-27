@@ -1,0 +1,16 @@
+# Exportar el registro, volver a importarlo y ver qué trae antes de aceptar.
+abre -pruebasUI -sembrar -saltarBienvenida
+toca Ajustes
+toca ajustes.exportar
+toca Guardar
+espera Copia guardada.
+toca ajustes.importar
+quiza Explorar
+quiza En mi iPhone
+captura selector
+toca acuse-copia
+espera ajustes.copia.resumen
+captura lo que trae
+toca Importar
+espera ya estaban
+captura importada
