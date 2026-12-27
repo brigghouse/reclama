@@ -98,6 +98,7 @@ struct FilasCopia: View {
 
     private func preparar(_ url: URL) {
         pendiente = nil
+        defer { CopiaTemporal.borrar(url) }
         do {
             let datos = try LectorCopia.leer(url)
             pendiente = Pendiente(datos: datos, resumen: try app.nucleo.leerCopia(datos))

@@ -76,9 +76,7 @@ struct PantallaAjustes: View {
             }
         }
         .accessibilityIdentifier("pantalla.ajustes")
-        .fileImporter(isPresented: $eligiendoCopia, allowedContentTypes: [.json]) { resultado in
-            copiaElegida = FicheroElegido(url: try? resultado.get())
-        }
+        .selectorDeArchivos(mostrar: $eligiendoCopia, tipos: [.json]) { copiaElegida = FicheroElegido(url: $0) }
         .navigationTitle(L("pestana.ajustes"))
         .navigationDestination(for: PaginaAjustes.self) { pagina in
             switch pagina {
