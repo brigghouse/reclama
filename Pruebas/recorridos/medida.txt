@@ -1,0 +1,77 @@
+# Medida: cuántas veces responde el selector de Archivos, al primer y al segundo toque.
+abre -pruebasUI -sembrar -saltarBienvenida
+toca Ajustes
+toca ajustes.exportar
+toca Guardar
+quiza Reemplazar
+espera Copia guardada.
+abre -pruebasUI -saltarBienvenida
+toca Ajustes
+toca ajustes.importar
+quiza Explorar
+quiza En mi iPhone
+espera acuse-copia
+pausa 3
+toca acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+captura intento 1
+quiza acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+abre -pruebasUI -saltarBienvenida
+toca Ajustes
+toca ajustes.importar
+quiza Explorar
+quiza En mi iPhone
+espera acuse-copia
+pausa 3
+toca acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+captura intento 2
+quiza acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+abre -pruebasUI -saltarBienvenida
+toca Ajustes
+toca ajustes.importar
+quiza Explorar
+quiza En mi iPhone
+espera acuse-copia
+pausa 3
+toca acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+captura intento 3
+quiza acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+abre -pruebasUI -saltarBienvenida
+toca Ajustes
+toca ajustes.importar
+quiza Explorar
+quiza En mi iPhone
+espera acuse-copia
+pausa 3
+toca acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+captura intento 4
+quiza acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+abre -pruebasUI -saltarBienvenida
+toca Ajustes
+toca ajustes.importar
+quiza Explorar
+quiza En mi iPhone
+espera acuse-copia
+pausa 3
+toca acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
+captura intento 5
+quiza acuse-copia
+pausa 3
+quiza ajustes.copia.resumen
