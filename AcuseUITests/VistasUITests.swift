@@ -56,6 +56,11 @@ final class VistasUITests: XCTestCase {
             sleep(1)
             el(app, id).tap()
         }
+        // En un Mac lento el teclado tarda: sin foco, escribir falla.
+        for _ in 0..<6 where !((el(app, id).value(forKey: "hasKeyboardFocus") as? Bool) ?? false) {
+            sleep(2)
+            if !((el(app, id).value(forKey: "hasKeyboardFocus") as? Bool) ?? false) { el(app, id).tap() }
+        }
         el(app, id).typeText(texto + "\n")
     }
 
