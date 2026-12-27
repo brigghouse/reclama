@@ -1,0 +1,16 @@
+# Importar sin haber exportado en la misma sesión, que es lo normal.
+abre -pruebasUI -sembrar -saltarBienvenida
+toca Ajustes
+toca ajustes.exportar
+toca Guardar
+espera Copia guardada.
+abre -pruebasUI -saltarBienvenida
+toca Ajustes
+toca ajustes.importar
+quiza Explorar
+quiza En mi iPhone
+toca acuse-copia
+captura tras tocar el fichero
+espera ajustes.copia.resumen
+toca Importar
+captura importada

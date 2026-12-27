@@ -9,6 +9,7 @@ quiza Explorar
 quiza En mi iPhone
 captura selector
 toca acuse-copia
+captura tras tocar el fichero
 espera ajustes.copia.resumen
 captura lo que trae
 toca Importar
