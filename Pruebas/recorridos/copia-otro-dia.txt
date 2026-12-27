@@ -1,4 +1,4 @@
-# Importar una copia guardada antes, que es lo normal. Si el primer toque no basta, se ve cuál sirve.
+# Importar una copia guardada antes, que es lo normal.
 abre -pruebasUI -sembrar -saltarBienvenida
 toca Ajustes
 toca ajustes.exportar
@@ -10,17 +10,13 @@ toca Ajustes
 toca ajustes.importar
 quiza Explorar
 quiza En mi iPhone
-pausa 5
+# Recién abierto, el selector de Apple no responde al dedo.
+pausa 6
 toca acuse-copia
-pausa 5
-captura tras un toque
-quiza acuse-copia
-pausa 5
-captura tras dos toques
-quiza Recientes
-quiza acuse-copia
-pausa 5
-captura desde recientes
 espera ajustes.copia.resumen
-toca Importar
+pausa 2
+captura pregunta
+defectos
+toca ajustes.copia.confirmar
+espera ajustes.copia.mensaje
 captura importada

@@ -1,4 +1,4 @@
-# Exportar el registro, volver a importarlo y ver qué trae antes de aceptar.
+# Volver a importar lo que ya está no duplica nada.
 abre -pruebasUI -sembrar -saltarBienvenida
 toca Ajustes
 toca ajustes.exportar
@@ -8,11 +8,8 @@ espera Copia guardada.
 toca ajustes.importar
 quiza Explorar
 quiza En mi iPhone
-captura selector
+pausa 6
 toca acuse-copia
-captura tras tocar el fichero
-espera ajustes.copia.resumen
-captura lo que trae
-toca Importar
+toca ajustes.copia.confirmar
 espera ya estaban
 captura importada

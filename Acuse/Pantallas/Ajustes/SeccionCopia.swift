@@ -10,6 +10,8 @@ struct FicheroElegido: Equatable {
 /// Exportar e importar el registro (PLAN.md 4.3). La copia se valida y se enseña lo que trae antes
 /// de mezclarla; nunca sustituye lo que ya hay.
 struct FilasCopia: View {
+    static let pregunta = "ajustes.copia.pregunta"
+
     @Environment(ModeloApp.self) private var app
     /// El selector lo presenta la pantalla entera: si lo presenta una fila y la lista cambia mientras
     /// se abre, el selector se queda sin responder.
@@ -69,6 +71,8 @@ struct FilasCopia: View {
             .accessibilityIdentifier("ajustes.copia.resumen")
             Button(L("importar.confirmar")) { importar(copia.datos) }
                 .fontWeight(.semibold)
+                .id(Self.pregunta)
+                .accessibilityIdentifier("ajustes.copia.confirmar")
             Button(L("comun.cancelar"), role: .cancel) { pendiente = nil }
         }
         if let mensaje {

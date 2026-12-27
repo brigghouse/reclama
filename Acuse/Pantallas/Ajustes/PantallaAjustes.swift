@@ -28,6 +28,20 @@ struct PantallaAjustes: View {
     }
 
     var body: some View {
+        ScrollViewReader { lista in
+            formulario
+                .onChange(of: copiaElegida) { _, nueva in
+                    guard nueva != nil else { return }
+                    // La pregunta sale al final de la sección: sin subirla, «Importar» queda detrás de las pestañas.
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(500))
+                        withAnimation { lista.scrollTo(FilasCopia.pregunta, anchor: .center) }
+                    }
+                }
+        }
+    }
+
+    private var formulario: some View {
         Form {
             misDatos
             pais

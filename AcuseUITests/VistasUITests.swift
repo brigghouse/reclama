@@ -214,7 +214,8 @@ final class VistasUITests: XCTestCase {
             if enMiIPhone.exists { enMiIPhone.tap() }
         }
         XCTAssertTrue(fichero.waitForExistence(timeout: 20), "El selector no enseña la copia")
-        sleep(2)
+        // Recién abierto, el selector enseña el fichero pero todavía no responde al dedo.
+        sleep(6)
         captura("importar")
         // «Recientes» sigue debajo de «Explorar» y también puede tener el fichero: se toca el que se ve.
         let confirmar = app.buttons["Importar"].firstMatch
@@ -223,7 +224,7 @@ final class VistasUITests: XCTestCase {
         nota.name = "copias en el selector"
         nota.lifetime = .keepAlways
         add(nota)
-        for copia in copias where copia.isHittable && !confirmar.exists {
+        for copia in copias + copias where copia.isHittable && !confirmar.exists {
             copia.tap()
             _ = confirmar.waitForExistence(timeout: 6)
         }
