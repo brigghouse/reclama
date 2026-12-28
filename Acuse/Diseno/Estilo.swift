@@ -31,7 +31,8 @@ extension View {
     /// Barra inferior con la acción principal de la pantalla. Se quita mientras se escribe, para
     /// que no suba con el teclado y tape el texto.
     @ViewBuilder func barraInferior(visible: Bool = true, @ViewBuilder _ contenido: () -> some View) -> some View {
-        let barra = contenido()
+        // Flota sobre el contenido: con la letra más grande taparía media pantalla.
+        let barra = contenido().dynamicTypeSize(...DynamicTypeSize.accessibility1)
         if #available(iOS 26.0, *) {
             safeAreaBar(edge: .bottom) {
                 if visible {
