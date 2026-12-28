@@ -10,7 +10,10 @@ toca Ajustes
 toca ajustes.importar
 ve acuse-copia = Explorar, En mi iPhone
 pausa 2
+captura antes de elegir
 toca acuse-copia
+pausa 1
+captura recien elegido
 espera ajustes.copia.resumen
 pausa 2
 captura pregunta
