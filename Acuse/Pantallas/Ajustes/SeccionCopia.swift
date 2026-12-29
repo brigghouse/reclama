@@ -7,26 +7,87 @@ struct FicheroElegido: Equatable {
     var url: URL?
 }
 
-/// Lo que está a medias al exportar o importar. Vive en la pantalla y no en las filas: con letra grande la
-/// lista descarta las filas que salen de la vista, y con ellas se perdía la copia que esperaba respuesta.
-@MainActor @Observable
-final class EstadoCopia {
-    struct Pendiente {
+/// Exportar e importar el registro (PLAN.md 4.3). La copia se valida y se enseña lo que trae antes
+/// de mezclarla; nunca sustituye lo que ya hay.
+struct FilasCopia: View {
+    static let pregunta = "ajustes.copia.pregunta"
+
+    @Environment(ModeloApp.self) private var app
+    /// El selector lo presenta la pantalla entera: si lo presenta una fila y la lista cambia mientras
+    /// se abre, el selector se queda sin responder.
+    @Binding var eligiendo: Bool
+    let elegido: FicheroElegido?
+
+    @State private var documento: DocumentoCopia?
+    @State private var exportando = false
+    @State private var pendiente: Pendiente?
+    @State private var mensaje: Mensaje?
+
+    private struct Pendiente {
         var datos: Data
         var resumen: ResumenCopia
     }
 
-    struct Mensaje: Equatable {
+    private struct Mensaje: Equatable {
         var texto: String
         var error = false
     }
 
-    var documento: DocumentoCopia?
-    var exportando = false
-    var pendiente: Pendiente?
-    var mensaje: Mensaje?
+    var body: some View {
+        Button(L("exportar.boton")) { exportar() }
+            .accessibilityIdentifier("ajustes.exportar")
+            .fileExporter(
+                isPresented: $exportando, document: documento, contentType: .json,
+                defaultFilename: app.nucleo.nombreDeCopia(fecha: app.hoy)
+            ) { resultado in
+                documento = nil
+                switch resultado {
+                case .success: mensaje = Mensaje(texto: L("exportar.hecho"))
+                case .failure: mensaje = Mensaje(texto: L("exportar.error"), error: true)
+                }
+            }
+        Button(L("importar.boton")) { eligiendo = true }
+            .accessibilityIdentifier("ajustes.importar")
+            .onChange(of: elegido) { _, nuevo in
+            guard let nuevo else { return }
+            if let url = nuevo.url {
+                preparar(url)
+            } else {
+                mensaje = Mensaje(texto: ErrorImportacion.ilegible.texto, error: true)
+            }
+        }
+        // Lo que trae se enseña en la lista y no en un aviso: iOS descarta un aviso que llega mientras
+        // el selector todavía se está cerrando, y la copia elegida se quedaba sin respuesta.
+        if let copia = pendiente {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("importar.pregunta")).font(.headline)
+                Text(LP("importar.resumen", copia.resumen.solicitudes) + " "
+                     + (copia.resumen.traePerfil && app.nucleo.perfil() == nil ? L("importar.traePerfil") + " " : "")
+                     + L("importar.noSustituye"))
+                    .font(.subheadline)
+                    .foregroundStyle(Color.secundario)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("ajustes.copia.resumen")
+            Button(L("importar.confirmar")) { importar(copia.datos) }
+                .fontWeight(.semibold)
+                .id(Self.pregunta)
+                .accessibilityIdentifier("ajustes.copia.confirmar")
+            Button(L("comun.cancelar"), role: .cancel) { pendiente = nil }
+        }
+        if let mensaje {
+            Group {
+                if mensaje.error {
+                    AvisoError(mensaje.texto)
+                } else {
+                    Label(mensaje.texto, systemImage: "checkmark.circle")
+                }
+            }
+            .accessibilityIdentifier("ajustes.copia.mensaje")
+        }
+    }
 
-    func exportar(_ app: ModeloApp) {
+    private func exportar() {
         guard let listo = app.exportar() else {
             mensaje = Mensaje(texto: L("exportar.error"), error: true)
             return
@@ -35,17 +96,8 @@ final class EstadoCopia {
         exportando = true
     }
 
-    func exportada(_ bien: Bool) {
-        documento = nil
-        mensaje = bien ? Mensaje(texto: L("exportar.hecho")) : Mensaje(texto: L("exportar.error"), error: true)
-    }
-
-    func preparar(_ elegido: FicheroElegido, _ app: ModeloApp) {
+    private func preparar(_ url: URL) {
         pendiente = nil
-        guard let url = elegido.url else {
-            mensaje = Mensaje(texto: ErrorImportacion.ilegible.texto, error: true)
-            return
-        }
         defer { CopiaTemporal.borrar(url) }
         do {
             let datos = try LectorCopia.leer(url)
@@ -56,8 +108,7 @@ final class EstadoCopia {
         }
     }
 
-    func importar(_ app: ModeloApp) {
-        guard let datos = pendiente?.datos else { return }
+    private func importar(_ datos: Data) {
         pendiente = nil
         switch app.importar(datos) {
         case let .success(r):
@@ -67,54 +118,6 @@ final class EstadoCopia {
             mensaje = Mensaje(texto: partes.joined(separator: " "))
         case let .failure(error):
             mensaje = Mensaje(texto: error.texto, error: true)
-        }
-    }
-}
-
-/// Exportar e importar el registro (PLAN.md 4.3). La copia se valida y se enseña lo que trae antes
-/// de mezclarla; nunca sustituye lo que ya hay.
-struct FilasCopia: View {
-    static let pregunta = "ajustes.copia.pregunta"
-
-    @Environment(ModeloApp.self) private var app
-    /// El selector lo presenta la pantalla entera: si lo presenta una fila y la lista cambia mientras
-    /// se abre, el selector se queda sin responder.
-    @Binding var eligiendo: Bool
-    let copia: EstadoCopia
-
-    var body: some View {
-        Button(L("exportar.boton")) { copia.exportar(app) }
-            .accessibilityIdentifier("ajustes.exportar")
-        Button(L("importar.boton")) { eligiendo = true }
-            .accessibilityIdentifier("ajustes.importar")
-        // Lo que trae se enseña en la lista y no en un aviso: iOS descarta un aviso que llega mientras
-        // el selector todavía se está cerrando, y la copia elegida se quedaba sin respuesta.
-        if let pendiente = copia.pendiente {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(L("importar.pregunta")).font(.headline)
-                Text(LP("importar.resumen", pendiente.resumen.solicitudes) + " "
-                     + (pendiente.resumen.traePerfil && app.nucleo.perfil() == nil ? L("importar.traePerfil") + " " : "")
-                     + L("importar.noSustituye"))
-                    .font(.subheadline)
-                    .foregroundStyle(Color.secundario)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("ajustes.copia.resumen")
-            Button(L("importar.confirmar")) { copia.importar(app) }
-                .fontWeight(.semibold)
-                .id(Self.pregunta)
-                .accessibilityIdentifier("ajustes.copia.confirmar")
-            Button(L("comun.cancelar"), role: .cancel) { copia.pendiente = nil }
-        }
-        if let mensaje = copia.mensaje {
-            Group {
-                if mensaje.error {
-                    AvisoError(mensaje.texto)
-                } else {
-                    Label(mensaje.texto, systemImage: "checkmark.circle")
-                }
-            }
-            .accessibilityIdentifier("ajustes.copia.mensaje")
         }
     }
 }
