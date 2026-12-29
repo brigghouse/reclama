@@ -1,4 +1,6 @@
 # Importar una copia guardada antes, que es lo normal.
+# El fichero se elige con letra normal: el selector es de Apple y con la máxima el robot no acierta. Lo nuestro se mira con la máxima.
+letra large
 abre -pruebasUI -sembrar -saltarBienvenida
 toca Ajustes
 toca ajustes.exportar
@@ -15,8 +17,10 @@ toca acuse-copia
 pausa 1
 captura recien elegido
 espera ajustes.copia.resumen
+letra accessibility-extra-extra-extra-large
+espera ajustes.copia.confirmar
 pausa 2
-captura pregunta
+captura pregunta letra maxima
 defectos
 toca ajustes.copia.confirmar
 espera ajustes.copia.mensaje
