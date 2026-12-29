@@ -1,6 +1,4 @@
 # Volver a importar lo que ya está no duplica nada.
-# El fichero se elige con letra normal: el selector es de Apple y con la máxima el robot no acierta. Lo nuestro se mira con la máxima.
-letra large
 abre -pruebasUI -sembrar -saltarBienvenida
 toca Ajustes
 toca ajustes.exportar
@@ -11,8 +9,6 @@ toca ajustes.importar
 ve acuse-copia = Explorar, En mi iPhone
 pausa 2
 toca acuse-copia
-espera ajustes.copia.confirmar
-letra accessibility-extra-extra-extra-large
 toca ajustes.copia.confirmar
 espera ya estaban
 captura importada

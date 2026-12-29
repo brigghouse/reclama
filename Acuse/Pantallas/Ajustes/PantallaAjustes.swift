@@ -22,6 +22,7 @@ struct PantallaAjustes: View {
     @State private var enCopia = true
     @State private var eligiendoCopia = false
     @State private var copiaElegida: FicheroElegido?
+    @State private var copia = EstadoCopia()
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -31,7 +32,8 @@ struct PantallaAjustes: View {
         ScrollViewReader { lista in
             formulario
                 .onChange(of: copiaElegida) { _, nueva in
-                    guard nueva != nil else { return }
+                    guard let nueva else { return }
+                    copia.preparar(nueva, app)
                     // La pregunta sale al final de la sección: sin subirla, «Importar» queda detrás de las pestañas.
                     Task {
                         try? await Task.sleep(for: .milliseconds(500))
@@ -55,7 +57,7 @@ struct PantallaAjustes: View {
                     }
                 ))
                 .accessibilityIdentifier("ajustes.copia.incluir")
-                FilasCopia(eligiendo: $eligiendoCopia, elegido: copiaElegida)
+                FilasCopia(eligiendo: $eligiendoCopia, copia: copia)
             } header: {
                 Encabezado(L("ajustes.copia"))
             } footer: {
@@ -77,6 +79,12 @@ struct PantallaAjustes: View {
         }
         .accessibilityIdentifier("pantalla.ajustes")
         .selectorDeArchivos(mostrar: $eligiendoCopia, tipos: [.json]) { copiaElegida = FicheroElegido(url: $0) }
+        .fileExporter(
+            isPresented: $copia.exportando, document: copia.documento, contentType: .json,
+            defaultFilename: app.nucleo.nombreDeCopia(fecha: app.hoy)
+        ) { resultado in
+            if case .success = resultado { copia.exportada(true) } else { copia.exportada(false) }
+        }
         .navigationTitle(L("pestana.ajustes"))
         .navigationDestination(for: PaginaAjustes.self) { pagina in
             switch pagina {
