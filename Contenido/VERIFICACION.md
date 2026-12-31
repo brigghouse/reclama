@@ -52,7 +52,7 @@ Por eso las cartas en español y en inglés difieren en esa frase.
 |---|---|---|
 | G1 Qué derecho te conviene | RGPD 12, 15 a 17 y 21; LOPDGDD 13 y 14; UK GDPR 12 y 12A; CEPD 157 a 162 | Coincide. Añadido el límite de seis meses para repetir el acceso (LOPDGDD 13.3) |
 | G2 Reclamar ante la AEPD | AEPD, preguntas 1303, 1308 y 1309; RGPD 77; LOPDGDD 37, 64 y 65 | Corregida: los seis meses cuentan desde que se notifica la admisión, y se explica qué pasa si la AEPD no contesta (64.1 y 65.5). La mediación solo vale con operadoras adheridas |
-| G3 Reclamar en el Reino Unido | DPA 2018 164A, 165 y 166; UK GDPR 12 y 12A | Coincide con la ley. Sin comprobar qué pide la web de la autoridad |
+| G3 Reclamar en el Reino Unido | DPA 2018 164A, 165 y 166; UK GDPR 12 y 12A | Coincide con la ley. Añadido lo que recomienda la autoridad: quejarse antes a la empresa y esperar un mes |
 | G4 Te piden el DNI | AEPD, pregunta 0108; RGPD 12.6; CEPD 159; UK GDPR 12.6 y 12A | Coincide |
 | G5 Lista Robinson | AEPD, publicidad no deseada; LOPDGDD 23; web del servicio | Coincide |
 | G6 TPS y MPS | PECR 21 y 26; web del MPS | Coincide. Sin comprobar la web del TPS |
@@ -73,8 +73,8 @@ Abiertas el 31/12/2026:
 
 Con reservas:
 
-- [LOPDGDD en el BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673): el BOE cortó la conexión el 31/12. Se ha usado la copia del texto consolidado descargada el 26/12/2026, con última actualización de 27/12/2025.
-- [Web de la autoridad británica](https://ico.org.uk/make-a-complaint/): respondió con un error 403. No se ha leído.
+- [LOPDGDD en el BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673): el BOE cortó la conexión el 31/12. Se ha usado la copia del texto consolidado descargada el 26/12/2026, con última actualización de 27/12/2025. Los artículos 64.1 y 65.5 se han cotejado además con [otra publicación de la ley](https://papelea.com/es/leyes/ley-organica-de-proteccion-de-datos-personales-y-garantia-de-los-derechos-digitales/titulo-viii), que no es oficial.
+- [Autoridad británica: cómo quejarse a una empresa](https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint): leída en una copia guardada, sin fecha. La propia página dice que está en revisión. La de [presentar la reclamación](https://ico.org.uk/make-a-complaint/) respondió con un error 403 y no se ha leído.
 - [TPS](https://www.tpsonline.org.uk): la página no enseña texto sin ejecutar su código. No se ha leído.
 
 Hay una propuesta de reforma europea del RGPD («ómnibus digital»). Conviene volver a mirar EUR-Lex antes de cada versión.
