@@ -1,0 +1,5 @@
+abre -pruebasUI -saltarBienvenida
+toca Guías
+captura guias
+toca Ajustes
+captura ajustes
