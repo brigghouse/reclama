@@ -224,8 +224,9 @@ struct PaginaTexto: View {
             VStack(alignment: .leading, spacing: 16) {
                 ForEach(Array(parrafos.enumerated()), id: \.offset) { _, parrafo in Text(parrafo) }
                 if let enlace {
-                    Link(enlace.titulo, destination: enlace.url)
-                        .frame(minHeight: 44)
+                    Link(destination: enlace.url) {
+                        Text(enlace.titulo).frame(minHeight: 44).contentShape(.rect)
+                    }
                         .accessibilityHint(L("guias.fuente.pista"))
                         .accessibilityIdentifier("ajustes.politica")
                 }

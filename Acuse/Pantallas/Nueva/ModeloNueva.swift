@@ -169,7 +169,10 @@ final class ModeloNueva {
                 && !datoCorrecto.trimmingCharacters(in: .whitespaces).isEmpty
         case .supresion:
             return suprimirTodo || !datosASuprimir.trimmingCharacters(in: .whitespaces).isEmpty
-        default:
+        case .oposicion:
+            // Artículo 21: solo la publicidad directa se rechaza sin dar motivos.
+            return publicidadDirecta || !motivo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .acceso:
             return true
         }
     }

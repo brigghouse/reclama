@@ -35,6 +35,20 @@ final class ModeloAppTests: XCTestCase {
         return m
     }
 
+    /// Artículo 21: la publicidad se rechaza sin motivos; lo demás, por la situación particular.
+    @MainActor
+    func testLaOposicionGeneralPideMotivos() {
+        let (app, _) = modelo()
+        let m = nueva(en: app, derecho: .oposicion)
+        m.publicidadDirecta = true
+        XCTAssertTrue(m.datosValidos)
+        m.publicidadDirecta = false
+        m.motivo = "  "
+        XCTAssertFalse(m.datosValidos)
+        m.motivo = "Ya no soy cliente."
+        XCTAssertTrue(m.datosValidos)
+    }
+
     @MainActor
     func testRecorridoPrincipal() throws {
         let (app, _) = modelo()

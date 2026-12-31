@@ -171,6 +171,9 @@ struct FormularioNueva: View {
                       id: "nueva.datos.correcto", varias: true)
             } header: {
                 Encabezado(L("nueva.datos.corregir"))
+            } footer: {
+                // LOPDGDD, artículo 14.
+                if modelo.regimen == .rgpdUE { Pie(L("nueva.datos.corregir.pie")) }
             }
         case .supresion:
             Section {
@@ -195,6 +198,8 @@ struct FormularioNueva: View {
                 }
             } header: {
                 Encabezado(L("nueva.datos.oponer"))
+            } footer: {
+                if !modelo.publicidadDirecta { Pie(L("nueva.datos.motivo.pie")) }
             }
         default:
             EmptyView()

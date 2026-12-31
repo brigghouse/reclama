@@ -3588,6 +3588,23 @@
         }
       }
     },
+    "nueva.datos.corregir.pie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Spain, attach a document that proves the mistake if one is needed."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En España, adjunta un documento que demuestre el error si hace falta."
+          }
+        }
+      }
+    },
     "nueva.datos.debeDecir": {
       "extractionState": "manual",
       "localizations": {
@@ -3679,13 +3696,30 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grounds (optional)"
+            "value": "Why, given your situation"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Motivo (opcional)"
+            "value": "Por qué, según tu situación"
+          }
+        }
+      }
+    },
+    "nueva.datos.motivo.pie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Except for advertising, the law asks for grounds relating to your particular situation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvo para la publicidad, la norma pide motivos relacionados con tu situación particular."
           }
         }
       }
