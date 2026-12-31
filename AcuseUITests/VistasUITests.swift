@@ -336,7 +336,7 @@ final class VistasUITests: XCTestCase {
         // sistema: se anotan, y lo que se mira de verdad son las capturas de `testLetraGrande`.
         let limite = app.frame.height * 0.84
         func auditar(_ pantalla: String) throws {
-            try app.performAccessibilityAudit(for: .all) { problema in
+            func anotar(_ problema: XCUIAccessibilityAuditIssue) -> Bool {
                 let e = problema.element
                 let marco = e?.frame ?? .zero
                 let linea = "\(pantalla): \(problema.compactDescription) [\(e?.identifier ?? "")|\(e?.label.prefix(60) ?? "")] \(marco)"
@@ -344,6 +344,12 @@ final class VistasUITests: XCTestCase {
                     || (problema.auditType == .contrast && (e == nil || marco.isEmpty || marco.maxY > limite || e?.isEnabled == false))
                 if falso { revisar.append(linea) } else { fallos.append(linea) }
                 return true
+            }
+            // Todas a la vez no terminan a tiempo en un Mac lento: de una en una, y con otro intento.
+            let tipos: [XCUIAccessibilityAuditType] = [.contrast, .elementDetection, .hitRegion, .sufficientElementDescription,
+                                                       .dynamicType, .textClipped, .trait]
+            for tipo in tipos {
+                do { try app.performAccessibilityAudit(for: tipo) { anotar($0) } } catch { try app.performAccessibilityAudit(for: tipo) { anotar($0) } }
             }
         }
         try auditar("registro")
