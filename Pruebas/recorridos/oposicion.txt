@@ -1,0 +1,13 @@
+# Oponerse a algo que no es publicidad exige decir por qué (artículo 21). Con la publicidad no hace falta.
+abre -pruebasUI -saltarBienvenida
+toca registro.nueva
+toca nueva.derecho.rectificacion
+espera adjunta un documento
+captura rectificacion
+toca nueva.derecho.oposicion
+toca nueva.datos.otroTratamiento
+espera nueva.datos.motivo
+captura oposicion con motivos
+defectos
+toca nueva.datos.publicidad
+falta nueva.datos.motivo
