@@ -323,55 +323,111 @@ final class VistasUITests: XCTestCase {
                    nombre: "Ann Example", pestanaGuias: "Guides", guia: "Which right suits you")
     }
 
-    /// T16: auditoría de accesibilidad de Apple en las pantallas principales.
+    // MARK: T16, auditoría de accesibilidad de Apple
+
+    /// Pasa todos los tipos de auditoría a la pantalla que esté abierta. Apple corta cada tipo a los 15 s, sin
+    /// poder cambiarlo: el de letra dinámica prueba 11 tamaños y en un Mac lento va justo. Por eso van de uno en
+    /// uno, cada pantalla en su prueba y sin grabar vídeo (`project.yml`). Si un tipo no acaba en tres intentos, falla.
     @MainActor
-    func testAuditoriaDeAccesibilidad() throws {
-        let app = arrancar(["-sembrar"])
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
+    private func auditar(_ app: XCUIApplication, _ pantalla: String) throws {
+        continueAfterFailure = true // para que salgan todos los tipos y el informe aunque falle uno
         var fallos: [String] = []
         var revisar: [String] = []
+        var tiempos: [String] = []
         // El contraste se mide sobre píxeles: bajo la barra de pestañas sale falso (a veces sin decir
         // de qué elemento) y un botón desactivado no tiene que cumplirlo. El de los colores propios lo
         // comprueba `DisenoTests`. «Text clipped» y «Dynamic Type» dan falsos con las filas del
         // sistema: se anotan, y lo que se mira de verdad son las capturas de `testLetraGrande`.
         let limite = app.frame.height * 0.84
-        func auditar(_ pantalla: String) throws {
-            func anotar(_ problema: XCUIAccessibilityAuditIssue) -> Bool {
-                let e = problema.element
-                let marco = e?.frame ?? .zero
-                let linea = "\(pantalla): \(problema.compactDescription) [\(e?.identifier ?? "")|\(e?.label.prefix(60) ?? "")] \(marco)"
-                let falso = problema.auditType == .textClipped || problema.auditType == .dynamicType
-                    || (problema.auditType == .contrast && (e == nil || marco.isEmpty || marco.maxY > limite || e?.isEnabled == false))
-                if falso { revisar.append(linea) } else { fallos.append(linea) }
-                return true
-            }
-            // Todas a la vez no terminan a tiempo en un Mac lento: de una en una, y con otro intento.
-            let tipos: [XCUIAccessibilityAuditType] = [.contrast, .elementDetection, .hitRegion, .sufficientElementDescription,
-                                                       .dynamicType, .textClipped, .trait]
-            for tipo in tipos {
-                do { try app.performAccessibilityAudit(for: tipo) { anotar($0) } } catch { try app.performAccessibilityAudit(for: tipo) { anotar($0) } }
-            }
+        func anotar(_ problema: XCUIAccessibilityAuditIssue) -> Bool {
+            let e = problema.element
+            let marco = e?.frame ?? .zero
+            let linea = "\(pantalla): \(problema.compactDescription) [\(e?.identifier ?? "")|\(e?.label.prefix(60) ?? "")] \(marco)"
+            let falso = problema.auditType == .textClipped || problema.auditType == .dynamicType
+                || (problema.auditType == .contrast && (e == nil || marco.isEmpty || marco.maxY > limite || e?.isEnabled == false))
+            if falso { revisar.append(linea) } else { fallos.append(linea) }
+            return true
         }
-        try auditar("registro")
+        defer {
+            let informe = XCTAttachment(string: (fallos + ["--- por revisar"] + revisar + ["--- tiempos"] + tiempos).joined(separator: "\n"))
+            informe.name = "auditoria \(pantalla)"
+            informe.lifetime = .keepAlways
+            add(informe)
+        }
+        let tipos: [(String, XCUIAccessibilityAuditType)] = [
+            ("contraste", .contrast), ("elementos", .elementDetection), ("zona de toque", .hitRegion),
+            ("descripción", .sufficientElementDescription), ("letra dinámica", .dynamicType),
+            ("texto cortado", .textClipped), ("rasgos", .trait),
+        ]
+        for (nombre, tipo) in tipos {
+            var acabada = false
+            for intento in 1...3 where !acabada {
+                let inicio = Date()
+                do {
+                    try app.performAccessibilityAudit(for: tipo) { anotar($0) }
+                    acabada = true
+                } catch let error as NSError where error.domain == "com.apple.xcode.xctest.accessibilityAudit" && error.code == -56 {
+                    sleep(5) // no ha acabado a tiempo: que el Mac se quede libre antes de repetir
+                }
+                let linea = "\(nombre), intento \(intento): \(String(format: "%.1f", Date().timeIntervalSince(inicio))) s\(acabada ? "" : ", sin acabar")"
+                tiempos.append(linea)
+                XCTContext.runActivity(named: "Auditoría de \(pantalla): \(linea)") { _ in }
+            }
+            XCTAssertTrue(acabada, "La auditoría de \(nombre) no acaba a tiempo en «\(pantalla)»")
+        }
+        XCTAssertTrue(fallos.isEmpty, "\(fallos.count) problemas:\n" + fallos.joined(separator: "\n"))
+    }
+
+    @MainActor
+    private func arrancarParaAuditar() -> XCUIApplication {
+        let app = arrancar(["-sembrar"])
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
+        return app
+    }
+
+    @MainActor
+    func testAuditoriaRegistro() throws {
+        try auditar(arrancarParaAuditar(), "registro")
+    }
+
+    @MainActor
+    func testAuditoriaGuias() throws {
+        let app = arrancarParaAuditar()
         app.tabBars.buttons["Guías"].tap()
-        try auditar("guías")
+        XCTAssertTrue(el(app, "pantalla.guias").waitForExistence(timeout: 15))
+        try auditar(app, "guías")
+    }
+
+    @MainActor
+    func testAuditoriaAjustes() throws {
+        let app = arrancarParaAuditar()
         app.tabBars.buttons["Ajustes"].tap()
-        try auditar("ajustes")
-        app.tabBars.buttons["Solicitudes"].tap()
+        XCTAssertTrue(el(app, "pantalla.ajustes").waitForExistence(timeout: 15))
+        try auditar(app, "ajustes")
+    }
+
+    @MainActor
+    func testAuditoriaDetalle() throws {
+        let app = arrancarParaAuditar()
         pulsar(app, "registro.fila.2026/0002")
         XCTAssertTrue(el(app, "pantalla.detalle").waitForExistence(timeout: 15))
-        try auditar("detalle")
-        app.navigationBars.buttons.firstMatch.tap()
+        try auditar(app, "detalle")
+    }
+
+    @MainActor
+    func testAuditoriaFormulario() throws {
+        let app = arrancarParaAuditar()
         pulsar(app, "registro.nueva")
         XCTAssertTrue(el(app, "nueva.derecho.acceso").waitForExistence(timeout: 15))
-        try auditar("formulario")
+        try auditar(app, "formulario")
+    }
+
+    @MainActor
+    func testAuditoriaEmpresas() throws {
+        let app = arrancarParaAuditar()
+        pulsar(app, "registro.nueva")
         pulsar(app, "nueva.elegida")
         XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 15))
-        try auditar("empresas")
-        let informe = XCTAttachment(string: (fallos + ["--- por revisar"] + revisar).joined(separator: "\n"))
-        informe.name = "auditoria"
-        informe.lifetime = .keepAlways
-        add(informe)
-        XCTAssertTrue(fallos.isEmpty, "\(fallos.count) problemas:\n" + fallos.joined(separator: "\n"))
+        try auditar(app, "empresas")
     }
 }

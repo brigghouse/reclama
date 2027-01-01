@@ -116,6 +116,8 @@ schemes:
       config: Debug
     test:
       config: Debug
+      # Grabar vídeo ocupa el Mac y la auditoría de accesibilidad no acaba a tiempo.
+      preferredScreenCaptureFormat: screenshots
       targets:
         - AcuseTests
         - AcuseUITests

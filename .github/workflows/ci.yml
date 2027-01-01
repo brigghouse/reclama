@@ -78,9 +78,10 @@ jobs:
           xcodebuild -version
           swift --version
 
+      - uses: ./.github/actions/xcodegen
+
       - name: Generar el proyecto con XcodeGen
         run: |
-          command -v xcodegen >/dev/null || brew install xcodegen
           xcodegen --version
           xcodegen generate --spec project.yml 2>&1 | tee "$RUNNER_TEMP/xcodegen.log"
           # T01: la generación no puede dejar avisos.
@@ -88,6 +89,7 @@ jobs:
             echo "::error::xcodegen generate ha dejado avisos"
             exit 1
           fi
+          grep -q screenshots Acuse.xcodeproj/xcshareddata/xcschemes/Acuse.xcscheme
 
       - name: Crear el iPhone simulado
         run: |
