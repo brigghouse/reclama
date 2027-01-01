@@ -325,9 +325,10 @@ final class VistasUITests: XCTestCase {
 
     // MARK: T16, auditoría de accesibilidad de Apple
 
-    /// Pasa todos los tipos de auditoría a la pantalla que esté abierta. Apple corta cada tipo a los 15 s, sin
-    /// poder cambiarlo: el de letra dinámica prueba 11 tamaños y en un Mac lento va justo. Por eso van de uno en
-    /// uno, cada pantalla en su prueba y sin grabar vídeo (`project.yml`). Si un tipo no acaba en tres intentos, falla.
+    /// Pasa todos los tipos de auditoría a la pantalla que esté abierta. Apple corta la auditoría si tarda, sin
+    /// decir el límite ni dejar cambiarlo: la de letra dinámica prueba 11 tamaños y en un Mac lento va justa
+    /// (en el formulario, 22 s). Por eso van de una en una, cada pantalla en su prueba y sin grabar vídeo
+    /// (`project.yml`). Si un tipo no acaba en tres intentos, la prueba falla.
     @MainActor
     private func auditar(_ app: XCUIApplication, _ pantalla: String) throws {
         continueAfterFailure = true // para que salgan todos los tipos y el informe aunque falle uno
